@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Bank AD (ICT) — Full 100-Mark Preliminary Exam Papers</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #065f46;
+      --primary-hover: #064e3b;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --gold-bg: #fef3c7;
+      --gold-text: #92400e;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 14px 16px 32px; }
+
+    header.topbar {
+      background: linear-gradient(135deg, #064e3b, #065f46 58%, #0f172a);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.topbar h1 { margin: 0; font-size: 1.36rem; font-weight: 700; }
+    header.topbar .subtitle { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.page-nav a:hover { background: #f1f5f9; color: var(--text); }
+    nav.page-nav a.active { background: var(--primary); color: #ffffff; }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button.btn-light { background: #ffffff; color: #065f46; }
+    button.btn-light:hover { background: #ecfdf5; }
+    button.btn-primary { background: var(--primary); color: #ffffff; }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
+    button.btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+
+    .toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.87rem; }
+    .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+
+    .score-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .score-stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; font-weight: 600; align-items: center; }
+    .stat-pill { padding: 3px 10px; border-radius: 999px; background: #f1f5f9; }
+    .stat-correct { background: var(--correct-bg); color: var(--correct-text); }
+    .stat-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+    .stat-score { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+
+    .timer-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .timer-display {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #a7f3d0;
+    }
+    .timer-display.urgent { background: #991b1b; color: #ffffff; }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-exam { background: #dbeafe; color: #1d4ed8; }
+    .badge-subject { background: #ecfdf5; color: #065f46; }
+    .badge-hy { background: var(--gold-bg); color: var(--gold-text); }
+
+    .q-text { font-size: 1.02rem; font-weight: 600; margin-bottom: 12px; white-space: pre-wrap; }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      font-weight: 400;
+      margin: 8px 0;
+      border: 1px solid #334155;
+      white-space: pre;
+    }
+
+    code.inline-code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+    .option-btn.is-correct .opt-key { background: var(--correct-border); color: #ffffff; }
+    .option-btn.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+    .option-btn.is-wrong .opt-key { background: var(--wrong-border); color: #ffffff; }
+
+    .solve-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.91rem;
+    }
+
+    .solve-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 0.85rem; }
+    .solve-text { white-space: pre-wrap; }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .error-banner {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    footer.attribution { text-align: center; color: var(--muted); font-size: 0.82rem; margin: 20px 0 10px; }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print, nav.page-nav, .controls-panel, .score-bar, .pagination { display: none !important; }
+      header.topbar { background: none; color: #000000; border: 1px solid #cbd5e1; box-shadow: none; padding: 10px 14px; }
+      .question-card { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
+      pre.code-block { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>বাংলাদেশ ব্যাংক AD (ICT) — Full 100-Mark Preliminary Exam Papers</h1>
+        <p class="subtitle" id="headerSubtitle">10 Complete Simulated Papers (DU CSE, BUET &amp; BIBM/BSC) • 60-Min Timer • +1.00 / −0.25 Live Scoring</p>
+      </div>
+      <div class="no-print">
+        <button class="btn btn-light" id="printBtn" type="button">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="BB AD ICT Study Pages">
+      <a href="index.html">📚 Topic-Wise Q&amp;A</a>
+      <a href="dashboard.html">📊 Visual % Dashboard</a>
+      <a href="priority.html">🎯 Most &amp; Least Important</a>
+      <a href="exams.html" class="active">📝 Full 100-Mark Exams</a>
+      <a href="written.html">✍️ Written Exam Bank</a>
+      <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus &amp; Guide PDF</a>
+    </nav>
+
+    <div id="loadError" class="error-banner" style="display:none;"></div>
+
+    <section class="controls-panel no-print">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="examSelect">Full 100-Mark Exam Paper</label>
+          <select id="examSelect"></select>
+        </div>
+        <div class="field">
+          <label for="subjectSelect">Filter by Subject</label>
+          <select id="subjectSelect"></select>
+        </div>
+        <div class="field">
+          <label for="searchInput">Keyword Search</label>
+          <input id="searchInput" type="search" placeholder="Search Bangla / English / ICT keyword..." />
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="mode-tabs" role="tablist" aria-label="Viewer Mode">
+          <button type="button" class="mode-tab active" id="modePracticeBtn">Practice Exam Mode</button>
+          <button type="button" class="mode-tab" id="modeStudyBtn">Study / Solution Mode</button>
+        </div>
+
+        <div class="toggles">
+          <label id="showNotesLabel">
+            <input type="checkbox" id="showNotesToggle" checked />
+            Show Explanations
+          </label>
+          <button type="button" class="btn btn-outline" id="resetPracticeBtn">Reset Practice Score</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="score-bar no-print" id="scoreBar">
+      <div class="score-stats">
+        <span class="stat-pill">Answered: <span id="statAnswered">0</span> / <span id="statTotal">100</span></span>
+        <span class="stat-pill stat-correct">Correct: <span id="statCorrect">0</span></span>
+        <span class="stat-pill stat-wrong">Wrong: <span id="statWrong">0</span></span>
+        <span class="stat-pill stat-score">BB Score: <span id="statScore">0.00</span></span>
+        <span style="font-size:0.78rem; color:var(--muted);">(+1.00 / −0.25)</span>
+      </div>
+      <div class="timer-wrap">
+        <span class="timer-display" id="timerDisplay">60:00</span>
+        <button type="button" class="btn btn-primary" id="timerToggleBtn">Start 60m Timer</button>
+        <button type="button" class="btn btn-outline" id="timerResetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <div id="resultsSummary">Loading questions...</div>
+      <div id="examInfo"></div>
+    </div>
+
+    <div class="pagination no-print" id="paginationTop"></div>
+    <main id="questionsContainer"></main>
+    <div class="pagination no-print" id="paginationBottom"></div>
+
+    <footer class="attribution">
+      Bangladesh Bank AD (ICT) Full Exam Simulator • 10 Full 100-Mark Papers calibrated to DU CSE, BUET &amp; BIBM/BSC exam patterns.
+    </footer>
+  </div>
+
+  <script src="subject_topic_data.js"></script>
+  <script>
+    (function () {
+      const PAGE_SIZE = 50;
+
+      const loadErrorEl = document.getElementById("loadError");
+      if (!window.BB_ICT_TOPIC_DATA || !Array.isArray(window.BB_ICT_TOPIC_DATA.questions)) {
+        loadErrorEl.style.display = "block";
+        loadErrorEl.innerHTML =
+          "<strong>Could not load subject_topic_data.js.</strong> Make sure <code>subject_topic_data.js</code> is in the same folder as this file.";
+        document.getElementById("resultsSummary").textContent = "Data not loaded.";
+        return;
+      }
+
+      const DATA = window.BB_ICT_TOPIC_DATA;
+      const examsList = Array.isArray(DATA.exams) ? DATA.exams.slice() : [];
+      const syllabusList = Array.isArray(DATA.syllabus) ? DATA.syllabus.slice() : [];
+      const allQuestions = DATA.questions.slice();
+
+      examsList.sort((a, b) => (b.exam_order || 0) - (a.exam_order || 0));
+      allQuestions.sort((a, b) => (b.exam_order - a.exam_order) || (a.question_number - b.question_number));
+
+      const examMap = new Map();
+      for (const ex of examsList) examMap.set(ex.slug, ex);
+
+      function appendInlineFormatted(parent, text) {
+        const parts = String(text || "").split(/(`[^`\n]+`)/g);
+        for (const part of parts) {
+          if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+            const code = document.createElement("code");
+            code.className = "inline-code";
+            code.textContent = part.slice(1, -1);
+            parent.appendChild(code);
+          } else if (part) {
+            parent.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      function renderRichText(container, text) {
+        const str = String(text || "");
+        const fenceRegex = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = fenceRegex.exec(str)) !== null) {
+          if (match.index > lastIndex) {
+            const before = str.slice(lastIndex, match.index).replace(/\n+$/, "");
+            if (before) {
+              const span = document.createElement("div");
+              appendInlineFormatted(span, before);
+              container.appendChild(span);
+            }
+          }
+          const pre = document.createElement("pre");
+          pre.className = "code-block";
+          const code = document.createElement("code");
+          code.textContent = match[2].replace(/\n$/, "");
+          pre.appendChild(code);
+          container.appendChild(pre);
+          lastIndex = fenceRegex.lastIndex;
+        }
+        if (lastIndex < str.length) {
+          const rest = str.slice(lastIndex).replace(/^\n+/, "");
+          if (rest) {
+            const span = document.createElement("div");
+            appendInlineFormatted(span, rest);
+            container.appendChild(span);
+          }
+        }
+      }
+
+      const state = {
+        examSlug: examsList.length ? examsList[0].slug : "ALL",
+        subjectId: "ALL",
+        searchQuery: "",
+        mode: "practice",
+        showExplanations: true,
+        page: 1,
+        answers: new Map()
+      };
+
+      // 60-minute exam timer state
+      let timerSeconds = 3600;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerToggleBtn = document.getElementById("timerToggleBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+
+      function updateTimerUI() {
+        const mins = Math.floor(timerSeconds / 60);
+        const secs = timerSeconds % 60;
+        timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        timerDisplay.classList.toggle("urgent", timerSeconds <= 300);
+      }
+
+      timerToggleBtn.addEventListener("click", () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerToggleBtn.textContent = "Resume Timer";
+        } else {
+          timerToggleBtn.textContent = "Pause Timer";
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              timerToggleBtn.textContent = "Time Up!";
+            }
+          }, 1000);
+        }
+      });
+
+      timerResetBtn.addEventListener("click", () => {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerSeconds = 3600;
+        timerToggleBtn.textContent = "Start 60m Timer";
+        updateTimerUI();
+      });
+
+      const headerSubtitle = document.getElementById("headerSubtitle");
+      const examSelect = document.getElementById("examSelect");
+      const subjectSelect = document.getElementById("subjectSelect");
+      const searchInput = document.getElementById("searchInput");
+      const modePracticeBtn = document.getElementById("modePracticeBtn");
+      const modeStudyBtn = document.getElementById("modeStudyBtn");
+      const showNotesLabel = document.getElementById("showNotesLabel");
+      const showNotesToggle = document.getElementById("showNotesToggle");
+      const resetPracticeBtn = document.getElementById("resetPracticeBtn");
+      const scoreBar = document.getElementById("scoreBar");
+      const statAnswered = document.getElementById("statAnswered");
+      const statTotal = document.getElementById("statTotal");
+      const statCorrect = document.getElementById("statCorrect");
+      const statWrong = document.getElementById("statWrong");
+      const statScore = document.getElementById("statScore");
+      const resultsSummary = document.getElementById("resultsSummary");
+      const examInfo = document.getElementById("examInfo");
+      const paginationTop = document.getElementById("paginationTop");
+      const paginationBottom = document.getElementById("paginationBottom");
+      const questionsContainer = document.getElementById("questionsContainer");
+      const printBtn = document.getElementById("printBtn");
+
+      if (DATA.metadata) {
+        headerSubtitle.textContent =
+          `${DATA.metadata.total_exams} Full 100-Mark Papers • ${DATA.metadata.total_questions.toLocaleString()} Questions • 60-Min Timer & Live BB Scoring (+1.00 / −0.25)`;
+      }
+
+      for (const ex of examsList) {
+        const opt = document.createElement("option");
+        opt.value = ex.slug;
+        opt.textContent = `${ex.title} (${ex.ict_questions} ICT + ${ex.non_tech_questions} Non-Tech)`;
+        examSelect.appendChild(opt);
+      }
+      const allExamOpt = document.createElement("option");
+      allExamOpt.value = "ALL";
+      allExamOpt.textContent = `All 10 Exam Papers Combined (${allQuestions.length.toLocaleString()} Qs)`;
+      examSelect.appendChild(allExamOpt);
+      examSelect.value = state.examSlug;
+
+      const allSubOpt = document.createElement("option");
+      allSubOpt.value = "ALL";
+      allSubOpt.textContent = "All 11 Subjects";
+      subjectSelect.appendChild(allSubOpt);
+      const ictOpt = document.createElement("option");
+      ictOpt.value = "ICT_ONLY";
+      ictOpt.textContent = "Core Technical ICT Only (Subjects 1–8)";
+      subjectSelect.appendChild(ictOpt);
+      for (const sub of syllabusList) {
+        const opt = document.createElement("option");
+        opt.value = String(sub.subject_id);
+        opt.textContent = `${sub.subject_id}. ${sub.subject_en}`;
+        subjectSelect.appendChild(opt);
+      }
+
+      function getFilteredQuestions() {
+        const query = state.searchQuery.trim().toLowerCase();
+        return allQuestions.filter((q) => {
+          if (state.examSlug !== "ALL" && q.exam_slug !== state.examSlug) return false;
+          if (state.subjectId === "ICT_ONLY") {
+            if (q.subject_id > 8) return false;
+          } else if (state.subjectId !== "ALL") {
+            if (q.subject_id !== parseInt(state.subjectId, 10)) return false;
+          }
+          if (query) {
+            const hay = [q.question, q.option_a, q.option_b, q.option_c, q.option_d, q.solve_note, q.subject_en, q.topic_en]
+              .filter(Boolean).join("\n").toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateScoreBar() {
+        let totalInExam = 0, answered = 0, correct = 0, wrong = 0;
+        for (const q of allQuestions) {
+          if (state.examSlug !== "ALL" && q.exam_slug !== state.examSlug) continue;
+          totalInExam += 1;
+          const chosen = state.answers.get(q.id);
+          if (!chosen) continue;
+          answered += 1;
+          if (chosen === q.correct_answer) correct += 1;
+          else wrong += 1;
+        }
+        statTotal.textContent = String(totalInExam);
+        statAnswered.textContent = String(answered);
+        statCorrect.textContent = String(correct);
+        statWrong.textContent = String(wrong);
+        statScore.textContent = (correct - 0.25 * wrong).toFixed(2);
+      }
+
+      function renderPagination(container, totalItems, totalPages) {
+        container.innerHTML = "";
+        if (totalItems <= PAGE_SIZE) return;
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn btn-outline";
+        prevBtn.textContent = "← Previous";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener("click", () => { state.page = Math.max(1, state.page - 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+        const info = document.createElement("span");
+        info.style.fontSize = "0.88rem";
+        info.style.fontWeight = "600";
+        info.textContent = `Page ${state.page} of ${totalPages}`;
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-outline";
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener("click", () => { state.page = Math.min(totalPages, state.page + 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+        container.appendChild(prevBtn);
+        container.appendChild(info);
+        container.appendChild(nextBtn);
+      }
+
+      function render() {
+        const isPractice = state.mode === "practice";
+        scoreBar.style.display = isPractice ? "flex" : "none";
+        resetPracticeBtn.style.display = isPractice ? "inline-block" : "none";
+        showNotesLabel.style.display = isPractice ? "none" : "inline-flex";
+
+        const filtered = getFilteredQuestions();
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const startIdx = (state.page - 1) * PAGE_SIZE;
+        const endIdx = Math.min(totalItems, startIdx + PAGE_SIZE);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        resultsSummary.textContent = totalItems === 0
+          ? "Showing 0 questions"
+          : `Showing ${startIdx + 1}–${endIdx} of ${totalItems} questions`;
+
+        if (state.examSlug !== "ALL" && examMap.has(state.examSlug)) {
+          const ex = examMap.get(state.examSlug);
+          examInfo.textContent = `${ex.pattern_label} • ${ex.description} • 60 min`;
+        } else {
+          examInfo.textContent = "All 10 Simulated Exam Papers (1,000 Qs)";
+        }
+
+        renderPagination(paginationTop, totalItems, totalPages);
+        renderPagination(paginationBottom, totalItems, totalPages);
+        updateScoreBar();
+
+        questionsContainer.innerHTML = "";
+        if (pageItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No questions match the current filter.";
+          questionsContainer.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const q of pageItems) {
+          const card = document.createElement("article");
+          card.className = "question-card";
+          const chosen = state.answers.get(q.id) || "";
+          const correctAns = (q.correct_answer || "").trim().toUpperCase();
+
+          const qHeader = document.createElement("div");
+          qHeader.className = "q-header";
+          const badges = document.createElement("div");
+          badges.className = "q-badge-group";
+
+          const numBadge = document.createElement("span");
+          numBadge.className = "badge badge-exam";
+          numBadge.textContent = `${q.exam_title} • Q${q.question_number}`;
+          badges.appendChild(numBadge);
+
+          const subBadge = document.createElement("span");
+          subBadge.className = "badge badge-subject";
+          subBadge.textContent = q.subject_en;
+          badges.appendChild(subBadge);
+
+          const topBadge = document.createElement("span");
+          topBadge.className = "badge";
+          topBadge.textContent = q.topic_en;
+          badges.appendChild(topBadge);
+
+          if (q.high_yield) {
+            const hyBadge = document.createElement("span");
+            hyBadge.className = "badge badge-hy";
+            hyBadge.textContent = "★ High-Yield";
+            badges.appendChild(hyBadge);
+          }
+
+          qHeader.appendChild(badges);
+          card.appendChild(qHeader);
+
+          const qText = document.createElement("div");
+          qText.className = "q-text";
+          renderRichText(qText, q.question);
+          card.appendChild(qText);
+
+          const optGrid = document.createElement("div");
+          optGrid.className = "options-grid";
+          const optEntries = [
+            { key: "A", text: q.option_a },
+            { key: "B", text: q.option_b },
+            { key: "C", text: q.option_c },
+            { key: "D", text: q.option_d }
+          ];
+
+          for (const opt of optEntries) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            const keySpan = document.createElement("span");
+            keySpan.className = "opt-key";
+            keySpan.textContent = opt.key;
+            const textSpan = document.createElement("span");
+            appendInlineFormatted(textSpan, opt.text);
+            btn.appendChild(keySpan);
+            btn.appendChild(textSpan);
+
+            if (isPractice) {
+              if (chosen) {
+                btn.disabled = true;
+                if (opt.key === correctAns) btn.classList.add("is-correct");
+                else if (opt.key === chosen && chosen !== correctAns) btn.classList.add("is-wrong");
+              } else {
+                btn.addEventListener("click", () => { state.answers.set(q.id, opt.key); render(); });
+              }
+            } else {
+              btn.disabled = true;
+              if (opt.key === correctAns) btn.classList.add("is-correct");
+            }
+            optGrid.appendChild(btn);
+          }
+          card.appendChild(optGrid);
+
+          const shouldShowSolve = isPractice ? Boolean(chosen) : state.showExplanations;
+          if (shouldShowSolve) {
+            const solveBox = document.createElement("div");
+            solveBox.className = "solve-box";
+            const solveTitle = document.createElement("div");
+            solveTitle.className = "solve-title";
+            solveTitle.textContent = `Correct Answer: (${correctAns}) • Explanation`;
+            solveBox.appendChild(solveTitle);
+
+            const solveText = document.createElement("div");
+            solveText.className = "solve-text";
+            renderRichText(solveText, q.solve_note);
+            solveBox.appendChild(solveText);
+            card.appendChild(solveBox);
+          }
+
+          frag.appendChild(card);
+        }
+        questionsContainer.appendChild(frag);
+      }
+
+      examSelect.addEventListener("change", () => { state.examSlug = examSelect.value; state.page = 1; render(); });
+      subjectSelect.addEventListener("change", () => { state.subjectId = subjectSelect.value; state.page = 1; render(); });
+
+      let searchTimer = null;
+      searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => { state.searchQuery = searchInput.value; state.page = 1; render(); }, 180);
+      });
+
+      modePracticeBtn.addEventListener("click", () => {
+        state.mode = "practice";
+        modePracticeBtn.classList.add("active");
+        modeStudyBtn.classList.remove("active");
+        render();
+      });
+
+      modeStudyBtn.addEventListener("click", () => {
+        state.mode = "study";
+        modeStudyBtn.classList.add("active");
+        modePracticeBtn.classList.remove("active");
+        render();
+      });
+
+      showNotesToggle.addEventListener("change", () => { state.showExplanations = showNotesToggle.checked; render(); });
+
+      resetPracticeBtn.addEventListener("click", () => {
+        if (state.examSlug === "ALL") state.answers.clear();
+        else {
+          for (const q of allQuestions) {
+            if (q.exam_slug === state.examSlug) state.answers.delete(q.id);
+          }
+        }
+        render();
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+      updateTimerUI();
+      render();
+    })();
+  </script>
+</body>
+</html>

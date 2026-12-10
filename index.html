@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Bank AD (ICT) — Subject &amp; Syllabus Topic-Wise Q&amp;A</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #065f46;
+      --primary-hover: #064e3b;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --accent: #1d4ed8;
+      --accent-bg: #dbeafe;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --gold-text: #92400e;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+    }
+
+    header.topbar {
+      background: linear-gradient(135deg, #064e3b, #065f46 58%, #0f172a);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.topbar h1 {
+      margin: 0;
+      font-size: 1.36rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header.topbar .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button.btn-light {
+      background: #ffffff;
+      color: #065f46;
+    }
+
+    button.btn-light:hover { background: #ecfdf5; }
+
+    button.btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button.btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    button.btn-star-filter.active {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.page-nav a:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    nav.page-nav a.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .topic-group-divider {
+      margin: 18px 0 10px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #ecfdf5, #f8fafc);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      break-after: avoid;
+    }
+
+    .topic-group-divider:first-child { margin-top: 2px; }
+
+    .topic-group-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .topic-group-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Subject Grid Strip */
+    .subjects-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .subject-card {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-card:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .subject-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.16);
+    }
+
+    .sub-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sub-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .subject-card.active .sub-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sub-marks {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #ecfdf5;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sub-marks.nt {
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .sub-bn {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .sub-en {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    aside.topic-sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 4px 6px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .topic-btn:hover {
+      background: #f8fafc;
+      border-color: var(--border);
+    }
+
+    .topic-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .topic-btn-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .topic-btn-bn {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .topic-btn.active .topic-btn-bn { color: #065f46; }
+
+    .topic-btn-en {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .topic-count-pill {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .topic-btn.active .topic-count-pill {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .topic-bar-track {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background: #10b981;
+      border-radius: 999px;
+    }
+
+    .topic-btn.active .topic-bar-fill { background: #065f46; }
+
+    .topic-meta-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .main-col { min-width: 0; }
+
+    .syllabus-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .syllabus-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .syllabus-banner .en-sub {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .syllabus-banner .scope-text {
+      font-size: 0.85rem;
+      color: #334155;
+      margin: 0 0 8px;
+    }
+
+    .banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.89rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field select:focus,
+    .field input:focus {
+      outline: 2px solid rgba(6, 95, 70, 0.22);
+      border-color: var(--primary);
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      color: #334155;
+    }
+
+    .score-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+    }
+
+    .stat-correct { background: var(--correct-bg); color: var(--correct-text); }
+    .stat-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+    .stat-score { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .q-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-num { background: #0f172a; color: #ffffff; }
+    .badge-exam { background: var(--accent-bg); color: var(--accent); }
+    .badge-topic { background: #ecfdf5; color: #065f46; }
+    .badge-repeat { background: var(--gold-bg); color: var(--gold-text); border: 1px solid #fcd34d; }
+    .badge-hard { background: #fef2f2; color: #b91c1c; }
+    .badge-med { background: #eff6ff; color: #1d4ed8; }
+    .badge-easy { background: #f0fdf4; color: #15803d; }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bookmark-btn:hover { border-color: var(--gold-border); color: var(--gold-text); }
+    .bookmark-btn.saved { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
+
+    .q-text {
+      font-size: 1.01rem;
+      font-weight: 600;
+      margin-bottom: 11px;
+      white-space: pre-wrap;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", "Fira Code", monospace;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      font-weight: 400;
+      margin: 8px 0;
+      border: 1px solid #334155;
+      white-space: pre;
+    }
+
+    code.inline-code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+    .option-btn.is-correct .opt-key { background: var(--correct-border); color: #ffffff; }
+    .option-btn.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+    .option-btn.is-wrong .opt-key { background: var(--wrong-border); color: #ffffff; }
+
+    .solve-box {
+      margin-top: 11px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .solve-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+    }
+
+    .solve-text { white-space: pre-wrap; }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .error-banner {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    footer.attribution {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 22px 0 8px;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      aside.topic-sidebar { position: static; max-height: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print, nav.page-nav, .subjects-strip, aside.topic-sidebar, .controls-panel, .score-bar, .pagination, .header-actions, .bookmark-btn {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      header.topbar { background: none; color: #000000; border: 1px solid #cbd5e1; box-shadow: none; padding: 10px 14px; }
+      .question-card { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
+      pre.code-block { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div>
+        <h1>বাংলাদেশ ব্যাংক AD (ICT) — Subject &amp; Syllabus Topic-Wise Q&amp;A</h1>
+        <p class="subtitle" id="headerSubtitle">Bangladesh Bank Assistant Director (ICT) • 11 Subjects • 55 Syllabus Topics • 1,000 Exam-Calibrated MCQs</p>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn btn-light btn-star-filter" id="bookmarkFilterBtn" type="button">★ Saved (<span id="savedCount">0</span>)</button>
+        <button class="btn btn-light" id="printBtn" type="button">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="BB AD ICT Study Pages">
+      <a href="index.html" class="active">📚 Topic-Wise Q&amp;A</a>
+      <a href="dashboard.html">📊 Visual % Dashboard</a>
+      <a href="priority.html">🎯 Most &amp; Least Important</a>
+      <a href="exams.html">📝 Full 100-Mark Exams</a>
+      <a href="written.html">✍️ Written Exam Bank</a>
+      <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus &amp; Guide PDF</a>
+    </nav>
+
+    <div id="loadError" class="error-banner" style="display:none;"></div>
+
+    <section class="subjects-strip no-print" id="subjectsStrip" aria-label="BB AD ICT Subjects"></section>
+
+    <div class="workspace">
+      <aside class="topic-sidebar no-print" aria-label="Syllabus Topics">
+        <div class="sidebar-title">
+          <span>Syllabus Topics</span>
+          <span id="sidebarTopicCount"></span>
+        </div>
+        <div id="topicList"></div>
+      </aside>
+
+      <div class="main-col">
+        <section class="syllabus-banner" id="syllabusBanner"></section>
+
+        <section class="controls-panel no-print">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="eraSelect">Exam Pattern / Model Paper Filter</label>
+              <select id="eraSelect"></select>
+            </div>
+            <div class="field">
+              <label for="sortSelect">Sort Order</label>
+              <select id="sortSelect">
+                <option value="topic_serial" selected>Syllabus Topic Serial (Default)</option>
+                <option value="high_yield">★ High-Yield Concepts First</option>
+                <option value="hard_first">Difficulty (Hard → Easy)</option>
+                <option value="newest">Exam Paper Order (Model 01 → 10)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="searchInput">Keyword Search</label>
+              <input id="searchInput" type="search" placeholder="Search pointer, SQL, /26, RTGS, বাংলা..." />
+            </div>
+          </div>
+
+          <div class="mode-row">
+            <div class="mode-tabs" role="tablist" aria-label="Viewer Mode">
+              <button type="button" class="mode-tab active" id="modeStudyBtn">Study / Q&amp;A Mode</button>
+              <button type="button" class="mode-tab" id="modePracticeBtn">Practice Quiz Mode</button>
+            </div>
+
+            <div class="toggles">
+              <label id="showAnsLabel">
+                <input type="checkbox" id="showAnsToggle" checked />
+                Show Answers
+              </label>
+              <label id="showNotesLabel">
+                <input type="checkbox" id="showNotesToggle" checked />
+                Show Explanations
+              </label>
+              <label title="Show only high-frequency, high-yield core concepts">
+                <input type="checkbox" id="highYieldToggle" />
+                ★ High-Yield Only
+              </label>
+              <button type="button" class="btn btn-outline" id="resetPracticeBtn" style="display:none;">Reset Score</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="score-bar no-print" id="scoreBar" style="display:none;">
+          <div class="score-stats">
+            <span class="stat-pill">Answered: <span id="statAnswered">0</span></span>
+            <span class="stat-pill stat-correct">Correct: <span id="statCorrect">0</span></span>
+            <span class="stat-pill stat-wrong">Wrong: <span id="statWrong">0</span></span>
+            <span class="stat-pill stat-score">BB Score: <span id="statScore">0.00</span></span>
+          </div>
+          <div style="font-size:0.8rem; color: var(--muted);">
+            (+1.00 correct, −0.25 wrong)
+          </div>
+        </div>
+
+        <div class="meta-bar">
+          <div id="resultsSummary">Loading questions...</div>
+          <div id="activeFilterNote"></div>
+        </div>
+
+        <div class="pagination no-print" id="paginationTop"></div>
+        <main id="questionsContainer"></main>
+        <div class="pagination no-print" id="paginationBottom"></div>
+      </div>
+    </div>
+
+    <footer class="attribution">
+      Bangladesh Bank Assistant Director (ICT) Preparation Hub • Calibrated to DU CSE, BUET &amp; BIBM/BSC Exam Patterns • MIT Licensed Open Study Resource.
+    </footer>
+  </div>
+
+  <script src="subject_topic_data.js"></script>
+  <script>
+    (function () {
+      const PAGE_SIZE = 50;
+      const BOOKMARK_KEY = "bb_ad_ict_bookmarks_v1";
+
+      const loadErrorEl = document.getElementById("loadError");
+      if (!window.BB_ICT_TOPIC_DATA || !Array.isArray(window.BB_ICT_TOPIC_DATA.questions)) {
+        loadErrorEl.style.display = "block";
+        loadErrorEl.innerHTML =
+          "<strong>Could not load subject_topic_data.js.</strong> Make sure <code>subject_topic_data.js</code> is in the same folder as this HTML file.";
+        document.getElementById("resultsSummary").textContent = "Data not loaded.";
+        return;
+      }
+
+      const DATA = window.BB_ICT_TOPIC_DATA;
+      const syllabus = DATA.syllabus || [];
+      const examsList = DATA.exams || [];
+      const allQuestions = DATA.questions || [];
+
+      const subjectById = new Map();
+      const topicById = new Map();
+      const topicOrderMap = new Map();
+      let topicOrderCounter = 0;
+      for (const s of syllabus) {
+        subjectById.set(s.subject_id, s);
+        for (const t of s.topics) {
+          topicOrderCounter += 1;
+          topicById.set(t.id, t);
+          topicOrderMap.set(t.id, topicOrderCounter);
+        }
+      }
+
+      function loadBookmarks() {
+        try {
+          const raw = localStorage.getItem(BOOKMARK_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr.map(String));
+          }
+        } catch (e) {}
+        return new Set();
+      }
+
+      function saveBookmarks(setObj) {
+        try {
+          localStorage.setItem(BOOKMARK_KEY, JSON.stringify(Array.from(setObj)));
+        } catch (e) {}
+      }
+
+      // Safe rich text renderer: renders fenced ```code``` blocks and `inline code` using DOM nodes only
+      function appendInlineFormatted(parent, text) {
+        const parts = String(text || "").split(/(`[^`\n]+`)/g);
+        for (const part of parts) {
+          if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+            const code = document.createElement("code");
+            code.className = "inline-code";
+            code.textContent = part.slice(1, -1);
+            parent.appendChild(code);
+          } else if (part) {
+            parent.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      function renderRichText(container, text) {
+        const str = String(text || "");
+        const fenceRegex = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = fenceRegex.exec(str)) !== null) {
+          if (match.index > lastIndex) {
+            const before = str.slice(lastIndex, match.index).replace(/\n+$/, "");
+            if (before) {
+              const span = document.createElement("div");
+              appendInlineFormatted(span, before);
+              container.appendChild(span);
+            }
+          }
+          const pre = document.createElement("pre");
+          pre.className = "code-block";
+          const code = document.createElement("code");
+          code.textContent = match[2].replace(/\n$/, "");
+          pre.appendChild(code);
+          container.appendChild(pre);
+          lastIndex = fenceRegex.lastIndex;
+        }
+        if (lastIndex < str.length) {
+          const rest = str.slice(lastIndex).replace(/^\n+/, "");
+          if (rest) {
+            const span = document.createElement("div");
+            appendInlineFormatted(span, rest);
+            container.appendChild(span);
+          }
+        }
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramSub = parseInt(urlParams.get("subject"), 10);
+      const paramTopic = urlParams.get("topic");
+      const paramEra = urlParams.get("era");
+
+      let initSubjectId = syllabus.length ? syllabus[0].subject_id : 1;
+      let initTopicId = "ALL";
+      if (!isNaN(paramSub) && subjectById.has(paramSub)) {
+        initSubjectId = paramSub;
+      }
+      if (paramTopic && topicById.has(paramTopic)) {
+        for (const s of syllabus) {
+          if (s.topics.some((t) => t.id === paramTopic)) {
+            initSubjectId = s.subject_id;
+            initTopicId = paramTopic;
+            break;
+          }
+        }
+      }
+
+      const state = {
+        subjectId: initSubjectId,
+        topicId: initTopicId,
+        eraFilter: "ALL",
+        sortBy: "topic_serial",
+        searchQuery: "",
+        mode: "study",
+        showAnswers: true,
+        showExplanations: true,
+        highYieldOnly: false,
+        bookmarkedOnly: false,
+        page: 1,
+        answers: new Map(),
+        bookmarks: loadBookmarks()
+      };
+
+      const headerSubtitle = document.getElementById("headerSubtitle");
+      const subjectsStrip = document.getElementById("subjectsStrip");
+      const sidebarTopicCount = document.getElementById("sidebarTopicCount");
+      const topicList = document.getElementById("topicList");
+      const syllabusBanner = document.getElementById("syllabusBanner");
+      const eraSelect = document.getElementById("eraSelect");
+      const sortSelect = document.getElementById("sortSelect");
+      const searchInput = document.getElementById("searchInput");
+      const modeStudyBtn = document.getElementById("modeStudyBtn");
+      const modePracticeBtn = document.getElementById("modePracticeBtn");
+      const showAnsLabel = document.getElementById("showAnsLabel");
+      const showAnsToggle = document.getElementById("showAnsToggle");
+      const showNotesLabel = document.getElementById("showNotesLabel");
+      const showNotesToggle = document.getElementById("showNotesToggle");
+      const highYieldToggle = document.getElementById("highYieldToggle");
+      const resetPracticeBtn = document.getElementById("resetPracticeBtn");
+      const bookmarkFilterBtn = document.getElementById("bookmarkFilterBtn");
+      const savedCountEl = document.getElementById("savedCount");
+      const scoreBar = document.getElementById("scoreBar");
+      const statAnswered = document.getElementById("statAnswered");
+      const statCorrect = document.getElementById("statCorrect");
+      const statWrong = document.getElementById("statWrong");
+      const statScore = document.getElementById("statScore");
+      const resultsSummary = document.getElementById("resultsSummary");
+      const activeFilterNote = document.getElementById("activeFilterNote");
+      const paginationTop = document.getElementById("paginationTop");
+      const paginationBottom = document.getElementById("paginationBottom");
+      const questionsContainer = document.getElementById("questionsContainer");
+      const printBtn = document.getElementById("printBtn");
+
+      if (DATA.metadata) {
+        headerSubtitle.textContent =
+          `Bangladesh Bank AD (ICT) Syllabus • ${DATA.metadata.total_subjects} Subjects • ${DATA.metadata.total_topics} Topics • ${DATA.metadata.total_questions.toLocaleString()} MCQs (${DATA.metadata.ict_questions} Core ICT + ${DATA.metadata.non_tech_questions} Screening)`;
+      }
+
+      const quickGroup = document.createElement("optgroup");
+      quickGroup.label = "Exam Pattern Filters";
+      const quickOptions = [
+        { val: "ALL", label: "All 10 Exam Papers Combined (1,000 Qs)" },
+        { val: "DU_CSE", label: "DU CSE Pattern (Papers 01–04 • 400 Qs)" },
+        { val: "BUET_TECH", label: "BUET Technical Pattern (Papers 05–07 • 300 Qs)" },
+        { val: "BIBM_BSC", label: "BIBM / BSC Balanced Pattern (Papers 08–10 • 300 Qs)" },
+        { val: "HIGH_YIELD", label: "★ High-Yield Core Concepts Only" }
+      ];
+      for (const o of quickOptions) {
+        const opt = document.createElement("option");
+        opt.value = o.val;
+        opt.textContent = o.label;
+        quickGroup.appendChild(opt);
+      }
+      eraSelect.appendChild(quickGroup);
+
+      const singleGroup = document.createElement("optgroup");
+      singleGroup.label = "Single 100-Mark Model Paper";
+      for (const ex of examsList) {
+        const opt = document.createElement("option");
+        opt.value = "EXAM:" + ex.slug;
+        opt.textContent = `${ex.short_title} (${ex.total_questions} Qs)`;
+        singleGroup.appendChild(opt);
+      }
+      eraSelect.appendChild(singleGroup);
+
+      if (paramEra && Array.from(eraSelect.options).some((o) => o.value === paramEra)) {
+        state.eraFilter = paramEra;
+        eraSelect.value = paramEra;
+      }
+
+      function renderSubjectsStrip() {
+        subjectsStrip.innerHTML = "";
+        for (const s of syllabus) {
+          const isNT = s.category !== "ICT";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "subject-card" + (s.subject_id === state.subjectId ? " active" : "");
+          btn.innerHTML = `
+            <div class="sub-card-top">
+              <span class="sub-num">Sub ${s.subject_id}</span>
+              <span class="sub-marks ${isNT ? "nt" : ""}">${isNT ? "Screening" : "Core ICT"} • ~${s.prelim_marks_target}m</span>
+            </div>
+            <div class="sub-bn"></div>
+            <div class="sub-en">
+              <span class="en-name"></span>
+              <strong>${s.total_questions} Qs</strong>
+            </div>
+          `;
+          btn.querySelector(".sub-bn").textContent = s.subject_bn;
+          btn.querySelector(".en-name").textContent = s.subject_en;
+          btn.addEventListener("click", () => {
+            if (state.subjectId !== s.subject_id || state.bookmarkedOnly) {
+              state.bookmarkedOnly = false;
+              state.subjectId = s.subject_id;
+              state.topicId = "ALL";
+              state.page = 1;
+              renderAll();
+            }
+          });
+          subjectsStrip.appendChild(btn);
+        }
+      }
+
+      function renderTopicSidebar() {
+        const sub = subjectById.get(state.subjectId);
+        if (!sub) return;
+        sidebarTopicCount.textContent = `${sub.topics.length} topics`;
+        topicList.innerHTML = "";
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "topic-btn" + (state.topicId === "ALL" ? " active" : "");
+        allBtn.innerHTML = `
+          <div class="topic-btn-head">
+            <div>
+              <div class="topic-btn-bn">সকল টপিক (All Topics)</div>
+              <div class="topic-btn-en">All topics in ${sub.subject_en}</div>
+            </div>
+            <span class="topic-count-pill">${sub.total_questions}</span>
+          </div>
+          <div class="topic-meta-sub">
+            <span>★ High-Yield: ${sub.high_yield_questions} Qs</span>
+            <span>Written: ${sub.written_weight}</span>
+          </div>
+        `;
+        allBtn.addEventListener("click", () => {
+          state.bookmarkedOnly = false;
+          state.topicId = "ALL";
+          state.page = 1;
+          renderAll();
+        });
+        topicList.appendChild(allBtn);
+
+        const maxTopicCount = Math.max(1, ...sub.topics.map((t) => t.total_questions));
+
+        for (const t of sub.topics) {
+          const pct = Math.max(6, Math.round((100 * t.total_questions) / maxTopicCount));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-btn" + (state.topicId === t.id ? " active" : "");
+
+          const head = document.createElement("div");
+          head.className = "topic-btn-head";
+          const titleWrap = document.createElement("div");
+          const bnDiv = document.createElement("div");
+          bnDiv.className = "topic-btn-bn";
+          bnDiv.textContent = t.title_bn;
+          const enDiv = document.createElement("div");
+          enDiv.className = "topic-btn-en";
+          enDiv.textContent = t.title_en;
+          titleWrap.appendChild(bnDiv);
+          titleWrap.appendChild(enDiv);
+
+          const pill = document.createElement("span");
+          pill.className = "topic-count-pill";
+          pill.textContent = String(t.total_questions);
+
+          head.appendChild(titleWrap);
+          head.appendChild(pill);
+          btn.appendChild(head);
+
+          const track = document.createElement("div");
+          track.className = "topic-bar-track";
+          const fill = document.createElement("div");
+          fill.className = "topic-bar-fill";
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+          btn.appendChild(track);
+
+          const meta = document.createElement("div");
+          meta.className = "topic-meta-sub";
+          const leftMeta = document.createElement("span");
+          leftMeta.textContent = `★ High-Yield: ${t.high_yield_questions}`;
+          const rightMeta = document.createElement("span");
+          rightMeta.textContent = `${Math.round((100 * t.total_questions) / Math.max(1, sub.total_questions))}% of subject`;
+          meta.appendChild(leftMeta);
+          meta.appendChild(rightMeta);
+          btn.appendChild(meta);
+
+          btn.addEventListener("click", () => {
+            state.bookmarkedOnly = false;
+            state.topicId = t.id;
+            state.page = 1;
+            renderAll();
+          });
+          topicList.appendChild(btn);
+        }
+      }
+
+      function renderBanner() {
+        const sub = subjectById.get(state.subjectId);
+        if (!sub) return;
+        syllabusBanner.innerHTML = "";
+
+        if (state.bookmarkedOnly) {
+          const h2 = document.createElement("h2");
+          h2.textContent = `★ Saved Revision Questions (${state.bookmarks.size})`;
+          const p = document.createElement("p");
+          p.className = "scope-text";
+          p.textContent = "Showing all bookmarked questions across all 11 Bangladesh Bank AD (ICT) subjects. Click '★ Saved' in the top bar again to return.";
+          syllabusBanner.appendChild(h2);
+          syllabusBanner.appendChild(p);
+          return;
+        }
+
+        const h2 = document.createElement("h2");
+        const enSub = document.createElement("div");
+        enSub.className = "en-sub";
+        const scope = document.createElement("p");
+        scope.className = "scope-text";
+        const pills = document.createElement("div");
+        pills.className = "banner-pills";
+
+        function addPill(text, cls) {
+          const sp = document.createElement("span");
+          sp.className = "badge " + (cls || "");
+          sp.textContent = text;
+          pills.appendChild(sp);
+        }
+
+        if (state.topicId === "ALL") {
+          h2.textContent = `${sub.subject_id}. ${sub.subject_bn}`;
+          enSub.textContent = sub.subject_en;
+          scope.textContent = `All ${sub.topics.length} syllabus topics combined across DU CSE, BUET Technical, and BIBM/BSC exam patterns. Pick a topic on the left to focus your study.`;
+          addPill(`Track: ${sub.category}`, "badge-topic");
+          addPill(`Target Prelim Marks: ~${sub.prelim_marks_target}`, "badge-topic");
+          addPill(`Written Weight: ${sub.written_weight}`, "badge-exam");
+          addPill(`Total MCQs: ${sub.total_questions}`, "");
+          addPill(`★ High-Yield: ${sub.high_yield_questions}`, "badge-repeat");
+        } else {
+          const t = topicById.get(state.topicId);
+          if (!t) return;
+          h2.textContent = t.title_bn;
+          enSub.textContent = `${sub.subject_en} → ${t.title_en}`;
+          scope.textContent = `Syllabus Scope: ${t.subtopics}`;
+          addPill(t.section || sub.category, "badge-topic");
+          addPill(`Total MCQs: ${t.total_questions}`, "badge-exam");
+          addPill(`★ High-Yield: ${t.high_yield_questions}`, "badge-repeat");
+        }
+
+        syllabusBanner.appendChild(h2);
+        syllabusBanner.appendChild(enSub);
+        syllabusBanner.appendChild(scope);
+        syllabusBanner.appendChild(pills);
+      }
+
+      const DIFF_RANK = { Hard: 3, Medium: 2, Easy: 1 };
+
+      function getFilteredQuestions() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const list = allQuestions.filter((q) => {
+          if (state.bookmarkedOnly) {
+            if (!state.bookmarks.has(q.id)) return false;
+          } else {
+            if (q.subject_id !== state.subjectId) return false;
+            if (state.topicId !== "ALL" && q.topic_id !== state.topicId) return false;
+          }
+
+          if (state.eraFilter === "DU_CSE" && q.exam_pattern !== "DU_CSE") return false;
+          if (state.eraFilter === "BUET_TECH" && q.exam_pattern !== "BUET_TECH") return false;
+          if (state.eraFilter === "BIBM_BSC" && q.exam_pattern !== "BIBM_BSC") return false;
+          if (state.eraFilter === "HIGH_YIELD" && !q.high_yield) return false;
+          if (state.eraFilter.startsWith("EXAM:")) {
+            if (q.exam_slug !== state.eraFilter.slice(5)) return false;
+          }
+
+          if (state.highYieldOnly && !q.high_yield) return false;
+
+          if (query) {
+            const hay = [q.question, q.option_a, q.option_b, q.option_c, q.option_d, q.solve_note, q.topic_bn, q.topic_en, q.exam_title]
+              .filter(Boolean).join("\n").toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === "topic_serial") {
+            return (topicOrderMap.get(a.topic_id) || 999) - (topicOrderMap.get(b.topic_id) || 999)
+              || (b.high_yield ? 1 : 0) - (a.high_yield ? 1 : 0)
+              || (b.exam_order - a.exam_order)
+              || (a.question_number - b.question_number);
+          }
+          if (state.sortBy === "high_yield") {
+            return (b.high_yield ? 1 : 0) - (a.high_yield ? 1 : 0)
+              || (DIFF_RANK[b.difficulty] || 0) - (DIFF_RANK[a.difficulty] || 0)
+              || (topicOrderMap.get(a.topic_id) || 999) - (topicOrderMap.get(b.topic_id) || 999);
+          }
+          if (state.sortBy === "hard_first") {
+            return (DIFF_RANK[b.difficulty] || 0) - (DIFF_RANK[a.difficulty] || 0)
+              || (b.high_yield ? 1 : 0) - (a.high_yield ? 1 : 0)
+              || (topicOrderMap.get(a.topic_id) || 999) - (topicOrderMap.get(b.topic_id) || 999);
+          }
+          return (b.exam_order - a.exam_order) || (a.question_number - b.question_number);
+        });
+
+        return list;
+      }
+
+      function updateScoreBar(filtered) {
+        let answered = 0, correct = 0, wrong = 0;
+        for (const q of filtered) {
+          const chosen = state.answers.get(q.id);
+          if (!chosen) continue;
+          answered += 1;
+          if (chosen === q.correct_answer) correct += 1;
+          else wrong += 1;
+        }
+        statAnswered.textContent = String(answered);
+        statCorrect.textContent = String(correct);
+        statWrong.textContent = String(wrong);
+        statScore.textContent = (correct - 0.25 * wrong).toFixed(2);
+      }
+
+      function renderPagination(container, totalItems, totalPages) {
+        container.innerHTML = "";
+        if (totalItems <= PAGE_SIZE) return;
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn btn-outline";
+        prevBtn.textContent = "← Previous";
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener("click", () => {
+          state.page = Math.max(1, state.page - 1);
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const info = document.createElement("span");
+        info.style.fontSize = "0.88rem";
+        info.style.fontWeight = "600";
+        info.textContent = `Page ${state.page} of ${totalPages}`;
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-outline";
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener("click", () => {
+          state.page = Math.min(totalPages, state.page + 1);
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        container.appendChild(prevBtn);
+        container.appendChild(info);
+        container.appendChild(nextBtn);
+      }
+
+      function renderQuestions() {
+        const isPractice = state.mode === "practice";
+        scoreBar.style.display = isPractice ? "flex" : "none";
+        resetPracticeBtn.style.display = isPractice ? "inline-block" : "none";
+        showAnsLabel.style.display = isPractice ? "none" : "inline-flex";
+        showNotesLabel.style.display = isPractice ? "none" : "inline-flex";
+
+        savedCountEl.textContent = String(state.bookmarks.size);
+        bookmarkFilterBtn.classList.toggle("active", state.bookmarkedOnly);
+
+        const filtered = getFilteredQuestions();
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const startIdx = (state.page - 1) * PAGE_SIZE;
+        const endIdx = Math.min(totalItems, startIdx + PAGE_SIZE);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        resultsSummary.textContent = totalItems === 0
+          ? "Showing 0 questions"
+          : `Showing ${startIdx + 1}–${endIdx} of ${totalItems} questions`;
+
+        const notes = [];
+        if (state.highYieldOnly) notes.push("★ High-Yield Only");
+        if (state.eraFilter !== "ALL") notes.push(eraSelect.options[eraSelect.selectedIndex].textContent);
+        activeFilterNote.textContent = notes.join(" • ");
+
+        renderPagination(paginationTop, totalItems, totalPages);
+        renderPagination(paginationBottom, totalItems, totalPages);
+        updateScoreBar(filtered);
+
+        questionsContainer.innerHTML = "";
+
+        if (pageItems.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = state.bookmarkedOnly
+            ? "No saved questions yet. Click '☆ Save' on any question card to bookmark it for revision."
+            : "No questions match the current filters. Try switching to 'All 10 Exam Papers Combined' or clearing the search box.";
+          questionsContainer.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        const showTopicDividers = state.sortBy === "topic_serial" && (state.topicId === "ALL" || state.bookmarkedOnly);
+        let lastRenderedTopicKey = "";
+        const topicCountsInFiltered = new Map();
+        if (showTopicDividers) {
+          for (const fq of filtered) {
+            const k = `${fq.subject_id}::${fq.topic_id}`;
+            topicCountsInFiltered.set(k, (topicCountsInFiltered.get(k) || 0) + 1);
+          }
+        }
+
+        pageItems.forEach((q, idxOnPage) => {
+          if (showTopicDividers) {
+            const tKey = `${q.subject_id}::${q.topic_id}`;
+            if (tKey !== lastRenderedTopicKey) {
+              lastRenderedTopicKey = tKey;
+              const div = document.createElement("div");
+              div.className = "topic-group-divider";
+              const left = document.createElement("div");
+              const tTitle = document.createElement("div");
+              tTitle.className = "topic-group-title";
+              tTitle.textContent = q.topic_bn;
+              const tSub = document.createElement("div");
+              tSub.className = "topic-group-sub";
+              tSub.textContent = state.bookmarkedOnly ? `${q.subject_en} → ${q.topic_en}` : q.topic_en;
+              left.appendChild(tTitle);
+              left.appendChild(tSub);
+
+              const cntBadge = document.createElement("span");
+              cntBadge.className = "badge badge-exam";
+              cntBadge.textContent = `${topicCountsInFiltered.get(tKey) || 0} Qs in this topic`;
+
+              div.appendChild(left);
+              div.appendChild(cntBadge);
+              frag.appendChild(div);
+            }
+          }
+
+          const card = document.createElement("article");
+          card.className = "question-card";
+
+          const chosen = state.answers.get(q.id) || "";
+          const correctAns = (q.correct_answer || "").trim().toUpperCase();
+          const isSaved = state.bookmarks.has(q.id);
+
+          const qHeader = document.createElement("div");
+          qHeader.className = "q-header";
+          const badges = document.createElement("div");
+          badges.className = "q-badge-group";
+
+          const seqBadge = document.createElement("span");
+          seqBadge.className = "badge badge-num";
+          seqBadge.textContent = `#${startIdx + idxOnPage + 1}`;
+          badges.appendChild(seqBadge);
+
+          const examBadge = document.createElement("span");
+          examBadge.className = "badge badge-exam";
+          examBadge.textContent = `${q.exam_title} • Q${q.question_number}`;
+          badges.appendChild(examBadge);
+
+          if (state.topicId === "ALL" || state.bookmarkedOnly) {
+            const topicBadge = document.createElement("span");
+            topicBadge.className = "badge badge-topic";
+            topicBadge.textContent = q.topic_en;
+            badges.appendChild(topicBadge);
+          }
+
+          if (q.high_yield) {
+            const hyBadge = document.createElement("span");
+            hyBadge.className = "badge badge-repeat";
+            hyBadge.textContent = "★ High-Yield";
+            badges.appendChild(hyBadge);
+          }
+
+          const diffBadge = document.createElement("span");
+          diffBadge.className = "badge " + (q.difficulty === "Hard" ? "badge-hard" : q.difficulty === "Easy" ? "badge-easy" : "badge-med");
+          diffBadge.textContent = q.difficulty || "Medium";
+          badges.appendChild(diffBadge);
+
+          const bmBtn = document.createElement("button");
+          bmBtn.type = "button";
+          bmBtn.className = "bookmark-btn" + (isSaved ? " saved" : "");
+          bmBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+          bmBtn.addEventListener("click", () => {
+            if (state.bookmarks.has(q.id)) state.bookmarks.delete(q.id);
+            else state.bookmarks.add(q.id);
+            saveBookmarks(state.bookmarks);
+            renderBanner();
+            renderQuestions();
+          });
+
+          qHeader.appendChild(badges);
+          qHeader.appendChild(bmBtn);
+          card.appendChild(qHeader);
+
+          const qText = document.createElement("div");
+          qText.className = "q-text";
+          renderRichText(qText, q.question);
+          card.appendChild(qText);
+
+          const optGrid = document.createElement("div");
+          optGrid.className = "options-grid";
+          const optEntries = [
+            { key: "A", text: q.option_a },
+            { key: "B", text: q.option_b },
+            { key: "C", text: q.option_c },
+            { key: "D", text: q.option_d }
+          ];
+
+          for (const opt of optEntries) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+
+            const keySpan = document.createElement("span");
+            keySpan.className = "opt-key";
+            keySpan.textContent = opt.key;
+
+            const textSpan = document.createElement("span");
+            appendInlineFormatted(textSpan, opt.text);
+
+            btn.appendChild(keySpan);
+            btn.appendChild(textSpan);
+
+            if (isPractice) {
+              if (chosen) {
+                btn.disabled = true;
+                if (opt.key === correctAns) btn.classList.add("is-correct");
+                else if (opt.key === chosen && chosen !== correctAns) btn.classList.add("is-wrong");
+              } else {
+                btn.addEventListener("click", () => {
+                  state.answers.set(q.id, opt.key);
+                  renderQuestions();
+                });
+              }
+            } else {
+              btn.disabled = true;
+              if (state.showAnswers && opt.key === correctAns) btn.classList.add("is-correct");
+            }
+            optGrid.appendChild(btn);
+          }
+          card.appendChild(optGrid);
+
+          const shouldShowSolve = isPractice ? Boolean(chosen) : (state.showAnswers && state.showExplanations);
+          if (shouldShowSolve) {
+            const solveBox = document.createElement("div");
+            solveBox.className = "solve-box";
+
+            const solveTitle = document.createElement("div");
+            solveTitle.className = "solve-title";
+            solveTitle.textContent = `Correct Answer: (${correctAns}) • Explanation`;
+            solveBox.appendChild(solveTitle);
+
+            const solveText = document.createElement("div");
+            solveText.className = "solve-text";
+            renderRichText(solveText, q.solve_note);
+            solveBox.appendChild(solveText);
+
+            card.appendChild(solveBox);
+          }
+
+          frag.appendChild(card);
+        });
+
+        questionsContainer.appendChild(frag);
+      }
+
+      function renderAll() {
+        renderSubjectsStrip();
+        renderTopicSidebar();
+        renderBanner();
+        renderQuestions();
+      }
+
+      eraSelect.addEventListener("change", () => { state.eraFilter = eraSelect.value; state.page = 1; renderQuestions(); });
+      sortSelect.addEventListener("change", () => { state.sortBy = sortSelect.value; state.page = 1; renderQuestions(); });
+
+      let searchTimer = null;
+      searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => { state.searchQuery = searchInput.value; state.page = 1; renderQuestions(); }, 180);
+      });
+
+      modeStudyBtn.addEventListener("click", () => {
+        state.mode = "study";
+        modeStudyBtn.classList.add("active");
+        modePracticeBtn.classList.remove("active");
+        renderQuestions();
+      });
+
+      modePracticeBtn.addEventListener("click", () => {
+        state.mode = "practice";
+        modePracticeBtn.classList.add("active");
+        modeStudyBtn.classList.remove("active");
+        renderQuestions();
+      });
+
+      showAnsToggle.addEventListener("change", () => { state.showAnswers = showAnsToggle.checked; renderQuestions(); });
+      showNotesToggle.addEventListener("change", () => { state.showExplanations = showNotesToggle.checked; renderQuestions(); });
+      highYieldToggle.addEventListener("change", () => { state.highYieldOnly = highYieldToggle.checked; state.page = 1; renderQuestions(); });
+
+      resetPracticeBtn.addEventListener("click", () => {
+        const filtered = getFilteredQuestions();
+        for (const q of filtered) state.answers.delete(q.id);
+        renderQuestions();
+      });
+
+      bookmarkFilterBtn.addEventListener("click", () => {
+        state.bookmarkedOnly = !state.bookmarkedOnly;
+        state.page = 1;
+        renderAll();
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

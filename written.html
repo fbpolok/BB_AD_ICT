@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Bank AD (ICT) — Written Exam Question Bank &amp; Model Solutions</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #065f46;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --gold-text: #92400e;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    .page-wrap { max-width: 1320px; margin: 0 auto; padding: 14px 16px 36px; }
+
+    header.topbar {
+      background: linear-gradient(135deg, #064e3b, #065f46 58%, #0f172a);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.topbar h1 { margin: 0; font-size: 1.36rem; font-weight: 700; }
+    header.topbar .subtitle { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button.btn-light { background: #ffffff; color: #065f46; }
+    button.btn-light:hover { background: #ecfdf5; }
+    button.btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
+    button.btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    button.btn-primary { background: var(--primary); color: #ffffff; }
+    button.btn-primary:hover { background: #064e3b; }
+    button.btn-star-filter.active { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.page-nav a:hover { background: #f1f5f9; color: var(--text); }
+    nav.page-nav a.active { background: var(--primary); color: #ffffff; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    aside.sec-sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 4px 6px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sec-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sec-btn:hover { background: #f8fafc; border-color: var(--border); }
+    .sec-btn.active { background: var(--primary-light); border-color: var(--primary); }
+    .sec-btn-title { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .sec-btn.active .sec-btn-title { color: var(--primary); }
+    .sec-btn-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .sec-pill { font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+    .sec-btn.active .sec-pill { background: var(--primary); color: #ffffff; }
+
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .controls-left { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .controls-left select,
+    .controls-left input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .controls-left input { flex: 1; min-width: 200px; }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .p-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .p-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-id { background: #0f172a; color: #ffffff; }
+    .badge-marks { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-must { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-high { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .badge-style { background: #dbeafe; color: #1d4ed8; }
+
+    .p-title { margin: 0 0 8px; font-size: 1.08rem; font-weight: 700; color: var(--text); }
+
+    .p-body {
+      font-size: 0.96rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.85rem;
+      line-height: 1.48;
+      margin: 8px 0;
+      border: 1px solid #334155;
+      white-space: pre;
+    }
+
+    code.inline-code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.88em;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .sol-toggle-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .solution-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+    }
+
+    .sol-label { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+
+    .takeaway-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #78350f;
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bookmark-btn.saved { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
+
+    .error-banner { background: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca; border-radius: 10px; padding: 16px; margin: 14px 0; }
+    footer.attribution { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      aside.sec-sidebar { position: static; max-height: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print, nav.page-nav, aside.sec-sidebar, .controls-panel, .header-actions, .bookmark-btn, .sol-toggle-row { display: none !important; }
+      .workspace { display: block; }
+      .solution-box { display: block !important; }
+      header.topbar { background: none; color: #000; border: 1px solid #cbd5e1; box-shadow: none; }
+      .problem-card { box-shadow: none; border: 1px solid #cbd5e1; }
+      pre.code-block { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div>
+        <h1>বাংলাদেশ ব্যাংক AD (ICT) — Written Exam Question Bank</h1>
+        <p class="subtitle" id="headerSubtitle">48 Fully Solved Written Problems • C/C++ Coding, DSA, SQL, VLSM Subnetting, Banker's Algorithm, Banking ICT &amp; Focus Writing</p>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn btn-light btn-star-filter" id="bookmarkFilterBtn" type="button">★ Saved (<span id="savedCount">0</span>)</button>
+        <button class="btn btn-light" id="expandAllBtn" type="button">Show All Solutions</button>
+        <button class="btn btn-light" id="printBtn" type="button">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="BB AD ICT Study Pages">
+      <a href="index.html">📚 Topic-Wise Q&amp;A</a>
+      <a href="dashboard.html">📊 Visual % Dashboard</a>
+      <a href="priority.html">🎯 Most &amp; Least Important</a>
+      <a href="exams.html">📝 Full 100-Mark Exams</a>
+      <a href="written.html" class="active">✍️ Written Exam Bank</a>
+      <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus &amp; Guide PDF</a>
+    </nav>
+
+    <div id="loadError" class="error-banner" style="display:none;"></div>
+
+    <div class="workspace">
+      <aside class="sec-sidebar no-print" aria-label="Written Sections">
+        <div class="sidebar-title">
+          <span>Written Exam Sections</span>
+          <span id="sectionCount"></span>
+        </div>
+        <div id="sectionList"></div>
+      </aside>
+
+      <div>
+        <section class="controls-panel no-print">
+          <div class="controls-left">
+            <select id="prioritySelect">
+              <option value="ALL">All Priorities</option>
+              <option value="Must-Master">🔥 Must-Master</option>
+              <option value="High">⭐ High Priority</option>
+              <option value="Standard">📘 Standard</option>
+            </select>
+            <select id="styleSelect">
+              <option value="ALL">All Faculty Styles</option>
+              <option value="DU_CSE">DU CSE Pattern</option>
+              <option value="BUET_TECH">BUET Technical</option>
+              <option value="BIBM_BSC">BIBM / BSC Pattern</option>
+            </select>
+            <input type="search" id="searchInput" placeholder="Search SQL, VLSM, Banker's, Heap, RTGS, K-Map..." />
+          </div>
+          <div id="countSummary" style="font-size:0.84rem; font-weight:600; color:var(--muted);"></div>
+        </section>
+
+        <main id="problemsContainer"></main>
+      </div>
+    </div>
+
+    <footer class="attribution">
+      Bangladesh Bank Assistant Director (ICT) Written Exam Preparation Bank • Merit-Decider Stage (100–200 Marks • 2 Hours).
+    </footer>
+  </div>
+
+  <script src="written_data.js"></script>
+  <script>
+    (function () {
+      const BOOKMARK_KEY = "bb_ad_ict_written_bookmarks_v1";
+      const loadErrorEl = document.getElementById("loadError");
+      if (!window.BB_ICT_WRITTEN_DATA || !Array.isArray(window.BB_ICT_WRITTEN_DATA.problems)) {
+        loadErrorEl.style.display = "block";
+        loadErrorEl.innerHTML =
+          "<strong>Could not load written_data.js.</strong> Keep <code>written_data.js</code> in the same folder as this HTML file.";
+        return;
+      }
+
+      const DATA = window.BB_ICT_WRITTEN_DATA;
+      const sections = DATA.sections || [];
+      const problems = DATA.problems || [];
+
+      function loadBookmarks() {
+        try {
+          const raw = localStorage.getItem(BOOKMARK_KEY);
+          if (raw) return new Set(JSON.parse(raw).map(String));
+        } catch (e) {}
+        return new Set();
+      }
+      function saveBookmarks(setObj) {
+        try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(Array.from(setObj))); } catch (e) {}
+      }
+
+      function appendInlineFormatted(parent, text) {
+        const parts = String(text || "").split(/(`[^`\n]+`)/g);
+        for (const part of parts) {
+          if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+            const code = document.createElement("code");
+            code.className = "inline-code";
+            code.textContent = part.slice(1, -1);
+            parent.appendChild(code);
+          } else if (part) {
+            parent.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      function renderRichText(container, text) {
+        const str = String(text || "");
+        const fenceRegex = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = fenceRegex.exec(str)) !== null) {
+          if (match.index > lastIndex) {
+            const before = str.slice(lastIndex, match.index).replace(/\n+$/, "");
+            if (before) {
+              const div = document.createElement("div");
+              appendInlineFormatted(div, before);
+              container.appendChild(div);
+            }
+          }
+          const pre = document.createElement("pre");
+          pre.className = "code-block";
+          const code = document.createElement("code");
+          code.textContent = match[2].replace(/\n$/, "");
+          pre.appendChild(code);
+          container.appendChild(pre);
+          lastIndex = fenceRegex.lastIndex;
+        }
+        if (lastIndex < str.length) {
+          const rest = str.slice(lastIndex).replace(/^\n+/, "");
+          if (rest) {
+            const div = document.createElement("div");
+            appendInlineFormatted(div, rest);
+            container.appendChild(div);
+          }
+        }
+      }
+
+      const state = {
+        sectionId: "ALL",
+        priority: "ALL",
+        style: "ALL",
+        search: "",
+        bookmarkedOnly: false,
+        allExpanded: false,
+        expandedIds: new Set(),
+        bookmarks: loadBookmarks()
+      };
+
+      const sectionList = document.getElementById("sectionList");
+      const sectionCount = document.getElementById("sectionCount");
+      const prioritySelect = document.getElementById("prioritySelect");
+      const styleSelect = document.getElementById("styleSelect");
+      const searchInput = document.getElementById("searchInput");
+      const countSummary = document.getElementById("countSummary");
+      const problemsContainer = document.getElementById("problemsContainer");
+      const bookmarkFilterBtn = document.getElementById("bookmarkFilterBtn");
+      const savedCountEl = document.getElementById("savedCount");
+      const expandAllBtn = document.getElementById("expandAllBtn");
+      const printBtn = document.getElementById("printBtn");
+
+      sectionCount.textContent = `${sections.length} sections`;
+
+      function renderSidebar() {
+        sectionList.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "sec-btn" + (state.sectionId === "ALL" && !state.bookmarkedOnly ? " active" : "");
+        allBtn.innerHTML = `
+          <div>
+            <div class="sec-btn-title">All Written Sections</div>
+            <div class="sec-btn-sub">Complete 100–200 Mark Written Prep</div>
+          </div>
+          <span class="sec-pill">${problems.length}</span>
+        `;
+        allBtn.addEventListener("click", () => { state.bookmarkedOnly = false; state.sectionId = "ALL"; render(); });
+        sectionList.appendChild(allBtn);
+
+        for (const sec of sections) {
+          const cnt = problems.filter((p) => p.section_id === sec.section_id).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sec-btn" + (state.sectionId === String(sec.section_id) && !state.bookmarkedOnly ? " active" : "");
+          btn.innerHTML = `
+            <div>
+              <div class="sec-btn-title"></div>
+              <div class="sec-btn-sub"></div>
+            </div>
+            <span class="sec-pill">${cnt}</span>
+          `;
+          btn.querySelector(".sec-btn-title").textContent = `${sec.section_id}. ${sec.title_en}`;
+          btn.querySelector(".sec-btn-sub").textContent = `${sec.title_bn} • ${sec.weight_hint}`;
+          btn.addEventListener("click", () => { state.bookmarkedOnly = false; state.sectionId = String(sec.section_id); render(); });
+          sectionList.appendChild(btn);
+        }
+      }
+
+      function renderProblems() {
+        savedCountEl.textContent = String(state.bookmarks.size);
+        bookmarkFilterBtn.classList.toggle("active", state.bookmarkedOnly);
+        expandAllBtn.textContent = state.allExpanded ? "Hide All Solutions" : "Show All Solutions";
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = problems.filter((p) => {
+          if (state.bookmarkedOnly && !state.bookmarks.has(p.id)) return false;
+          if (!state.bookmarkedOnly && state.sectionId !== "ALL" && String(p.section_id) !== state.sectionId) return false;
+          if (state.priority !== "ALL" && p.priority !== state.priority) return false;
+          if (state.style !== "ALL" && p.exam_style !== state.style) return false;
+          if (q) {
+            const hay = `${p.id} ${p.title} ${p.topic_tag} ${p.problem} ${p.solution} ${p.key_takeaway}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countSummary.textContent = `Showing ${filtered.length} of ${problems.length} written problems`;
+        problemsContainer.innerHTML = "";
+
+        if (!filtered.length) {
+          problemsContainer.innerHTML = `<div class="problem-card" style="text-align:center; color:var(--muted);">No written problems match your current filters.</div>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const p of filtered) {
+          const card = document.createElement("article");
+          card.className = "problem-card";
+          const isOpen = state.allExpanded || state.expandedIds.has(p.id);
+          const isSaved = state.bookmarks.has(p.id);
+
+          const head = document.createElement("div");
+          head.className = "p-head";
+          const badges = document.createElement("div");
+          badges.className = "p-badges";
+          badges.innerHTML = `
+            <span class="badge badge-id">${p.id}</span>
+            <span class="badge badge-marks">${p.marks} Marks</span>
+            <span class="badge ${p.priority === "Must-Master" ? "badge-must" : p.priority === "High" ? "badge-high" : ""}">${p.priority === "Must-Master" ? "🔥 Must-Master" : p.priority}</span>
+            <span class="badge badge-style">${p.exam_style.replace("_", " ")}</span>
+            <span class="badge"></span>
+          `;
+          badges.lastElementChild.textContent = p.topic_tag;
+
+          const bmBtn = document.createElement("button");
+          bmBtn.type = "button";
+          bmBtn.className = "bookmark-btn" + (isSaved ? " saved" : "");
+          bmBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+          bmBtn.addEventListener("click", () => {
+            if (state.bookmarks.has(p.id)) state.bookmarks.delete(p.id);
+            else state.bookmarks.add(p.id);
+            saveBookmarks(state.bookmarks);
+            renderProblems();
+          });
+
+          head.appendChild(badges);
+          head.appendChild(bmBtn);
+          card.appendChild(head);
+
+          const title = document.createElement("h3");
+          title.className = "p-title";
+          title.textContent = p.title;
+          card.appendChild(title);
+
+          const body = document.createElement("div");
+          body.className = "p-body";
+          renderRichText(body, p.problem);
+          card.appendChild(body);
+
+          const toggleRow = document.createElement("div");
+          toggleRow.className = "sol-toggle-row no-print";
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = isOpen ? "btn btn-outline" : "btn btn-primary";
+          toggleBtn.textContent = isOpen ? "Hide Model Solution" : "Show Step-by-Step Model Solution";
+          toggleBtn.addEventListener("click", () => {
+            if (state.expandedIds.has(p.id)) state.expandedIds.delete(p.id);
+            else state.expandedIds.add(p.id);
+            renderProblems();
+          });
+          toggleRow.appendChild(toggleBtn);
+          card.appendChild(toggleRow);
+
+          if (isOpen) {
+            const solBox = document.createElement("div");
+            solBox.className = "solution-box";
+            const solLabel = document.createElement("div");
+            solLabel.className = "sol-label";
+            solLabel.textContent = "Step-by-Step Model Solution";
+            solBox.appendChild(solLabel);
+            renderRichText(solBox, p.solution);
+
+            if (p.key_takeaway) {
+              const tk = document.createElement("div");
+              tk.className = "takeaway-box";
+              tk.innerHTML = `<strong>Examiner Tip:</strong> `;
+              appendInlineFormatted(tk, p.key_takeaway);
+              solBox.appendChild(tk);
+            }
+            card.appendChild(solBox);
+          }
+
+          frag.appendChild(card);
+        }
+        problemsContainer.appendChild(frag);
+      }
+
+      function render() {
+        renderSidebar();
+        renderProblems();
+      }
+
+      prioritySelect.addEventListener("change", () => { state.priority = prioritySelect.value; renderProblems(); });
+      styleSelect.addEventListener("change", () => { state.style = styleSelect.value; renderProblems(); });
+      let sTimer = null;
+      searchInput.addEventListener("input", () => {
+        clearTimeout(sTimer);
+        sTimer = setTimeout(() => { state.search = searchInput.value; renderProblems(); }, 160);
+      });
+      bookmarkFilterBtn.addEventListener("click", () => { state.bookmarkedOnly = !state.bookmarkedOnly; render(); });
+      expandAllBtn.addEventListener("click", () => {
+        state.allExpanded = !state.allExpanded;
+        if (!state.allExpanded) state.expandedIds.clear();
+        renderProblems();
+      });
+      printBtn.addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

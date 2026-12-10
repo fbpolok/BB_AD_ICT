@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Bank AD (ICT) Visual Analytics Dashboard — Subject &amp; Topic % Share</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #065f46;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+    }
+
+    header.topbar {
+      background: linear-gradient(135deg, #064e3b, #065f46 58%, #0f172a);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.topbar h1 { margin: 0; font-size: 1.36rem; font-weight: 700; }
+    header.topbar .subtitle { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button.btn-light { background: #ffffff; color: #065f46; }
+    button.btn-light:hover { background: #ecfdf5; }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.page-nav a:hover { background: #f1f5f9; color: var(--text); }
+    nav.page-nav a.active { background: var(--primary); color: #ffffff; }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .pill-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .era-pill {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .era-pill:hover { border-color: #94a3b8; background: #f8fafc; }
+    .era-pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-sub { font-size: 0.83rem; color: #475569; margin-top: 4px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 { margin: 0; font-size: 1.15rem; }
+    .panel-head p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .donut-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .donut-svg { width: 260px; height: 260px; overflow: visible; }
+    .donut-slice { cursor: pointer; transition: opacity 0.15s; }
+    .donut-slice:hover { opacity: 0.85; }
+    .donut-caption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }
+
+    .sub-bars-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .sub-bar-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 270px) minmax(120px, 1fr) 136px;
+      gap: 10px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .sub-bar-row:hover { background: #f8fafc; }
+
+    .sub-bar-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .sub-bar-subtext { font-size: 0.73rem; color: var(--muted); font-weight: 400; }
+
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .sub-bar-nums { text-align: right; font-size: 0.84rem; white-space: nowrap; }
+    .sub-bar-nums strong { font-size: 0.92rem; }
+    .sub-bar-nums .muted-sm { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    select.ctrl-select {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .subject-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 14px;
+    }
+
+    .subject-detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sd-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sd-title-bn { font-size: 1.03rem; font-weight: 700; margin: 0; }
+    .sd-title-en { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .sd-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-teal {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      gap: 1px;
+    }
+
+    .stacked-seg { height: 100%; transition: opacity 0.15s; }
+    .stacked-seg:hover { opacity: 0.8; }
+
+    .topic-rows { display: flex; flex-direction: column; gap: 9px; }
+
+    .topic-row {
+      padding: 8px 10px;
+      border: 1px solid #f1f5f9;
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+
+    .tr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .tr-name-wrap { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+    .tr-name-bn { font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .tr-name-en { font-size: 0.75rem; color: var(--muted); }
+    .tr-metrics { text-align: right; flex-shrink: 0; font-size: 0.8rem; }
+    .tr-pct-main { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .tr-pct-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .tr-bottom { display: flex; align-items: center; gap: 10px; }
+    .tr-bar-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .tr-bar-fill { height: 100%; border-radius: 999px; }
+
+    .study-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+    }
+
+    .study-link:hover { background: var(--primary); color: #ffffff; }
+
+    .error-banner {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    footer.attribution {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .overview-grid, .subject-cards-grid { grid-template-columns: 1fr; }
+      .sub-bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .sub-bar-nums { text-align: left; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print, nav.page-nav, .toolbar, .study-link { display: none !important; }
+      header.topbar { background: none; color: #000; border: 1px solid #cbd5e1; box-shadow: none; }
+      .panel, .kpi-card, .subject-detail-card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .subject-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div>
+        <h1>বাংলাদেশ ব্যাংক AD (ICT) — Visual Analytics Dashboard</h1>
+        <p class="subtitle">Subject &amp; Syllabus Topic % Weightage across DU CSE, BUET Technical &amp; BIBM/BSC Exam Blueprints</p>
+      </div>
+      <div class="no-print">
+        <button class="btn btn-light" id="printBtn" type="button">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="BB AD ICT Study Pages">
+      <a href="index.html">📚 Topic-Wise Q&amp;A</a>
+      <a href="dashboard.html" class="active">📊 Visual % Dashboard</a>
+      <a href="priority.html">🎯 Most &amp; Least Important</a>
+      <a href="exams.html">📝 Full 100-Mark Exams</a>
+      <a href="written.html">✍️ Written Exam Bank</a>
+      <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus &amp; Guide PDF</a>
+    </nav>
+
+    <div id="loadError" class="error-banner" style="display:none;"></div>
+
+    <section class="toolbar no-print">
+      <div class="pill-group" id="eraPills">
+        <span class="pill-label">Exam Scope:</span>
+        <button type="button" class="era-pill active" data-era="ALL">All 10 Papers (1,000 Qs)</button>
+        <button type="button" class="era-pill" data-era="ICT_ONLY">Core ICT / CSE Only (Sub 1–8)</button>
+        <button type="button" class="era-pill" data-era="DU_CSE">DU CSE Pattern (4 Papers)</button>
+        <button type="button" class="era-pill" data-era="BUET_TECH">BUET Technical (3 Papers)</button>
+        <button type="button" class="era-pill" data-era="BIBM_BSC">BIBM / BSC Balanced (3 Papers)</button>
+      </div>
+      <div class="pill-group">
+        <span class="pill-label">Topic Order:</span>
+        <select id="topicOrderSelect" class="ctrl-select">
+          <option value="serial">Syllabus Topic Serial</option>
+          <option value="pct_desc">Highest % First</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>1. Subject-Wise Question Share (% of Selected Exam Scope)</h2>
+          <p>Click any subject slice or horizontal bar to jump directly to its Syllabus Topic % breakdown below.</p>
+        </div>
+      </div>
+      <div class="overview-grid">
+        <div class="donut-wrap">
+          <svg class="donut-svg" id="subjectDonut" viewBox="0 0 240 240" role="img" aria-label="Subject percentage donut chart"></svg>
+          <div class="donut-caption" id="donutCaption">Hover or click any slice</div>
+        </div>
+        <div class="sub-bars-list" id="subjectBars"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+      <div class="filter-row">
+        <div>
+          <h2 style="margin:0; font-size:1.18rem;">2. Syllabus Topic % Breakdown Inside Every Subject</h2>
+          <p style="margin:2px 0 0; font-size:0.85rem; color:var(--muted);">Shows both <strong>% within Subject</strong> and <strong>% of Overall Scope</strong> across all 55 syllabus topics.</p>
+        </div>
+        <div class="no-print">
+          <select id="subjectFilterSelect" class="ctrl-select"></select>
+        </div>
+      </div>
+      <div class="subject-cards-grid" id="subjectCardsGrid"></div>
+    </section>
+
+    <footer class="attribution">
+      Computed directly from the Bangladesh Bank AD (ICT) Question Bank (1,000 MCQs across 11 Subjects &amp; 55 Syllabus Topics).
+    </footer>
+  </div>
+
+  <script src="subject_topic_data.js"></script>
+  <script>
+    (function () {
+      const SUBJECT_COLORS = [
+        "#065f46", // 1 Prog & OOP
+        "#0284c7", // 2 DSA
+        "#7c3aed", // 3 DBMS
+        "#dc2626", // 4 Networks & Security
+        "#ea580c", // 5 OS & Linux
+        "#0891b2", // 6 Digital Logic & Arch
+        "#4f46e5", // 7 SE & Web
+        "#d97706", // 8 Banking ICT
+        "#16a34a", // 9 Math & Analytical
+        "#2563eb", // 10 English & Bangla
+        "#db2777"  // 11 GK & Banking
+      ];
+
+      const TOPIC_PALETTE = [
+        "#065f46", "#2563eb", "#d97706", "#16a34a", "#dc2626",
+        "#7c3aed", "#0891b2", "#ea580c", "#db2777", "#475569"
+      ];
+
+      const loadErrorEl = document.getElementById("loadError");
+      if (!window.BB_ICT_TOPIC_DATA || !Array.isArray(window.BB_ICT_TOPIC_DATA.questions)) {
+        loadErrorEl.style.display = "block";
+        loadErrorEl.innerHTML =
+          "<strong>Could not load subject_topic_data.js.</strong> Keep <code>subject_topic_data.js</code> in the same folder as this file.";
+        return;
+      }
+
+      const DATA = window.BB_ICT_TOPIC_DATA;
+      const syllabus = DATA.syllabus || [];
+      const allQuestions = DATA.questions || [];
+
+      const state = {
+        era: "ALL",
+        topicOrder: "serial",
+        subjectFilter: "ALL"
+      };
+
+      const kpiGrid = document.getElementById("kpiGrid");
+      const subjectDonut = document.getElementById("subjectDonut");
+      const donutCaption = document.getElementById("donutCaption");
+      const subjectBars = document.getElementById("subjectBars");
+      const subjectFilterSelect = document.getElementById("subjectFilterSelect");
+      const topicOrderSelect = document.getElementById("topicOrderSelect");
+      const subjectCardsGrid = document.getElementById("subjectCardsGrid");
+      const eraPills = document.getElementById("eraPills");
+      const printBtn = document.getElementById("printBtn");
+
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "Show All 11 Subjects";
+      subjectFilterSelect.appendChild(allOpt);
+      for (const s of syllabus) {
+        const opt = document.createElement("option");
+        opt.value = String(s.subject_id);
+        opt.textContent = `${s.subject_id}. ${s.subject_en}`;
+        subjectFilterSelect.appendChild(opt);
+      }
+
+      function getEraQuestions() {
+        if (state.era === "ICT_ONLY") return allQuestions.filter((q) => q.subject_id <= 8);
+        if (state.era === "DU_CSE") return allQuestions.filter((q) => q.exam_pattern === "DU_CSE");
+        if (state.era === "BUET_TECH") return allQuestions.filter((q) => q.exam_pattern === "BUET_TECH");
+        if (state.era === "BIBM_BSC") return allQuestions.filter((q) => q.exam_pattern === "BIBM_BSC");
+        return allQuestions;
+      }
+
+      function getViewerEraParam() {
+        if (state.era === "DU_CSE" || state.era === "BUET_TECH" || state.era === "BIBM_BSC") {
+          return "&era=" + state.era;
+        }
+        return "";
+      }
+
+      function computeStats(qs) {
+        const total = qs.length;
+        const examSet = new Set(qs.map((q) => q.exam_slug));
+        const subCounts = new Map();
+        const topicCounts = new Map();
+        let hyCount = 0;
+        let ictCount = 0;
+
+        for (const q of qs) {
+          subCounts.set(q.subject_id, (subCounts.get(q.subject_id) || 0) + 1);
+          topicCounts.set(q.topic_id, (topicCounts.get(q.topic_id) || 0) + 1);
+          if (q.high_yield) hyCount += 1;
+          if (q.subject_id <= 8) ictCount += 1;
+        }
+
+        const activeSyllabus = state.era === "ICT_ONLY" ? syllabus.filter((s) => s.subject_id <= 8) : syllabus;
+
+        const subjects = activeSyllabus.map((s) => {
+          const sCount = subCounts.get(s.subject_id) || 0;
+          const sPct = total ? (100 * sCount) / total : 0;
+          const topics = s.topics.map((t, tIdx) => {
+            const tCount = topicCounts.get(t.id) || 0;
+            return {
+              ...t,
+              serialIdx: tIdx + 1,
+              color: TOPIC_PALETTE[tIdx % TOPIC_PALETTE.length],
+              count: tCount,
+              pctOfSubject: sCount ? (100 * tCount) / sCount : 0,
+              pctOfTotal: total ? (100 * tCount) / total : 0
+            };
+          });
+          return {
+            ...s,
+            color: SUBJECT_COLORS[(s.subject_id - 1) % SUBJECT_COLORS.length],
+            count: sCount,
+            pctOfTotal: sPct,
+            topics
+          };
+        });
+
+        const allTopicsFlat = subjects.flatMap((s) =>
+          s.topics.map((t) => ({ ...t, subject_en: s.subject_en, subject_bn: s.subject_bn, subject_id: s.subject_id }))
+        );
+
+        const topSubject = subjects.slice().sort((a, b) => b.count - a.count)[0];
+        const topTopic = allTopicsFlat.slice().sort((a, b) => b.count - a.count)[0];
+
+        return { total, examCount: examSet.size, hyCount, ictCount, subjects, topSubject, topTopic };
+      }
+
+      function renderKPIs(stats) {
+        const ictPct = stats.total ? ((100 * stats.ictCount) / stats.total).toFixed(1) : "0.0";
+        const hyPct = stats.total ? ((100 * stats.hyCount) / stats.total).toFixed(1) : "0.0";
+        kpiGrid.innerHTML = "";
+
+        const cards = [
+          {
+            label: "Questions Analyzed",
+            value: stats.total.toLocaleString(),
+            sub: `Across ${stats.examCount} full model papers • ${stats.subjects.length} Subjects`
+          },
+          {
+            label: "Core Technical ICT Share",
+            value: `${ictPct}%`,
+            sub: `${stats.ictCount.toLocaleString()} Core CSE/ICT Qs vs ${(stats.total - stats.ictCount).toLocaleString()} Non-Tech Qs`
+          },
+          {
+            label: "Top Single Syllabus Topic",
+            value: stats.topTopic ? `${stats.topTopic.pctOfTotal.toFixed(1)}%` : "—",
+            sub: stats.topTopic ? `${stats.topTopic.title_en} (${stats.topTopic.count} Qs)` : ""
+          },
+          {
+            label: "★ High-Yield Core Questions",
+            value: `${stats.hyCount.toLocaleString()} (${hyPct}%)`,
+            sub: "Classic high-frequency BB AD (ICT) exam concepts"
+          }
+        ];
+
+        for (const c of cards) {
+          const el = document.createElement("div");
+          el.className = "kpi-card";
+          el.innerHTML = `<div class="kpi-label"></div><div class="kpi-value"></div><div class="kpi-sub"></div>`;
+          el.querySelector(".kpi-label").textContent = c.label;
+          el.querySelector(".kpi-value").textContent = c.value;
+          el.querySelector(".kpi-sub").textContent = c.sub;
+          kpiGrid.appendChild(el);
+        }
+      }
+
+      function renderDonut(stats) {
+        const cx = 120, cy = 120, r = 88;
+        const circumference = 2 * Math.PI * r;
+        let offset = 0;
+        let paths = "";
+
+        for (const s of stats.subjects) {
+          if (s.count <= 0) continue;
+          const frac = s.count / Math.max(1, stats.total);
+          const segLen = frac * circumference;
+          paths += `<circle
+            class="donut-slice"
+            data-sid="${s.subject_id}"
+            cx="${cx}" cy="${cy}" r="${r}"
+            fill="transparent"
+            stroke="${s.color}"
+            stroke-width="34"
+            stroke-dasharray="${segLen.toFixed(2)} ${(circumference - segLen).toFixed(2)}"
+            stroke-dashoffset="${(-offset).toFixed(2)}"
+            transform="rotate(-90 ${cx} ${cy})"
+          ><title>${s.subject_en}: ${s.count} Qs (${s.pctOfTotal.toFixed(1)}%)</title></circle>`;
+          offset += segLen;
+        }
+
+        subjectDonut.innerHTML = `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="#e2e8f0" stroke-width="34" />
+          ${paths}
+          <text id="donutCenterTop" x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${stats.total.toLocaleString()}</text>
+          <text id="donutCenterBot" x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Total Questions</text>
+        `;
+
+        const centerTop = subjectDonut.querySelector("#donutCenterTop");
+        const centerBot = subjectDonut.querySelector("#donutCenterBot");
+
+        subjectDonut.querySelectorAll(".donut-slice").forEach((el) => {
+          const sid = parseInt(el.getAttribute("data-sid"), 10);
+          const s = stats.subjects.find((x) => x.subject_id === sid);
+          el.addEventListener("mouseenter", () => {
+            if (!s) return;
+            centerTop.textContent = s.pctOfTotal.toFixed(1) + "%";
+            centerBot.textContent = `${s.count} Qs`;
+            donutCaption.textContent = `${s.subject_id}. ${s.subject_bn} (${s.subject_en})`;
+          });
+          el.addEventListener("mouseleave", () => {
+            centerTop.textContent = stats.total.toLocaleString();
+            centerBot.textContent = "Total Questions";
+            donutCaption.textContent = "Hover or click any slice";
+          });
+          el.addEventListener("click", () => scrollToSubject(sid));
+        });
+      }
+
+      function scrollToSubject(sid) {
+        if (state.subjectFilter !== "ALL" && state.subjectFilter !== String(sid)) {
+          state.subjectFilter = "ALL";
+          subjectFilterSelect.value = "ALL";
+          render();
+        }
+        const card = document.getElementById("subject-card-" + sid);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderSubjectBars(stats) {
+        subjectBars.innerHTML = "";
+        const maxPct = Math.max(1, ...stats.subjects.map((s) => s.pctOfTotal));
+
+        for (const s of stats.subjects) {
+          const row = document.createElement("div");
+          row.className = "sub-bar-row";
+          row.title = "Click to jump to this subject's syllabus topics";
+
+          const widthPct = (100 * s.pctOfTotal) / maxPct;
+          row.innerHTML = `
+            <div class="sub-bar-name">
+              <span class="swatch" style="background:${s.color};"></span>
+              <div>
+                <div class="nm-bn"></div>
+                <div class="sub-bar-subtext nm-en"></div>
+              </div>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${widthPct.toFixed(1)}%; background:${s.color};"></div>
+            </div>
+            <div class="sub-bar-nums">
+              <strong>${s.pctOfTotal.toFixed(1)}%</strong> (${s.count})
+              <span class="muted-sm">Target: ~${s.prelim_marks_target}m • ${s.category}</span>
+            </div>
+          `;
+          row.querySelector(".nm-bn").textContent = `${s.subject_id}. ${s.subject_bn}`;
+          row.querySelector(".nm-en").textContent = s.subject_en;
+          row.addEventListener("click", () => scrollToSubject(s.subject_id));
+          subjectBars.appendChild(row);
+        }
+      }
+
+      function renderSubjectCards(stats) {
+        subjectCardsGrid.innerHTML = "";
+        const eraParam = getViewerEraParam();
+
+        const visibleSubjects = state.subjectFilter === "ALL"
+          ? stats.subjects
+          : stats.subjects.filter((s) => String(s.subject_id) === state.subjectFilter);
+
+        for (const s of visibleSubjects) {
+          const card = document.createElement("article");
+          card.className = "subject-detail-card";
+          card.id = "subject-card-" + s.subject_id;
+
+          const head = document.createElement("div");
+          head.className = "sd-header";
+          head.innerHTML = `
+            <div>
+              <h3 class="sd-title-bn"></h3>
+              <div class="sd-title-en"></div>
+            </div>
+            <div class="sd-badges">
+              <span class="badge badge-teal">${s.pctOfTotal.toFixed(1)}% of Scope</span>
+              <span class="badge">${s.count} Qs</span>
+              <span class="badge">${s.written_weight}</span>
+            </div>
+          `;
+          head.querySelector(".sd-title-bn").textContent = `${s.subject_id}. ${s.subject_bn}`;
+          head.querySelector(".sd-title-en").textContent = s.subject_en;
+          card.appendChild(head);
+
+          const orderedTopics = s.topics.slice();
+          if (state.topicOrder === "pct_desc") {
+            orderedTopics.sort((a, b) => b.count - a.count || a.serialIdx - b.serialIdx);
+          }
+
+          const stacked = document.createElement("div");
+          stacked.className = "stacked-bar";
+          for (const t of orderedTopics) {
+            if (t.pctOfSubject <= 0) continue;
+            const seg = document.createElement("div");
+            seg.className = "stacked-seg";
+            seg.style.width = t.pctOfSubject.toFixed(2) + "%";
+            seg.style.background = t.color;
+            seg.title = `${t.title_en}: ${t.pctOfSubject.toFixed(1)}% of ${s.subject_en} (${t.pctOfTotal.toFixed(1)}% of scope, ${t.count} Qs)`;
+            stacked.appendChild(seg);
+          }
+          card.appendChild(stacked);
+
+          const rowsWrap = document.createElement("div");
+          rowsWrap.className = "topic-rows";
+          const maxTopicPct = Math.max(1, ...orderedTopics.map((t) => t.pctOfSubject));
+
+          for (const t of orderedTopics) {
+            const row = document.createElement("div");
+            row.className = "topic-row";
+            const relWidth = (100 * t.pctOfSubject) / maxTopicPct;
+
+            row.innerHTML = `
+              <div class="tr-top">
+                <div class="tr-name-wrap">
+                  <span class="swatch" style="background:${t.color}; margin-top:4px;"></span>
+                  <div>
+                    <div class="tr-name-bn"></div>
+                    <div class="tr-name-en"></div>
+                  </div>
+                </div>
+                <div class="tr-metrics">
+                  <div class="tr-pct-main">${t.pctOfSubject.toFixed(1)}% <span style="font-weight:500; color:var(--muted); font-size:0.78rem;">(${t.count} Qs)</span></div>
+                  <div class="tr-pct-sub">${t.pctOfTotal.toFixed(2)}% of total scope</div>
+                </div>
+              </div>
+              <div class="tr-bottom">
+                <div class="tr-bar-track">
+                  <div class="tr-bar-fill" style="width:${relWidth.toFixed(1)}%; background:${t.color};"></div>
+                </div>
+                <a class="study-link" href="index.html?subject=${s.subject_id}&topic=${encodeURIComponent(t.id)}${eraParam}">Study Q&amp;A →</a>
+              </div>
+            `;
+            row.querySelector(".tr-name-bn").textContent = t.title_bn;
+            row.querySelector(".tr-name-en").textContent = t.title_en;
+            rowsWrap.appendChild(row);
+          }
+
+          card.appendChild(rowsWrap);
+          subjectCardsGrid.appendChild(card);
+        }
+      }
+
+      function render() {
+        const qs = getEraQuestions();
+        const stats = computeStats(qs);
+        renderKPIs(stats);
+        renderDonut(stats);
+        renderSubjectBars(stats);
+        renderSubjectCards(stats);
+      }
+
+      eraPills.querySelectorAll(".era-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          eraPills.querySelectorAll(".era-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.era = btn.getAttribute("data-era");
+          render();
+        });
+      });
+
+      topicOrderSelect.addEventListener("change", () => { state.topicOrder = topicOrderSelect.value; render(); });
+      subjectFilterSelect.addEventListener("change", () => { state.subjectFilter = subjectFilterSelect.value; render(); });
+      printBtn.addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Bank AD (ICT) Topic Priority Guide — Most &amp; Least Important Topics</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #065f46;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --t1-bg: #fef2f2;
+      --t1-border: #fca5a5;
+      --t1-text: #991b1b;
+      --t1-bar: #dc2626;
+      --t2-bg: #fffbeb;
+      --t2-border: #fcd34d;
+      --t2-text: #92400e;
+      --t2-bar: #d97706;
+      --t3-bg: #eff6ff;
+      --t3-border: #93c5fd;
+      --t3-text: #1e40af;
+      --t3-bar: #2563eb;
+      --t4-bg: #f8fafc;
+      --t4-border: #cbd5e1;
+      --t4-text: #475569;
+      --t4-bar: #64748b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page-wrap { max-width: 1320px; margin: 0 auto; padding: 14px 16px 36px; }
+
+    header.topbar {
+      background: linear-gradient(135deg, #064e3b, #065f46 58%, #0f172a);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.topbar h1 { margin: 0; font-size: 1.36rem; font-weight: 700; }
+    header.topbar .subtitle { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button.btn-light { background: #ffffff; color: #065f46; }
+    button.btn-light:hover { background: #ecfdf5; }
+
+    nav.page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    nav.page-nav a {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.page-nav a:hover { background: #f1f5f9; color: var(--text); }
+    nav.page-nav a.active { background: var(--primary); color: #ffffff; }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .pill-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .era-pill {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .era-pill:hover { border-color: #94a3b8; background: #f8fafc; }
+    .era-pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .era-hint { font-size: 0.82rem; color: var(--muted); }
+
+    .tier-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tier-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .tier-card:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
+    .tier-card.t1 { border-top-color: var(--t1-bar); }
+    .tier-card.t2 { border-top-color: var(--t2-bar); }
+    .tier-card.t3 { border-top-color: var(--t3-bar); }
+    .tier-card.t4 { border-top-color: var(--t4-bar); }
+
+    .tc-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    .tc-pct { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+    .tc-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .pareto-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .pareto-text { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; }
+
+    .pareto-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background: #e2e8f0;
+    }
+
+    .pareto-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .spotlight-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .spotlight-panel.most { border-top: 4px solid var(--t1-bar); }
+    .spotlight-panel.least { border-top: 4px solid var(--t4-bar); }
+
+    .sp-head { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .sp-head h2 { margin: 0; font-size: 1.08rem; }
+    .sp-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    .rank-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .rank-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .spotlight-panel.most .rank-item { background: #fffafa; border-color: #fee2e2; }
+    .ri-left { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+
+    .rank-num {
+      flex-shrink: 0;
+      min-width: 28px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .rank-num.hot { background: var(--t1-bg); color: var(--t1-text); border: 1px solid var(--t1-border); }
+    .rank-num.low { background: #e2e8f0; color: #334155; }
+
+    .ri-bn { font-size: 0.87rem; font-weight: 700; line-height: 1.35; }
+    .ri-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .ri-right { flex-shrink: 0; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .ri-pct { font-size: 0.88rem; font-weight: 800; }
+    .ri-cnt { font-size: 0.73rem; color: var(--muted); }
+
+    .study-link {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+    }
+
+    .study-link:hover { background: var(--primary); color: #ffffff; }
+
+    .section-title { margin: 0 0 4px; font-size: 1.15rem; }
+    .section-desc { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+
+    .sub-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sub-matrix-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .smc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .smc-name { font-size: 0.94rem; font-weight: 700; }
+    .smc-row { padding: 7px 9px; border-radius: 8px; margin-bottom: 6px; font-size: 0.82rem; }
+    .smc-row:last-child { margin-bottom: 0; }
+    .smc-row.best { background: var(--t1-bg); border: 1px solid #fecaca; }
+    .smc-row.worst { background: #f8fafc; border: 1px solid #e2e8f0; }
+
+    .smc-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .smc-row.best .smc-tag { color: var(--t1-text); }
+    .smc-row.worst .smc-tag { color: var(--t4-text); }
+
+    .table-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .table-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+
+    .table-controls select,
+    .table-controls input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .table-controls input { flex: 1; min-width: 200px; }
+    .table-scroll { overflow-x: auto; }
+
+    table.rank-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+
+    table.rank-table th {
+      text-align: left;
+      padding: 9px 10px;
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    table.rank-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    table.rank-table tr:hover td { background: #f8fafc; }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tier-badge.t1 { background: var(--t1-bg); color: var(--t1-text); border: 1px solid var(--t1-border); }
+    .tier-badge.t2 { background: var(--t2-bg); color: var(--t2-text); border: 1px solid var(--t2-border); }
+    .tier-badge.t3 { background: var(--t3-bg); color: var(--t3-text); border: 1px solid var(--t3-border); }
+    .tier-badge.t4 { background: var(--t4-bg); color: var(--t4-text); border: 1px solid var(--t4-border); }
+
+    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 105px; }
+    .mini-track { flex: 1; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; }
+
+    .error-banner {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    footer.attribution { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+
+    @media (max-width: 960px) {
+      .spotlight-grid, .sub-matrix-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print, nav.page-nav, .toolbar, .table-controls, .study-link { display: none !important; }
+      header.topbar { background: none; color: #000; border: 1px solid #cbd5e1; box-shadow: none; }
+      .tier-card, .pareto-box, .spotlight-panel, .sub-matrix-card, .table-panel { box-shadow: none; border: 1px solid #cbd5e1; }
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div>
+        <h1>বাংলাদেশ ব্যাংক AD (ICT) — Topic Priority Guide (Most vs Least Important)</h1>
+        <p class="subtitle">Data-backed ranking of all 55 Syllabus Topics so you master high-yield CSE/ICT &amp; Bank topics first</p>
+      </div>
+      <div class="no-print">
+        <button class="btn btn-light" id="printBtn" type="button">Print / Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="BB AD ICT Study Pages">
+      <a href="index.html">📚 Topic-Wise Q&amp;A</a>
+      <a href="dashboard.html">📊 Visual % Dashboard</a>
+      <a href="priority.html" class="active">🎯 Most &amp; Least Important</a>
+      <a href="exams.html">📝 Full 100-Mark Exams</a>
+      <a href="written.html">✍️ Written Exam Bank</a>
+      <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus &amp; Guide PDF</a>
+    </nav>
+
+    <div id="loadError" class="error-banner" style="display:none;"></div>
+
+    <section class="toolbar no-print">
+      <div class="pill-group" id="eraPills">
+        <span class="pill-label">Ranking Basis:</span>
+        <button type="button" class="era-pill active" data-era="ICT_ONLY">Core ICT / CSE Only (40 Topics — Recommended for Tech Prep)</button>
+        <button type="button" class="era-pill" data-era="ALL">Full Syllabus Combined (All 55 Topics • 1,000 Qs)</button>
+        <button type="button" class="era-pill" data-era="DU_CSE">DU CSE Pattern</button>
+        <button type="button" class="era-pill" data-era="BUET_TECH">BUET Technical</button>
+        <button type="button" class="era-pill" data-era="BIBM_BSC">BIBM / BSC Pattern</button>
+      </div>
+      <div class="era-hint" id="eraHint"></div>
+    </section>
+
+    <section class="tier-summary-grid" id="tierSummaryGrid"></section>
+    <section class="pareto-box" id="paretoBox"></section>
+
+    <section class="spotlight-grid">
+      <div class="spotlight-panel most">
+        <div class="sp-head">
+          <h2 id="mostHead">🔥 Top Most Important Topics (Must-Master First)</h2>
+          <p>Highest-weightage syllabus topics — mastering these unlocks the biggest score jump in both MCQ &amp; Written.</p>
+        </div>
+        <div class="rank-list" id="mostImportantList"></div>
+      </div>
+
+      <div class="spotlight-panel least">
+        <div class="sp-head">
+          <h2 id="leastHead">⚪ Bottom Least Important Topics (Study Last / Quick Skim)</h2>
+          <p>Lowest-frequency syllabus topics (least asked first) — revise these only after your Tier 1 &amp; 2 core is rock-solid.</p>
+        </div>
+        <div class="rank-list" id="leastImportantList"></div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 20px;">
+      <h2 class="section-title">Subject-by-Subject: #1 Most Important vs Least Important Topic</h2>
+      <p class="section-desc">Inside every individual subject, see which topic carries the heaviest marks and which carries the least.</p>
+      <div class="sub-matrix-grid" id="subMatrixGrid"></div>
+    </section>
+
+    <section class="table-panel">
+      <h2 class="section-title" id="tableTitle">Complete Ranked Table — All Syllabus Topics</h2>
+      <p class="section-desc">Filter by Priority Tier, Subject, or Keyword, and click <strong>Open Q&amp;A →</strong> to practice that exact topic immediately.</p>
+
+      <div class="table-controls no-print">
+        <select id="tierFilterSelect">
+          <option value="ALL">All Priority Tiers</option>
+          <option value="T1">🔥 Tier 1: Most Important</option>
+          <option value="T2">⭐ Tier 2: High Importance</option>
+          <option value="T3">📘 Tier 3: Moderate Importance</option>
+          <option value="T4">⚪ Tier 4: Least Important</option>
+        </select>
+        <select id="subjectFilterSelect"></select>
+        <input type="search" id="searchInput" placeholder="Search topic in Bangla or English..." />
+      </div>
+
+      <div class="table-scroll">
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Priority Tier</th>
+              <th>Subject</th>
+              <th>Syllabus Topic</th>
+              <th>Questions</th>
+              <th>% of Scope</th>
+              <th>% of Subject</th>
+              <th id="avgColHead">Avg / 100Q Exam</th>
+              <th>Cumul. %</th>
+              <th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="rankTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="attribution">
+      Priority ranking computed from the Bangladesh Bank AD (ICT) Question Bank (1,000 MCQs across 11 Subjects &amp; 55 Syllabus Topics).
+    </footer>
+  </div>
+
+  <script src="subject_topic_data.js"></script>
+  <script>
+    (function () {
+      const loadErrorEl = document.getElementById("loadError");
+      if (!window.BB_ICT_TOPIC_DATA || !Array.isArray(window.BB_ICT_TOPIC_DATA.questions)) {
+        loadErrorEl.style.display = "block";
+        loadErrorEl.innerHTML =
+          "<strong>Could not load subject_topic_data.js.</strong> Keep <code>subject_topic_data.js</code> in the same folder as this file.";
+        return;
+      }
+
+      const DATA = window.BB_ICT_TOPIC_DATA;
+      const syllabus = DATA.syllabus || [];
+      const allQuestions = DATA.questions || [];
+
+      const state = {
+        era: "ICT_ONLY",
+        tierFilter: "ALL",
+        subjectFilter: "ALL",
+        searchQuery: ""
+      };
+
+      const eraPills = document.getElementById("eraPills");
+      const eraHint = document.getElementById("eraHint");
+      const tierSummaryGrid = document.getElementById("tierSummaryGrid");
+      const paretoBox = document.getElementById("paretoBox");
+      const mostImportantList = document.getElementById("mostImportantList");
+      const leastImportantList = document.getElementById("leastImportantList");
+      const mostHead = document.getElementById("mostHead");
+      const leastHead = document.getElementById("leastHead");
+      const subMatrixGrid = document.getElementById("subMatrixGrid");
+      const tierFilterSelect = document.getElementById("tierFilterSelect");
+      const subjectFilterSelect = document.getElementById("subjectFilterSelect");
+      const searchInput = document.getElementById("searchInput");
+      const avgColHead = document.getElementById("avgColHead");
+      const tableTitle = document.getElementById("tableTitle");
+      const rankTableBody = document.getElementById("rankTableBody");
+      const printBtn = document.getElementById("printBtn");
+
+      function populateSubjectDropdown(activeSyllabus) {
+        const prev = state.subjectFilter;
+        subjectFilterSelect.innerHTML = "";
+        const allSubOpt = document.createElement("option");
+        allSubOpt.value = "ALL";
+        allSubOpt.textContent = `All ${activeSyllabus.length} Subjects`;
+        subjectFilterSelect.appendChild(allSubOpt);
+        for (const s of activeSyllabus) {
+          const opt = document.createElement("option");
+          opt.value = String(s.subject_id);
+          opt.textContent = `${s.subject_id}. ${s.subject_en}`;
+          subjectFilterSelect.appendChild(opt);
+        }
+        if (activeSyllabus.some((s) => String(s.subject_id) === prev)) {
+          subjectFilterSelect.value = prev;
+        } else {
+          state.subjectFilter = "ALL";
+          subjectFilterSelect.value = "ALL";
+        }
+      }
+
+      function getEraQuestions() {
+        if (state.era === "ICT_ONLY") return allQuestions.filter((q) => q.subject_id <= 8);
+        if (state.era === "DU_CSE") return allQuestions.filter((q) => q.exam_pattern === "DU_CSE");
+        if (state.era === "BUET_TECH") return allQuestions.filter((q) => q.exam_pattern === "BUET_TECH");
+        if (state.era === "BIBM_BSC") return allQuestions.filter((q) => q.exam_pattern === "BIBM_BSC");
+        return allQuestions;
+      }
+
+      function getViewerEraParam() {
+        if (state.era === "DU_CSE" || state.era === "BUET_TECH" || state.era === "BIBM_BSC") return "&era=" + state.era;
+        return "";
+      }
+
+      function assignTier(rank, nTopics) {
+        const t1End = Math.round(nTopics * 0.27);
+        const t2End = Math.round(nTopics * 0.54);
+        const t3End = Math.round(nTopics * 0.77);
+        if (rank <= t1End) return { code: "T1", cls: "t1", label: "🔥 Most Important", bar: "var(--t1-bar)" };
+        if (rank <= t2End) return { code: "T2", cls: "t2", label: "⭐ High Importance", bar: "var(--t2-bar)" };
+        if (rank <= t3End) return { code: "T3", cls: "t3", label: "📘 Moderate", bar: "var(--t3-bar)" };
+        return { code: "T4", cls: "t4", label: "⚪ Least Important", bar: "var(--t4-bar)" };
+      }
+
+      function computeRanking() {
+        const qs = getEraQuestions();
+        const total = qs.length;
+        const activeSyllabus = state.era === "ICT_ONLY" ? syllabus.filter((s) => s.subject_id <= 8) : syllabus;
+        const subCounts = new Map();
+        const topicCounts = new Map();
+        const topicHY = new Map();
+
+        for (const q of qs) {
+          subCounts.set(q.subject_id, (subCounts.get(q.subject_id) || 0) + 1);
+          topicCounts.set(q.topic_id, (topicCounts.get(q.topic_id) || 0) + 1);
+          if (q.high_yield) topicHY.set(q.topic_id, (topicHY.get(q.topic_id) || 0) + 1);
+        }
+
+        const flat = [];
+        for (const s of activeSyllabus) {
+          const sCount = subCounts.get(s.subject_id) || 0;
+          for (const t of s.topics) {
+            const count = topicCounts.get(t.id) || 0;
+            const pctOfExam = total ? (100 * count) / total : 0;
+            const pctOfSubject = sCount ? (100 * count) / sCount : 0;
+            const scaleBase = state.era === "ICT_ONLY" ? 61 : 100;
+            const avgPerExam = total ? (scaleBase * count) / total : 0;
+            flat.push({
+              ...t,
+              subject_id: s.subject_id,
+              subject_en: s.subject_en,
+              subject_bn: s.subject_bn,
+              subject_total: sCount,
+              count,
+              hy: topicHY.get(t.id) || 0,
+              pctOfExam,
+              pctOfSubject,
+              avgPerExam
+            });
+          }
+        }
+
+        flat.sort((a, b) => (b.count - a.count) || (b.hy - a.hy) || (a.subject_id - b.subject_id));
+
+        const nTopics = flat.length;
+        let cumPct = 0;
+        const ranked = flat.map((item, idx) => {
+          const rank = idx + 1;
+          cumPct += item.pctOfExam;
+          return { ...item, rank, cumPct, tier: assignTier(rank, nTopics) };
+        });
+
+        return { total, activeSyllabus, nTopics, ranked };
+      }
+
+      function renderTierCardsAndPareto(model) {
+        const tiers = [
+          { code: "T1", cls: "t1", title: "🔥 Tier 1: Most Important", desc: "Master these topics first for maximum marks", color: "#dc2626" },
+          { code: "T2", cls: "t2", title: "⭐ Tier 2: High Importance", desc: "Strong consistent marks across exams", color: "#d97706" },
+          { code: "T3", cls: "t3", title: "📘 Tier 3: Moderate", desc: "Cover after Tier 1 & 2 core is solid", color: "#2563eb" },
+          { code: "T4", cls: "t4", title: "⚪ Tier 4: Least Important", desc: "Lowest frequency — skim or revise last", color: "#64748b" }
+        ];
+
+        tierSummaryGrid.innerHTML = "";
+        const segs = [];
+
+        for (const t of tiers) {
+          const items = model.ranked.filter((r) => r.tier.code === t.code);
+          const qSum = items.reduce((acc, x) => acc + x.count, 0);
+          const pct = model.total ? (100 * qSum) / model.total : 0;
+          const rStart = items.length ? items[0].rank : 0;
+          const rEnd = items.length ? items[items.length - 1].rank : 0;
+          segs.push({ ...t, pct, qSum, topicCount: items.length });
+
+          const card = document.createElement("div");
+          card.className = "tier-card " + t.cls;
+          card.title = "Click to filter full table to this priority tier";
+          card.innerHTML = `
+            <div class="tc-title">${t.title} (#${rStart}–${rEnd})</div>
+            <div class="tc-pct" style="color:${t.color};">${pct.toFixed(1)}% <span style="font-size:0.86rem; font-weight:600; color:var(--muted);">of scope</span></div>
+            <div class="tc-sub">${qSum.toLocaleString()} Qs across ${items.length} topics • ${t.desc}</div>
+          `;
+          card.addEventListener("click", () => {
+            state.tierFilter = t.code;
+            tierFilterSelect.value = t.code;
+            renderTable(model);
+            document.querySelector(".table-panel").scrollIntoView({ behavior: "smooth" });
+          });
+          tierSummaryGrid.appendChild(card);
+        }
+
+        const t1Count = segs[0].topicCount;
+        const t12Count = segs[0].topicCount + segs[1].topicCount;
+        const t4Count = segs[3].topicCount;
+
+        paretoBox.innerHTML = `
+          <div class="pareto-text">
+            📌 Smart Study Rule: Just the <strong>Top ${t1Count} topics</strong> (${Math.round(100 * t1Count / model.nTopics)}% of topics) drive <strong>${segs[0].pct.toFixed(1)}%</strong> of questions, and the <strong>Top ${t12Count} topics</strong> cover <strong>${(segs[0].pct + segs[1].pct).toFixed(1)}%</strong> — while the <strong>Bottom ${t4Count} topics</strong> contribute only <strong>${segs[3].pct.toFixed(1)}%</strong>.
+          </div>
+          <div class="pareto-bar">
+            ${segs.map((s) => `<div class="pareto-seg" style="width:${s.pct.toFixed(2)}%; background:${s.color};" title="${s.title}: ${s.pct.toFixed(1)}% (${s.qSum} Qs)">${s.pct >= 9 ? s.code + ": " + s.pct.toFixed(0) + "%" : ""}</div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderSpotlights(model) {
+        const eraParam = getViewerEraParam();
+        const k = state.era === "ICT_ONLY" ? 12 : 15;
+        mostHead.textContent = `🔥 Top ${k} Most Important Topics (Must-Master First)`;
+        leastHead.textContent = `⚪ Bottom ${k} Least Important Topics (Study Last / Quick Skim)`;
+
+        const topK = model.ranked.slice(0, k);
+        const bottomK = model.ranked.slice(-k).reverse();
+        const unitLabel = state.era === "ICT_ONLY" ? "/61 ICT" : "/100Q";
+
+        function buildList(container, items, isHot) {
+          container.innerHTML = "";
+          for (const item of items) {
+            const row = document.createElement("div");
+            row.className = "rank-item";
+            row.innerHTML = `
+              <div class="ri-left">
+                <span class="rank-num ${isHot ? "hot" : "low"}">#${item.rank}</span>
+                <div>
+                  <div class="ri-bn"></div>
+                  <div class="ri-sub"></div>
+                </div>
+              </div>
+              <div class="ri-right">
+                <div class="ri-pct">${item.pctOfExam.toFixed(2)}%</div>
+                <div class="ri-cnt">${item.count} Qs (~${item.avgPerExam.toFixed(1)}${unitLabel})</div>
+                <a class="study-link" href="index.html?subject=${item.subject_id}&topic=${encodeURIComponent(item.id)}${eraParam}">Study →</a>
+              </div>
+            `;
+            row.querySelector(".ri-bn").textContent = item.title_bn;
+            row.querySelector(".ri-sub").textContent = `${item.subject_en} • ${item.title_en}`;
+            container.appendChild(row);
+          }
+        }
+
+        buildList(mostImportantList, topK, true);
+        buildList(leastImportantList, bottomK, false);
+      }
+
+      function renderSubjectMatrix(model) {
+        subMatrixGrid.innerHTML = "";
+        const eraParam = getViewerEraParam();
+
+        for (const s of model.activeSyllabus) {
+          const items = model.ranked.filter((r) => r.subject_id === s.subject_id).sort((a, b) => b.count - a.count);
+          if (!items.length) continue;
+
+          const best = items[0];
+          const worst = items[items.length - 1];
+
+          const card = document.createElement("div");
+          card.className = "sub-matrix-card";
+          card.innerHTML = `
+            <div class="smc-head">
+              <div class="smc-name"></div>
+              <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${best.subject_total} Qs</span>
+            </div>
+            <div class="smc-row best">
+              <div class="smc-tag">🔥 Most Important in Subject (${best.pctOfSubject.toFixed(1)}% of subject • ${best.count} Qs)</div>
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <span class="b-title" style="font-weight:700;"></span>
+                <a class="study-link" href="index.html?subject=${s.subject_id}&topic=${encodeURIComponent(best.id)}${eraParam}">Study →</a>
+              </div>
+            </div>
+            <div class="smc-row worst">
+              <div class="smc-tag">⚪ Least Important in Subject (${worst.pctOfSubject.toFixed(1)}% of subject • ${worst.count} Qs)</div>
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <span class="w-title" style="font-weight:600; color:#475569;"></span>
+                <a class="study-link" href="index.html?subject=${s.subject_id}&topic=${encodeURIComponent(worst.id)}${eraParam}">Study →</a>
+              </div>
+            </div>
+          `;
+          card.querySelector(".smc-name").textContent = `${s.subject_id}. ${s.subject_bn} (${s.subject_en})`;
+          card.querySelector(".b-title").textContent = best.title_bn;
+          card.querySelector(".w-title").textContent = worst.title_bn;
+          subMatrixGrid.appendChild(card);
+        }
+      }
+
+      function renderTable(model) {
+        const eraParam = getViewerEraParam();
+        const q = state.searchQuery.trim().toLowerCase();
+        const maxPct = Math.max(0.1, ...model.ranked.map((r) => r.pctOfExam));
+
+        const rows = model.ranked.filter((r) => {
+          if (state.tierFilter !== "ALL" && r.tier.code !== state.tierFilter) return false;
+          if (state.subjectFilter !== "ALL" && String(r.subject_id) !== state.subjectFilter) return false;
+          if (q) {
+            const hay = `${r.title_bn} ${r.title_en} ${r.subject_en} ${r.subject_bn} ${r.subtopics}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        rankTableBody.innerHTML = "";
+        if (!rows.length) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">No topics match the current filters.</td>`;
+          rankTableBody.appendChild(tr);
+          return;
+        }
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          const barW = Math.max(3, (100 * r.pctOfExam) / maxPct);
+          tr.innerHTML = `
+            <td><strong>#${r.rank}</strong></td>
+            <td><span class="tier-badge ${r.tier.cls}">${r.tier.label}</span></td>
+            <td><span class="sub-cell" style="font-weight:600;"></span></td>
+            <td>
+              <div class="t-bn" style="font-weight:700;"></div>
+              <div class="t-en" style="font-size:0.76rem; color:var(--muted);"></div>
+            </td>
+            <td><strong>${r.count}</strong></td>
+            <td>
+              <div class="mini-bar-wrap">
+                <div class="mini-track"><div class="mini-fill" style="width:${barW.toFixed(1)}%; background:${r.tier.bar};"></div></div>
+                <strong>${r.pctOfExam.toFixed(2)}%</strong>
+              </div>
+            </td>
+            <td>${r.pctOfSubject.toFixed(1)}%</td>
+            <td>~${r.avgPerExam.toFixed(1)}</td>
+            <td style="color:var(--muted);">${r.cumPct.toFixed(1)}%</td>
+            <td class="no-print">
+              <a class="study-link" href="index.html?subject=${r.subject_id}&topic=${encodeURIComponent(r.id)}${eraParam}">Open Q&amp;A →</a>
+            </td>
+          `;
+          tr.querySelector(".sub-cell").textContent = r.subject_en;
+          tr.querySelector(".t-bn").textContent = r.title_bn;
+          tr.querySelector(".t-en").textContent = r.title_en;
+          rankTableBody.appendChild(tr);
+        }
+      }
+
+      let currentModel = null;
+
+      function renderAll() {
+        currentModel = computeRanking();
+        populateSubjectDropdown(currentModel.activeSyllabus);
+
+        if (state.era === "ICT_ONLY") {
+          eraHint.textContent =
+            "Recommended for CSE/ICT Preparation: Ranks the 40 Core Technical ICT/CSE syllabus topics (Subjects 1–8 = 610 Qs) cleanly so you see which technical topics dominate both Preliminary & Written exams.";
+          avgColHead.textContent = "Avg / 61 ICT";
+          tableTitle.textContent = "Complete Ranked Table — 40 Core ICT/CSE Syllabus Topics (#1 to #40)";
+        } else if (state.era === "DU_CSE") {
+          eraHint.textContent = "DU CSE Pattern (4 Full Papers = 400 Qs): Heavy Departmental CSE (62 ICT + 15 Math + 14 Eng/Bn + 9 GK).";
+          avgColHead.textContent = "Avg / 100Q Exam";
+          tableTitle.textContent = "Complete Ranked Table — All 55 Syllabus Topics (DU CSE Pattern)";
+        } else if (state.era === "BUET_TECH") {
+          eraHint.textContent = "BUET Technical Pattern (3 Full Papers = 300 Qs): Deep Engineering Technical Focus (70 ICT + 15 Math + 10 Eng/Bn + 5 GK).";
+          avgColHead.textContent = "Avg / 100Q Exam";
+          tableTitle.textContent = "Complete Ranked Table — All 55 Syllabus Topics (BUET Pattern)";
+        } else if (state.era === "BIBM_BSC") {
+          eraHint.textContent = "BIBM / BSC Balanced Bank IT Pattern (3 Full Papers = 300 Qs): Balanced 51 ICT + 15 Math + 21 Eng/Bn + 13 Banking GK.";
+          avgColHead.textContent = "Avg / 100Q Exam";
+          tableTitle.textContent = "Complete Ranked Table — All 55 Syllabus Topics (BIBM / BSC Pattern)";
+        } else {
+          eraHint.textContent = "Combined Full Syllabus Ranking across all 10 Full 100-Mark Papers (1,000 Questions • 11 Subjects • 55 Topics).";
+          avgColHead.textContent = "Avg / 100Q Exam";
+          tableTitle.textContent = "Complete Ranked Table — All 55 Syllabus Topics (#1 to #55)";
+        }
+
+        renderTierCardsAndPareto(currentModel);
+        renderSpotlights(currentModel);
+        renderSubjectMatrix(currentModel);
+        renderTable(currentModel);
+      }
+
+      eraPills.querySelectorAll(".era-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          eraPills.querySelectorAll(".era-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.era = btn.getAttribute("data-era");
+          renderAll();
+        });
+      });
+
+      tierFilterSelect.addEventListener("change", () => { state.tierFilter = tierFilterSelect.value; if (currentModel) renderTable(currentModel); });
+      subjectFilterSelect.addEventListener("change", () => { state.subjectFilter = subjectFilterSelect.value; if (currentModel) renderTable(currentModel); });
+
+      let timer = null;
+      searchInput.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { state.searchQuery = searchInput.value; if (currentModel) renderTable(currentModel); }, 160);
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
