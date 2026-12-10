@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bangladesh Bank AD (ICT) — Topic-Wise Reading Material (Computer Networks &amp; Cyber Security)</title>
+  <title>Bangladesh Bank AD (ICT) — Topic-Wise Reading Material</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -135,25 +135,10 @@
       gap: 12px;
     }
 
-    header.topbar h1 {
-      margin: 0;
-      font-size: 1.34rem;
-      font-weight: 700;
-      line-height: 1.28;
-    }
+    header.topbar h1 { margin: 0; font-size: 1.34rem; font-weight: 700; line-height: 1.28; }
+    header.topbar .subtitle { margin: 4px 0 0; font-size: 0.89rem; opacity: 0.92; }
 
-    header.topbar .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.89rem;
-      opacity: 0.92;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     button.btn {
       border: 1px solid transparent;
@@ -203,6 +188,51 @@
     nav.page-nav a:hover { background: var(--surface-soft); color: var(--text); }
     nav.page-nav a.active { background: var(--primary); color: #ffffff; }
 
+    /* Subject Selector Strip */
+    .subject-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subj-tab {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .subj-tab:hover { border-color: #94a3b8; background: var(--surface-soft); }
+    .subj-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.18);
+    }
+
+    .st-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .st-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .subj-tab.active .st-pill { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .st-prog { font-size: 0.74rem; font-weight: 700; color: var(--primary); }
+    .st-en { font-size: 0.94rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .st-bn { font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+
     /* Reader Preferences Bar */
     .reader-toolbar {
       background: var(--card);
@@ -218,12 +248,7 @@
       gap: 10px;
     }
 
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
     .tool-label {
       font-size: 0.74rem;
@@ -247,16 +272,12 @@
       min-height: 34px;
     }
 
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
     .search-box {
       flex: 1;
       min-width: 190px;
-      max-width: 320px;
+      max-width: 340px;
       padding: 7px 12px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -296,17 +317,8 @@
       box-shadow: var(--shadow);
     }
 
-    .mobile-ch-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .mobile-ch-pill.done::after {
-      content: "✓";
-      font-weight: 800;
-      color: #10b981;
-    }
+    .mobile-ch-pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .mobile-ch-pill.done::after { content: "✓"; font-weight: 800; color: #10b981; }
     .mobile-ch-pill.active.done::after { color: #a7f3d0; }
 
     /* Workspace Layout */
@@ -351,27 +363,9 @@
       margin-bottom: 10px;
     }
 
-    .ps-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .ps-track {
-      height: 7px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .ps-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .ps-row { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+    .ps-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .ps-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
 
     .toc-btn {
       width: 100%;
@@ -388,22 +382,8 @@
 
     .toc-btn:hover { background: var(--surface-soft); border-color: var(--border); }
     .toc-btn.active { background: var(--primary-light); border-color: var(--primary); }
-
-    .toc-btn-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-
-    .toc-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
+    .toc-btn-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .toc-num { font-size: 0.72rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
     .toc-time { font-size: 0.72rem; color: var(--muted); }
     .toc-title { font-size: 0.87rem; font-weight: 700; color: var(--text); line-height: 1.35; }
     .toc-bn { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
@@ -427,13 +407,7 @@
       color: var(--text-body);
     }
 
-    .chapter-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .chapter-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
 
     .badge {
       display: inline-block;
@@ -446,41 +420,12 @@
       border: 1px solid var(--border);
     }
 
-    .badge-primary {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-color: var(--primary-border);
-    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+    .badge-hot { background: var(--trap-bg); color: var(--trap-title); border-color: var(--trap-border); }
 
-    .badge-hot {
-      background: var(--trap-bg);
-      color: var(--trap-title);
-      border-color: var(--trap-border);
-    }
-
-    .chapter-title-en {
-      margin: 0 0 4px;
-      font-size: 1.55em;
-      line-height: 1.28;
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .chapter-title-bn {
-      margin: 0 0 12px;
-      font-size: 1.04em;
-      font-weight: 600;
-      color: var(--primary);
-      line-height: 1.4;
-    }
-
-    .chapter-summary {
-      margin: 0 0 18px;
-      font-size: 1.02em;
-      color: var(--muted);
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
+    .chapter-title-en { margin: 0 0 4px; font-size: 1.52em; line-height: 1.28; color: var(--text); font-weight: 800; }
+    .chapter-title-bn { margin: 0 0 12px; font-size: 1.03em; font-weight: 600; color: var(--primary); line-height: 1.4; }
+    .chapter-summary { margin: 0 0 18px; font-size: 1.01em; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--border); }
 
     .callout-box {
       border-radius: 12px;
@@ -490,60 +435,21 @@
       border-left-width: 4px;
     }
 
-    .callout-intuition {
-      background: var(--intuition-bg);
-      border-color: var(--intuition-border);
-      border-left-color: #2563eb;
-    }
+    .callout-intuition { background: var(--intuition-bg); border-color: var(--intuition-border); border-left-color: #2563eb; }
+    .callout-trap { background: var(--trap-bg); border-color: var(--trap-border); border-left-color: #d97706; }
+    .callout-recap { background: var(--recap-bg); border-color: var(--recap-border); border-left-color: #16a34a; }
 
-    .callout-trap {
-      background: var(--trap-bg);
-      border-color: var(--trap-border);
-      border-left-color: #d97706;
-    }
-
-    .callout-recap {
-      background: var(--recap-bg);
-      border-color: var(--recap-border);
-      border-left-color: #16a34a;
-    }
-
-    .callout-title {
-      font-size: 0.88em;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 6px;
-    }
-
+    .callout-title { font-size: 0.88em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
     .callout-intuition .callout-title { color: var(--intuition-title); }
     .callout-trap .callout-title { color: var(--trap-title); }
     .callout-recap .callout-title { color: var(--recap-title); }
 
-    .section-block {
-      margin: 24px 0;
-    }
+    .section-block { margin: 24px 0; }
+    .section-block h3 { margin: 0 0 8px; font-size: 1.15em; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .section-intro { margin: 0 0 10px; }
 
-    .section-block h3 {
-      margin: 0 0 8px;
-      font-size: 1.16em;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .section-intro {
-      margin: 0 0 10px;
-    }
-
-    ul.clean-list {
-      margin: 6px 0 0;
-      padding-left: 20px;
-    }
-
-    ul.clean-list li {
-      margin-bottom: 8px;
-    }
+    ul.clean-list { margin: 6px 0 0; padding-left: 20px; }
+    ul.clean-list li { margin-bottom: 8px; }
 
     code.inline-code {
       font-family: "Cascadia Code", "Consolas", monospace;
@@ -578,12 +484,7 @@
       margin: 10px 0;
     }
 
-    table.study-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88em;
-      min-width: 520px;
-    }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; min-width: 520px; }
 
     table.study-table th {
       background: #064e3b;
@@ -601,9 +502,7 @@
       color: var(--text-body);
     }
 
-    table.study-table tbody tr:nth-child(even) td {
-      background: var(--table-stripe);
-    }
+    table.study-table tbody tr:nth-child(even) td { background: var(--table-stripe); }
 
     .chapter-footer {
       margin-top: 26px;
@@ -616,12 +515,7 @@
       gap: 12px;
     }
 
-    .action-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .action-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     a.cta-link {
       text-decoration: none;
@@ -639,12 +533,7 @@
     a.cta-primary:hover { background: var(--primary-hover); }
     a.cta-outline { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
 
-    .prev-next-bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .prev-next-bar { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
 
     .nav-ch-btn {
       flex: 1;
@@ -666,7 +555,6 @@
     .nav-ch-dir { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .nav-ch-name { font-size: 0.88rem; font-weight: 700; margin-top: 2px; }
 
-    /* Roadmap strip */
     .roadmap-panel {
       margin-top: 20px;
       background: var(--card);
@@ -692,14 +580,10 @@
       border-color: var(--primary-border);
       color: var(--primary);
       font-weight: 700;
+      cursor: pointer;
     }
 
-    footer.attribution {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 24px;
-    }
+    footer.attribution { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
 
     /* Mobile-First Responsive Breakpoints */
     @media (max-width: 920px) {
@@ -707,6 +591,19 @@
       aside.toc-sidebar { display: none; }
       .mobile-chapter-rail { display: flex; }
       .article-card { padding: 20px 18px 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .subject-selector {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .subject-selector::-webkit-scrollbar { display: none; }
+      .subj-tab { flex: 0 0 225px; scroll-snap-align: start; padding: 10px 12px; }
     }
 
     @media (max-width: 640px) {
@@ -741,7 +638,7 @@
 
     @media print {
       body { background: #ffffff; color: #000000; }
-      .no-print, .read-progress-track, nav.page-nav, .reader-toolbar, .mobile-chapter-rail, aside.toc-sidebar, .prev-next-bar, .roadmap-panel {
+      .no-print, .read-progress-track, nav.page-nav, .subject-selector, .reader-toolbar, .mobile-chapter-rail, aside.toc-sidebar, .prev-next-bar, .roadmap-panel {
         display: none !important;
       }
       .workspace { display: block; }
@@ -756,8 +653,8 @@
   <div class="page-wrap">
     <header class="topbar">
       <div>
-        <h1>📖 Reading Material — Computer Networks &amp; Cyber Security</h1>
-        <p class="subtitle">কম্পিউটার নেটওয়ার্ক ও সাইবার নিরাপত্তা • Easy-to-Understand Concept Notes, Cheat Sheets &amp; Worked Examples (6 Chapters)</p>
+        <h1 id="headerTitle">📖 Topic-Wise Reading Material — Bangladesh Bank AD (ICT)</h1>
+        <p class="subtitle" id="headerSubtitle">Easy-to-Understand Concept Notes, Visual Cheat Sheets, Worked Examples &amp; Exam Traps</p>
       </div>
       <div class="header-actions no-print">
         <button class="btn btn-light" id="printBtn" type="button">Print / PDF</button>
@@ -774,6 +671,8 @@
       <a href="syllabus.pdf" target="_blank" rel="noopener">📄 Syllabus PDF</a>
     </nav>
 
+    <section class="subject-selector no-print" id="subjectSelector" aria-label="Choose Subject to Read"></section>
+
     <section class="reader-toolbar no-print" aria-label="Reading Controls">
       <div class="toolbar-group">
         <span class="tool-label">Theme:</span>
@@ -787,7 +686,7 @@
         <button type="button" class="pill-btn" id="fontResetBtn" aria-label="Default text">A</button>
         <button type="button" class="pill-btn" id="fontUpBtn" aria-label="Larger text">A+</button>
       </div>
-      <input type="search" id="searchInput" class="search-box" placeholder="Search notes (e.g. CIDR, /26, OSPF, TLS, SQLi)..." />
+      <input type="search" id="searchInput" class="search-box" placeholder="Search pointers, Big-O, Heap, CIDR, OSPF, TLS..." />
     </section>
 
     <div class="mobile-chapter-rail no-print" id="mobileChapterRail" aria-label="Jump to Chapter"></div>
@@ -795,13 +694,13 @@
     <div class="workspace">
       <aside class="toc-sidebar no-print" aria-label="Chapters">
         <div class="toc-head">
-          <span>Subject 4 Chapters</span>
-          <span id="tocCount">6 Chapters</span>
+          <span id="tocSubjectLabel">Chapters</span>
+          <span id="tocCount"></span>
         </div>
         <div class="progress-summary">
           <div class="ps-row">
-            <span>Reading Progress</span>
-            <span id="progressText">0 / 6 done</span>
+            <span>Subject Progress</span>
+            <span id="progressText">0 / 0 done</span>
           </div>
           <div class="ps-track"><div class="ps-fill" id="progressFill" style="width:0%"></div></div>
         </div>
@@ -823,7 +722,7 @@
     </div>
 
     <footer class="attribution">
-      Bangladesh Bank AD (ICT) Reading Material • Subject 4: Computer Networks &amp; Cyber Security • Designed for effortless mobile &amp; desktop study.
+      Bangladesh Bank AD (ICT) Reading Material • Programming &amp; OOP, Data Structures &amp; Algorithms, Computer Networks &amp; Cyber Security • Designed for mobile &amp; desktop study.
     </footer>
   </div>
 
@@ -834,14 +733,14 @@
       const THEME_KEY = "bb_ad_ict_reading_theme_v1";
       const FONT_KEY = "bb_ad_ict_reading_font_v1";
 
-      if (!window.BB_ICT_READING_DATA || !Array.isArray(window.BB_ICT_READING_DATA.chapters)) {
+      if (!window.BB_ICT_READING_DATA || !Array.isArray(window.BB_ICT_READING_DATA.subjects)) {
         document.getElementById("articleInner").innerHTML =
           "<strong>Could not load reading_data.js.</strong> Keep <code>reading_data.js</code> in the same folder as this page.";
         return;
       }
 
       const DATA = window.BB_ICT_READING_DATA;
-      const chapters = DATA.chapters;
+      const subjects = DATA.subjects;
 
       function loadDone() {
         try {
@@ -854,18 +753,42 @@
         try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(setObj))); } catch (e) {}
       }
 
+      // Deep-link resolution: ?subject=1&topic=prog_pointers_arrays OR ?topic=dsa_trees_heaps
       const urlParams = new URLSearchParams(window.location.search);
-      const paramChapter = urlParams.get("topic") || urlParams.get("chapter");
-      const initIdx = Math.max(0, chapters.findIndex((c) => c.id === paramChapter));
+      const paramSub = parseInt(urlParams.get("subject"), 10);
+      const paramTopic = urlParams.get("topic") || urlParams.get("chapter");
+
+      let initSubjectId = subjects[0].subject_id;
+      let initChapterIdx = 0;
+
+      if (!isNaN(paramSub) && subjects.some((s) => s.subject_id === paramSub)) {
+        initSubjectId = paramSub;
+      }
+      if (paramTopic) {
+        for (const s of subjects) {
+          const idx = s.chapters.findIndex((c) => c.id === paramTopic);
+          if (idx >= 0) {
+            initSubjectId = s.subject_id;
+            initChapterIdx = idx;
+            break;
+          }
+        }
+      }
 
       const state = {
-        chapterIdx: initIdx,
+        subjectId: initSubjectId,
+        chapterIdx: initChapterIdx,
         search: "",
         done: loadDone(),
         theme: localStorage.getItem(THEME_KEY) || "day",
         fontSize: parseFloat(localStorage.getItem(FONT_KEY) || "1.02")
       };
 
+      const headerTitle = document.getElementById("headerTitle");
+      const headerSubtitle = document.getElementById("headerSubtitle");
+      const subjectSelector = document.getElementById("subjectSelector");
+      const tocSubjectLabel = document.getElementById("tocSubjectLabel");
+      const tocCount = document.getElementById("tocCount");
       const tocList = document.getElementById("tocList");
       const mobileChapterRail = document.getElementById("mobileChapterRail");
       const articleInner = document.getElementById("articleInner");
@@ -876,13 +799,15 @@
       const searchInput = document.getElementById("searchInput");
       const readProgressBar = document.getElementById("readProgressBar");
 
+      function getActiveSubject() {
+        return subjects.find((s) => s.subject_id === state.subjectId) || subjects[0];
+      }
+
       function applyPreferences() {
         document.body.setAttribute("data-theme", state.theme);
         document.documentElement.style.setProperty("--read-size", state.fontSize.toFixed(2) + "rem");
-        document.querySelectorAll("[data-theme]").forEach((btn) => {
-          if (btn.tagName === "BUTTON") {
-            btn.classList.toggle("active", btn.getAttribute("data-theme") === state.theme);
-          }
+        document.querySelectorAll("button[data-theme]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme") === state.theme);
         });
         try {
           localStorage.setItem(THEME_KEY, state.theme);
@@ -906,8 +831,37 @@
 
       function chapterMatchesQuery(ch, q) {
         if (!q) return true;
-        const blob = JSON.stringify(ch).toLowerCase();
-        return blob.includes(q);
+        return JSON.stringify(ch).toLowerCase().includes(q);
+      }
+
+      function renderSubjectSelector() {
+        subjectSelector.innerHTML = "";
+        for (const s of subjects) {
+          const doneCnt = s.chapters.filter((c) => state.done.has(c.id)).length;
+          const isActive = s.subject_id === state.subjectId;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "subj-tab" + (isActive ? " active" : "");
+          btn.innerHTML = `
+            <div class="st-top">
+              <span class="st-pill">Subject ${s.subject_id} • ${s.chapters.length} Chapters</span>
+              <span class="st-prog">${doneCnt}/${s.chapters.length} read</span>
+            </div>
+            <div class="st-en"></div>
+            <div class="st-bn"></div>
+          `;
+          btn.querySelector(".st-en").textContent = s.title_en;
+          btn.querySelector(".st-bn").textContent = s.title_bn;
+          btn.addEventListener("click", () => {
+            if (state.subjectId !== s.subject_id) {
+              state.subjectId = s.subject_id;
+              state.chapterIdx = 0;
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+          subjectSelector.appendChild(btn);
+        }
       }
 
       function renderRoadmap() {
@@ -918,15 +872,32 @@
           sp.textContent = r.status === "available"
             ? `✓ ${r.title} (${r.chapters} Chapters Live)`
             : `⏳ ${r.title} (Coming Soon)`;
+          if (r.status === "available") {
+            sp.addEventListener("click", () => {
+              state.subjectId = r.subject_id;
+              state.chapterIdx = 0;
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          }
           roadmapPills.appendChild(sp);
         }
       }
 
       function renderNavs() {
+        const sub = getActiveSubject();
+        const chapters = sub.chapters;
         const q = state.search.trim().toLowerCase();
+
+        headerTitle.textContent = `📖 Reading Material — ${sub.title_en}`;
+        headerSubtitle.textContent = `${sub.title_bn} • ${chapters.length} Easy-to-Read Chapters • ${DATA.metadata.total_chapters_live} Live Chapters across ${DATA.metadata.total_subjects_live} Core ICT Subjects`;
+
+        tocSubjectLabel.textContent = `Subject ${sub.subject_id} Chapters`;
+        tocCount.textContent = `${chapters.length} Chapters`;
+
         const doneCount = chapters.filter((c) => state.done.has(c.id)).length;
         progressText.textContent = `${doneCount} / ${chapters.length} done`;
-        progressFill.style.width = `${Math.round((100 * doneCount) / chapters.length)}%`;
+        progressFill.style.width = `${Math.round((100 * doneCount) / Math.max(1, chapters.length))}%`;
 
         tocList.innerHTML = "";
         mobileChapterRail.innerHTML = "";
@@ -936,7 +907,6 @@
           const isActive = idx === state.chapterIdx;
           const isDone = state.done.has(ch.id);
 
-          // Desktop Sidebar button
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "toc-btn" + (isActive ? " active" : "");
@@ -954,7 +924,6 @@
           btn.addEventListener("click", () => selectChapter(idx));
           tocList.appendChild(btn);
 
-          // Mobile Horizontal Pill
           const pill = document.createElement("button");
           pill.type = "button";
           pill.className = "mobile-ch-pill" + (isActive ? " active" : "") + (isDone ? " done" : "");
@@ -972,16 +941,18 @@
       }
 
       function renderArticle() {
+        const sub = getActiveSubject();
+        const chapters = sub.chapters;
+        if (state.chapterIdx >= chapters.length) state.chapterIdx = 0;
         const ch = chapters[state.chapterIdx];
         if (!ch) return;
         const isDone = state.done.has(ch.id);
         articleInner.innerHTML = "";
 
-        // Meta Badges
         const metaRow = document.createElement("div");
         metaRow.className = "chapter-meta-row";
         metaRow.innerHTML = `
-          <span class="badge badge-primary">Chapter ${ch.number} of ${chapters.length}</span>
+          <span class="badge badge-primary">Sub ${sub.subject_id} • Chapter ${ch.number} of ${chapters.length}</span>
           <span class="badge badge-hot">${ch.priority}</span>
           <span class="badge">⏱ ${ch.read_minutes} min read</span>
         `;
@@ -1002,7 +973,6 @@
         sum.textContent = ch.summary;
         articleInner.appendChild(sum);
 
-        // Simple Intuition Callout
         if (ch.intuition) {
           const box = document.createElement("div");
           box.className = "callout-box callout-intuition";
@@ -1016,7 +986,6 @@
           articleInner.appendChild(box);
         }
 
-        // Core Sections
         for (const sec of (ch.sections || [])) {
           const secEl = document.createElement("section");
           secEl.className = "section-block";
@@ -1094,7 +1063,6 @@
           articleInner.appendChild(secEl);
         }
 
-        // Exam Traps Box
         if (Array.isArray(ch.exam_traps) && ch.exam_traps.length) {
           const box = document.createElement("div");
           box.className = "callout-box callout-trap";
@@ -1113,7 +1081,6 @@
           articleInner.appendChild(box);
         }
 
-        // 30-Second Quick Recap Box
         if (Array.isArray(ch.quick_recap) && ch.quick_recap.length) {
           const box = document.createElement("div");
           box.className = "callout-box callout-recap";
@@ -1132,7 +1099,6 @@
           articleInner.appendChild(box);
         }
 
-        // Chapter Footer Actions
         const foot = document.createElement("div");
         foot.className = "chapter-footer no-print";
 
@@ -1150,7 +1116,7 @@
         const links = document.createElement("div");
         links.className = "action-links";
         links.innerHTML = `
-          <a class="cta-link cta-primary" href="index.html?subject=4&topic=${encodeURIComponent(ch.id)}">Practice Topic MCQs →</a>
+          <a class="cta-link cta-primary" href="index.html?subject=${sub.subject_id}&topic=${encodeURIComponent(ch.id)}">Practice Topic MCQs →</a>
           <a class="cta-link cta-outline" href="written.html">Written Problems →</a>
         `;
 
@@ -1158,7 +1124,6 @@
         foot.appendChild(links);
         articleInner.appendChild(foot);
 
-        // Prev / Next Chapter Buttons
         prevNextBar.innerHTML = "";
         const prevCh = chapters[state.chapterIdx - 1];
         const nextCh = chapters[state.chapterIdx + 1];
@@ -1174,7 +1139,7 @@
         nextBtn.type = "button";
         nextBtn.className = "nav-ch-btn next";
         nextBtn.disabled = !nextCh;
-        nextBtn.innerHTML = `<div class="nav-ch-dir">Next Chapter →</div><div class="nav-ch-name">${nextCh ? `Ch ${nextCh.number}: ${nextCh.title_en}` : "End of Subject 4 🎉"}</div>`;
+        nextBtn.innerHTML = `<div class="nav-ch-dir">Next Chapter →</div><div class="nav-ch-name">${nextCh ? `Ch ${nextCh.number}: ${nextCh.title_en}` : `End of Subject ${sub.subject_id} 🎉`}</div>`;
         if (nextCh) nextBtn.addEventListener("click", () => selectChapter(state.chapterIdx + 1));
 
         prevNextBar.appendChild(prevBtn);
@@ -1182,12 +1147,12 @@
       }
 
       function renderAll() {
+        renderSubjectSelector();
         renderNavs();
         renderArticle();
         renderRoadmap();
       }
 
-      // Theme buttons
       document.querySelectorAll("button[data-theme]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.theme = btn.getAttribute("data-theme");
@@ -1214,9 +1179,23 @@
         sTimer = setTimeout(() => {
           state.search = searchInput.value;
           const q = state.search.trim().toLowerCase();
-          if (q && !chapterMatchesQuery(chapters[state.chapterIdx], q)) {
-            const firstMatch = chapters.findIndex((c) => chapterMatchesQuery(c, q));
-            if (firstMatch >= 0) state.chapterIdx = firstMatch;
+          if (q) {
+            const curSub = getActiveSubject();
+            if (!chapterMatchesQuery(curSub.chapters[state.chapterIdx], q)) {
+              const inSame = curSub.chapters.findIndex((c) => chapterMatchesQuery(c, q));
+              if (inSame >= 0) {
+                state.chapterIdx = inSame;
+              } else {
+                for (const s of subjects) {
+                  const foundIdx = s.chapters.findIndex((c) => chapterMatchesQuery(c, q));
+                  if (foundIdx >= 0) {
+                    state.subjectId = s.subject_id;
+                    state.chapterIdx = foundIdx;
+                    break;
+                  }
+                }
+              }
+            }
           }
           renderAll();
         }, 160);
