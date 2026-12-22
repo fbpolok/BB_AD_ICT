@@ -1296,19 +1296,7 @@
           const p = document.createElement("p");
           p.className = "scope-text";
           p.textContent = "Showing all bookmarked questions across all 11 Bangladesh Bank AD (ICT) subjects. Click '★ Saved' in the top bar again to return.";
-          if ([1, 2, 4].includes(sub.subject_id)) {
-          const readLink = document.createElement("a");
-          readLink.href = state.topicId === "ALL"
-            ? `reading.html?subject=${sub.subject_id}`
-            : `reading.html?subject=${sub.subject_id}&topic=${encodeURIComponent(state.topicId)}`;
-          readLink.className = "badge badge-topic";
-          readLink.style.textDecoration = "none";
-          readLink.style.border = "1px solid var(--primary-border)";
-          readLink.textContent = "📖 Read Topic Notes →";
-          pills.appendChild(readLink);
-        }
-
-        syllabusBanner.appendChild(h2);
+          syllabusBanner.appendChild(h2);
           syllabusBanner.appendChild(p);
           return;
         }
@@ -1348,7 +1336,7 @@
           addPill(`★ High-Yield: ${t.high_yield_questions}`, "badge-repeat");
         }
 
-        if ([1, 2, 4].includes(sub.subject_id)) {
+        if ([1, 2, 3, 4, 5, 6].includes(sub.subject_id)) {
           const readLink = document.createElement("a");
           readLink.href = state.topicId === "ALL"
             ? `reading.html?subject=${sub.subject_id}`

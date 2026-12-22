@@ -1,8 +1,8 @@
 window.BB_ICT_READING_DATA = {
   "metadata": {
     "title": "Topic-Wise Reading Material — Bangladesh Bank AD (ICT)",
-    "total_subjects_live": 3,
-    "total_chapters_live": 16
+    "total_subjects_live": 6,
+    "total_chapters_live": 31
   },
   "subjects": [
     {
@@ -1634,6 +1634,951 @@ window.BB_ICT_READING_DATA = {
       ]
     },
     {
+      "subject_id": 3,
+      "title_en": "Database Management Systems",
+      "title_bn": "ডেটাবেইস ম্যানেজমেন্ট সিস্টেম ও SQL",
+      "short_label": "DBMS & SQL",
+      "chapters": [
+        {
+          "id": "dbms_sql_queries",
+          "number": 1,
+          "subject_id": 3,
+          "read_minutes": 11,
+          "priority": "Tier 1 — Must-Master",
+          "title_en": "SQL Queries: DDL/DML/DCL, Joins, Subqueries, GROUP BY & Views",
+          "title_bn": "SQL কুয়েরি (DDL, DML, Joins, Subqueries, Views, Aggregation)",
+          "summary": "Master Bangladesh Bank AD (ICT)'s #1 DBMS scoring topic — SQL command categories, logical execution order, DELETE vs TRUNCATE vs DROP, every JOIN with exact row counts, Views, and live-verified banking SQL queries.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: The Bank Vault & Filing Room",
+            "text": "Think of a relational database as a central bank's record room. `DDL` commands build or demolish the steel filing cabinets (tables). `DML` commands insert, read, edit, or shred individual customer folders (rows) inside those cabinets. `DCL` decides which officers hold keys to which cabinets (`GRANT` / `REVOKE`), while `TCL` stamps a transaction as officially finalized (`COMMIT`) or cancels a mistake (`ROLLBACK`). When you run a `JOIN`, you simply match a customer's ID folder from the `Customers` cabinet with their deposit folders in the `Accounts` cabinet!"
+          },
+          "sections": [
+            {
+              "heading": "1. SQL Command Categories (DDL, DML, DCL, TCL) & Views",
+              "intro": "Every SQL exam begins by testing which command belongs to which language subset — especially `TRUNCATE` (DDL, NOT DML!) and `SELECT` (DML / DQL).",
+              "table": {
+                "headers": [
+                  "Category",
+                  "Full Name",
+                  "Core SQL Commands",
+                  "Affects",
+                  "Rollback Support"
+                ],
+                "rows": [
+                  [
+                    "DDL",
+                    "Data Definition Language",
+                    "`CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `RENAME`",
+                    "Table schema / structure",
+                    "Auto-committed in Oracle/MySQL (generally cannot roll back)"
+                  ],
+                  [
+                    "DML",
+                    "Data Manipulation Language",
+                    "`SELECT`, `INSERT`, `UPDATE`, `DELETE`",
+                    "Table rows / data",
+                    "Yes (until `COMMIT` is issued)"
+                  ],
+                  [
+                    "DCL",
+                    "Data Control Language",
+                    "`GRANT`, `REVOKE`",
+                    "User privileges & security",
+                    "Auto-committed (administrative)"
+                  ],
+                  [
+                    "TCL",
+                    "Transaction Control Language",
+                    "`COMMIT`, `ROLLBACK`, `SAVEPOINT`",
+                    "DML transaction state",
+                    "Controls undo/commit of DML changes"
+                  ]
+                ]
+              },
+              "bullets": [
+                "DQL Clarification: Some textbooks list `SELECT` separately as DQL (Data Query Language), while classic ANSI/ISO exams classify `SELECT` under DML.",
+                "Views (Virtual Tables): Created via `CREATE VIEW v_dhaka AS SELECT ...`. A standard view stores ONLY the SQL query definition (zero duplicated rows) and enforces security by hiding sensitive columns like NID or salary.",
+                "Updatable View Rules: You CANNOT run `INSERT`/`UPDATE`/`DELETE` through a view if its query uses `DISTINCT`, `GROUP BY`, `HAVING`, aggregate functions (`SUM`, `COUNT`), set operators (`UNION`), or multi-table joins (in standard SQL).",
+                "Materialized View: Unlike a normal view, a Materialized View physically stores the precomputed result on disk for fast analytics (must be refreshed periodically)."
+              ]
+            },
+            {
+              "heading": "2. SQL Logical Execution Order (Why WHERE Cannot Use Aggregates!)",
+              "intro": "You WRITE `SELECT` first, but the database engine executes clauses in a strict logical pipeline. Memorize this order — it instantly explains 5+ classic SQL MCQ traps!",
+              "code": "SQL Logical Execution Order (Step 1 -> Step 9):\n\n  1. FROM      -> Pick source table(s)\n  2. JOIN      -> Combine tables using ON condition\n  3. WHERE     -> Filter individual RAW rows (NO aggregates allowed here!)\n  4. GROUP BY  -> Bucket surviving rows into groups\n  5. HAVING    -> Filter GROUPS (aggregates like SUM(), COUNT() allowed here!)\n  6. SELECT    -> Compute expressions, aggregates & assign column aliases\n  7. DISTINCT  -> Remove duplicate output rows\n  8. ORDER BY  -> Sort final result (ASC default, or DESC)\n  9. LIMIT / OFFSET -> Return only the requested top N rows",
+              "bullets": [
+                "WHERE vs HAVING Rule: `WHERE` runs BEFORE `GROUP BY`, so `WHERE SUM(balance) > 100000` causes a syntax error! Always filter individual rows in `WHERE` and grouped aggregates in `HAVING`.",
+                "Column Alias Trap: Because `SELECT` runs at Step 6, a column alias like `balance * 1.05 AS new_bal` CANNOT be referenced in `WHERE` (Step 3) in standard SQL, but CAN be used in `ORDER BY` (Step 8)!",
+                "GROUP BY Golden Rule: Every non-aggregated column in the `SELECT` list MUST appear in the `GROUP BY` clause (e.g., `SELECT branch, COUNT(*) FROM Accounts GROUP BY branch;`).",
+                "Aggregates Ignore NULLs: `COUNT(*)` counts ALL rows (including `NULL`s), whereas `COUNT(col)`, `SUM(col)`, `AVG(col)`, `MIN(col)`, and `MAX(col)` completely ignore `NULL` values!"
+              ]
+            },
+            {
+              "heading": "3. DELETE vs TRUNCATE vs DROP (Guaranteed Exam Table)",
+              "intro": "These three commands all remove data, yet behave very differently in logging, speed, rollback, and schema retention.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "DELETE",
+                  "TRUNCATE",
+                  "DROP"
+                ],
+                "rows": [
+                  [
+                    "SQL Category",
+                    "DML",
+                    "DDL",
+                    "DDL"
+                  ],
+                  [
+                    "What It Removes",
+                    "Selected rows (or all rows if no `WHERE`)",
+                    "ALL rows at once (keeps empty table)",
+                    "ALL rows + table structure, indexes & privileges"
+                  ],
+                  [
+                    "WHERE Clause",
+                    "Supported (`DELETE FROM t WHERE ...`)",
+                    "NOT allowed",
+                    "NOT allowed"
+                  ],
+                  [
+                    "Speed & Logging",
+                    "Slower (logs each deleted row)",
+                    "Very fast (deallocates data pages)",
+                    "Very fast (removes catalog entry)"
+                  ],
+                  [
+                    "Rollback",
+                    "Yes (via `ROLLBACK` before `COMMIT`)",
+                    "No in Oracle/MySQL (DDL auto-commits)",
+                    "No (table is permanently gone)"
+                  ],
+                  [
+                    "AUTO_INCREMENT / Triggers",
+                    "Counter kept; fires `DELETE` triggers",
+                    "Resets counter to seed; does NOT fire row triggers",
+                    "Everything destroyed"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. All SQL Joins Visual Guide & Exact Row Counts",
+              "intro": "Suppose `Customers` has 4 rows (`cust_id`: `1, 2, 3, 4`) and `Accounts` has 5 rows (`cust_id`: `1, 1, 2, 3, 5`). Notice `cust_id = 1` has 2 accounts, `cust_id = 4` has NO account, and `acc 105` (`cust_id = 5`) has NO matching customer.",
+              "table": {
+                "headers": [
+                  "Join Type",
+                  "Rows Kept",
+                  "Unmatched Columns",
+                  "Result on Sample (4 vs 5 rows)",
+                  "Banking Use Case"
+                ],
+                "rows": [
+                  [
+                    "INNER JOIN",
+                    "Only matching pairs on both sides",
+                    "Dropped",
+                    "4 rows (`cust_id`: 1, 1, 2, 3)",
+                    "Customers who actually hold accounts"
+                  ],
+                  [
+                    "LEFT (OUTER) JOIN",
+                    "ALL left rows + matching right rows",
+                    "`NULL` on right side",
+                    "5 rows (adds `cust_id=4` with `NULL` acc)",
+                    "All customers, even those with 0 accounts"
+                  ],
+                  [
+                    "RIGHT (OUTER) JOIN",
+                    "ALL right rows + matching left rows",
+                    "`NULL` on left side",
+                    "5 rows (adds `acc=105` with `NULL` cust)",
+                    "Detect orphan accounts lacking customer info"
+                  ],
+                  [
+                    "FULL (OUTER) JOIN",
+                    "ALL rows from BOTH tables",
+                    "`NULL` on whichever side misses",
+                    "6 rows (4 matched + `cust 4` + `acc 105`)",
+                    "Full reconciliation audit between two ledgers"
+                  ],
+                  [
+                    "CROSS JOIN",
+                    "Cartesian product (every pair)",
+                    "N/A (no `ON` condition)",
+                    "`4 × 5 = 20` rows",
+                    "Generate every `(Branch × Currency)` matrix"
+                  ],
+                  [
+                    "SELF JOIN",
+                    "Table joined to ITSELF using aliases",
+                    "Depends on `INNER`/`LEFT`",
+                    "Matches rows within one table",
+                    "Find each employee and their manager name"
+                  ]
+                ]
+              },
+              "bullets": [
+                "CROSS JOIN Formula: If Table A has `m` rows and Table B has `n` rows, `A CROSS JOIN B` ALWAYS yields `m × n` rows (forgetting the `ON` clause accidentally produces a Cartesian explosion!).",
+                "SELF JOIN Requirement: You MUST assign two distinct table aliases (e.g., `FROM Employee e JOIN Employee m ON e.mgr_id = m.emp_id`) so SQL knows which copy is which.",
+                "NATURAL JOIN Risk: Automatically joins on ALL columns sharing the same name — dangerous in production if a column like `updated_at` happens to match unintentionally."
+              ]
+            },
+            {
+              "heading": "5. Worked Banking SQL Examples (Verified Live in SQLite)",
+              "intro": "Every query and output below was executed and verified directly against a live SQL database. Study the `DISTINCT`, `HAVING`, `NOT IN` NULL trap, and `AVG` behavior carefully!",
+              "code": "-- Sample Data:\n-- Customers: (1,'Rahim','Dhaka'), (2,'Karim','Chattogram'),\n--            (3,'Nadia','Dhaka'), (4,'Tarek','Sylhet')\n-- Accounts (acc_id, cust_id, branch, balance, bonus):\n--   (101, 1, 'Motijheel', 80000, 2000)\n--   (102, 1, 'Gulshan',   60000, NULL)\n--   (103, 2, 'Agrabad',   95000, 3000)\n--   (104, 3, 'Motijheel', 95000, 1000)\n--   (105, 5, 'Banani',    40000, NULL)\n\n-- 1) 2nd Highest Balance (Two Safe Ways — Watch the Tie at 95,000!):\nSELECT MAX(balance) FROM Accounts\nWHERE balance < (SELECT MAX(balance) FROM Accounts);\n-- Output: 80000  (Handles duplicates automatically!)\n\nSELECT DISTINCT balance FROM Accounts\nORDER BY balance DESC LIMIT 1 OFFSET 1;\n-- Output: 80000  (Without DISTINCT, LIMIT 1 OFFSET 1 wrongly returns 95000!)\n\n-- 2) Customers with Total Deposit > 100,000 (JOIN + GROUP BY + HAVING):\nSELECT c.name, SUM(a.balance) AS total_deposit\nFROM Customers c\nINNER JOIN Accounts a ON c.cust_id = a.cust_id\nGROUP BY c.cust_id, c.name\nHAVING SUM(a.balance) > 100000\nORDER BY total_deposit DESC;\n-- Output: ('Rahim', 140000)   [80000 + 60000 = 140000]\n\n-- 3) EXISTS vs IN (Customers who have at least one account):\nSELECT c.name FROM Customers c\nWHERE EXISTS (SELECT 1 FROM Accounts a WHERE a.cust_id = c.cust_id);\n-- Output: Rahim, Karim, Nadia  (EXISTS short-circuits on 1st match -> fast!)\n\n-- 4) UNION vs UNION ALL (Combine cust_id from both tables):\n-- UNION     -> 5 rows: [1, 2, 3, 4, 5]          (removes duplicates, slower)\n-- UNION ALL -> 9 rows: [1, 2, 3, 4, 1, 1, 2, 3, 5] (keeps duplicates, faster)\n\n-- 5) NULL Traps (Three-Valued Logic: TRUE / FALSE / UNKNOWN):\nSELECT COUNT(*), COUNT(bonus), SUM(bonus), AVG(bonus) FROM Accounts;\n-- Output: 5, 3, 6000, 2000.0   (AVG divides 6000 by 3 non-NULLs, NOT 5!)\n\nSELECT COUNT(*) FROM Accounts WHERE bonus = NULL;    -- Output: 0 (WRONG!)\nSELECT COUNT(*) FROM Accounts WHERE bonus IS NULL;   -- Output: 2 (CORRECT!)",
+              "bullets": [
+                "NOT IN + NULL Killer Trap: If a subquery returns EVEN ONE `NULL`, `WHERE cust_id NOT IN (SELECT cust_id FROM Accounts)` returns `0 rows` because `x != NULL` evaluates to `UNKNOWN`! Always prefer `NOT EXISTS` when `NULL`s are possible.",
+                "UNION Compatibility: Both `SELECT` queries in `UNION` / `UNION ALL` must have the exact same number of columns with compatible data types."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "`TRUNCATE` is a DDL command (NOT DML!) — it cannot take a `WHERE` clause, resets auto-increment counters, and auto-commits in Oracle/MySQL.",
+            "In SQL, `col = NULL` and `col != NULL` NEVER evaluate to `TRUE` (they yield `UNKNOWN`!). Always use `IS NULL` or `IS NOT NULL`.",
+            "Using `ORDER BY balance DESC LIMIT 1 OFFSET 1` WITHOUT `DISTINCT` returns the 1st highest value again if there is a tie for 1st place!",
+            "`COUNT(*)` counts `NULL` rows, while `COUNT(col)` and `AVG(col)` skip `NULL`s — so `AVG(bonus)` for `(2000, NULL, 3000, 1000, NULL)` is `6000 / 3 = 2000`, NOT `1200`!",
+            "`NOT IN` returns ZERO rows whenever the subquery result contains a `NULL`; use `NOT EXISTS` to stay immune to `NULL` values."
+          ],
+          "quick_recap": [
+            "Logical Execution Order: `FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT`.",
+            "Use `WHERE` for individual rows before grouping; use `HAVING` for aggregate conditions after `GROUP BY`.",
+            "`DELETE` (DML, `WHERE`, rollbackable) vs `TRUNCATE` (DDL, all rows, fast) vs `DROP` (DDL, destroys table).",
+            "2nd highest value safely: `SELECT MAX(x) FROM T WHERE x < (SELECT MAX(x) FROM T)` or `SELECT DISTINCT x ... LIMIT 1 OFFSET 1`.",
+            "`UNION` removes duplicates (slower sort/hash); `UNION ALL` preserves all duplicates (faster)."
+          ]
+        },
+        {
+          "id": "dbms_normalization_er",
+          "number": 2,
+          "subject_id": 3,
+          "read_minutes": 12,
+          "priority": "Tier 1 — Must-Master",
+          "title_en": "ER Modeling, Keys, Functional Dependencies & Normalization (1NF–BCNF)",
+          "title_bn": "ER মডেলিং, কী-সমূহ, ফাংশনাল ডিপেন্ডেন্সি ও নরমালাইজেশন",
+          "summary": "Eliminate database redundancy and anomalies — master the Keys hierarchy, ER diagram notation, attribute closure (X+), candidate key discovery, 1NF to BCNF/4NF rules, and lossless-join vs dependency-preserving decompositions.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: The Key to One Fact in One Place",
+            "text": "Imagine a bank spreadsheet that repeats 'Motijheel Branch, Dhaka-1000, Manager: Mr. Kamal' on all 50,000 customer account rows. If Mr. Kamal transfers to Gulshan, a clerk must update 50,000 rows — miss just one, and the bank's records contradict each other! Normalization is simply the art of storing every fact in ONE authoritative place ('The Key, the Whole Key, and Nothing But the Key') and connecting tables cleanly with Foreign Keys."
+          },
+          "sections": [
+            {
+              "heading": "1. Keys Hierarchy & ER Diagram Mapping Essentials",
+              "intro": "Think of keys as nested Russian dolls: Every Primary Key is a Candidate Key, and every Candidate Key is a Super Key — but NOT vice versa!",
+              "table": {
+                "headers": [
+                  "Key Type",
+                  "Exact Definition",
+                  "NULL Allowed?",
+                  "Example in Customer(nid, email, acc_no, name)"
+                ],
+                "rows": [
+                  [
+                    "Super Key (SK)",
+                    "Any attribute set that uniquely identifies every row (may contain extra attributes)",
+                    "Optional (except PK)",
+                    "`{nid}`, `{nid, name}`, `{email, acc_no}`"
+                  ],
+                  [
+                    "Candidate Key (CK)",
+                    "Minimal Super Key — removing ANY attribute breaks uniqueness",
+                    "Usually NOT NULL",
+                    "`{nid}`, `{email}`, `{acc_no}`"
+                  ],
+                  [
+                    "Primary Key (PK)",
+                    "The ONE Candidate Key chosen by the DBA as main identifier",
+                    "NEVER `NULL` (Entity Integrity)",
+                    "`{nid}` (chosen as PK)"
+                  ],
+                  [
+                    "Alternate Key",
+                    "All remaining Candidate Keys NOT chosen as Primary Key",
+                    "Depends on `UNIQUE` rule",
+                    "`{email}`, `{acc_no}`"
+                  ],
+                  [
+                    "Composite Key",
+                    "A Candidate/Primary Key made of 2 or more attributes together",
+                    "NO part of PK can be `NULL`",
+                    "`(acc_no, txn_date, seq_no)`"
+                  ],
+                  [
+                    "Foreign Key (FK)",
+                    "Column(s) referencing a PK/UNIQUE key of another (or same) table",
+                    "YES, unless `NOT NULL` (Referential Integrity)",
+                    "`Accounts.cust_nid` → `Customers.nid`"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Referential Integrity Actions: When a referenced parent row is deleted, `ON DELETE CASCADE` deletes child rows automatically, `ON DELETE SET NULL` blanks the FK, and `ON DELETE RESTRICT` blocks deletion if children exist.",
+                "Strong vs Weak Entity: A Strong Entity (single rectangle) has its own Primary Key (`Loan`). A Weak Entity (double rectangle, e.g., `Loan_Payment`) lacks a standalone PK — it uses a Partial Key (dashed underline, `payment_no`) plus its owner's PK through an Identifying Relationship (double diamond) with Total Participation (double line).",
+                "ER Attributes & Cardinalities: Multivalued attribute = double oval (`phone_numbers` → separate table); Derived attribute = dashed oval (`age` computed from `dob`). In relational mapping, `1:N` puts the PK of the `1`-side as an FK on the `N`-side, whereas `M:N` ALWAYS requires a new Junction/Bridge table!"
+              ]
+            },
+            {
+              "heading": "2. Why Normalize? The 3 Data Anomalies (Bank Account Example)",
+              "intro": "Suppose an unnormalized table `Account_Branch(Acc_No, Cust_Name, Branch_Code, Branch_City)` stores customer accounts together with branch details:",
+              "table": {
+                "headers": [
+                  "Anomaly Type",
+                  "What Goes Wrong in Account_Branch",
+                  "How Normalization Fixes It"
+                ],
+                "rows": [
+                  [
+                    "Insertion Anomaly",
+                    "Cannot record a brand-new `Branch_Code` (`B09`, Sylhet) until at least one customer opens an account there (`Acc_No` is PK and cannot be `NULL`).",
+                    "Store branches in their own `Branch(Branch_Code, Branch_City)` table."
+                  ],
+                  [
+                    "Update Anomaly",
+                    "If Branch `B01` relocates, you must update `Branch_City` across thousands of account rows; missing one creates inconsistent data.",
+                    "`Branch_City` lives in ONE single row of `Branch`."
+                  ],
+                  [
+                    "Deletion Anomaly",
+                    "Closing the last remaining account at Branch `B05` accidentally wipes out all information about Branch `B05` itself!",
+                    "Deleting from `Account` never touches the `Branch` table."
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. The Normal Forms Ladder (1NF → 2NF → 3NF → BCNF → 4NF)",
+              "intro": "Every higher normal form is strictly stronger than the one below it (`BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF`). Memorize the exact formal test for every nontrivial Functional Dependency `X → Y` (where `Y ⊄ X`).",
+              "table": {
+                "headers": [
+                  "Normal Form",
+                  "Formal Rule",
+                  "Eliminates",
+                  "Instant Exam Test"
+                ],
+                "rows": [
+                  [
+                    "1NF",
+                    "Every cell holds a single atomic (indivisible) value; no repeating groups",
+                    "Multivalued / nested attributes",
+                    "Any comma-separated list like `'0171.., 0181..'` violates 1NF"
+                  ],
+                  [
+                    "2NF",
+                    "In 1NF + NO non-prime attribute depends on a proper subset of ANY candidate key",
+                    "Partial Dependencies",
+                    "If ALL candidate keys have only 1 attribute, 1NF is AUTOMATICALLY in 2NF!"
+                  ],
+                  [
+                    "3NF",
+                    "For every nontrivial FD `X → Y`: `X` is a Super Key OR `Y` is a Prime Attribute",
+                    "Transitive Dependencies (`Key → Non-Key → Non-Key`)",
+                    "Check LHS is Super Key; if not, check if EVERY attribute in `Y` belongs to some CK"
+                  ],
+                  [
+                    "BCNF",
+                    "For every nontrivial FD `X → Y`: `X` MUST be a Super Key (no exceptions!)",
+                    "ALL FD-based redundancy (even prime-attribute anomalies)",
+                    "Left-hand side `X` of EVERY nontrivial FD must be a Super Key"
+                  ],
+                  [
+                    "4NF",
+                    "In BCNF + for every nontrivial Multivalued Dependency `X →→ Y`, `X` is a Super Key",
+                    "Independent Multivalued Dependencies (MVDs)",
+                    "E.g., `(Emp, Skill, Language)` where skills & languages are independent"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Prime vs Non-Prime Attribute: An attribute is Prime if it appears in AT LEAST ONE Candidate Key; otherwise it is Non-Prime.",
+                "Armstrong's Axioms (Sound & Complete): Reflexivity (`Y ⊆ X ⇒ X → Y`), Augmentation (`X → Y ⇒ XZ → YZ`), and Transitivity (`X → Y, Y → Z ⇒ X → Z`). Useful shortcuts: Union (`X → Y, X → Z ⇒ X → YZ`) and Decomposition (`X → YZ ⇒ X → Y, X → Z`)."
+              ]
+            },
+            {
+              "heading": "4. Worked Examples: Closure (X+), Candidate Keys & 3NF vs BCNF",
+              "intro": "Finding Candidate Keys via Attribute Closure (`X+`) and testing Lossless Join / Dependency Preservation are the #1 BUET & DU CSE DBMS analytical problems!",
+              "code": "WORKED EXAMPLE A — Find Candidate Key & Highest Normal Form:\n  Relation: R(A, B, C, D, E)\n  FDs:      { A -> B,  BC -> D,  D -> E }\n\n  Step 1 (Essential Attributes): Attributes NEVER on any RHS = {A, C}.\n         Every Candidate Key MUST contain {A, C}!\n  Step 2 (Compute Closure (AC)+):\n         Start:  {A, C}\n         A -> B: {A, B, C}\n         BC-> D: {A, B, C, D}\n         D -> E: {A, B, C, D, E} = ALL attributes of R!\n  Result: Unique Candidate Key = {AC}.\n          Prime attributes = {A, C}; Non-Prime = {B, D, E}.\n  Step 3 (Check Normal Form):\n         A -> B: Non-prime B depends on proper subset A of key AC -> PARTIAL DEPENDENCY!\n         Also D -> E (non-prime -> non-prime) is a Transitive Dependency.\n         Highest Normal Form = 1NF (violates 2NF).\n\nWORKED EXAMPLE B — Classic 3NF (NOT BCNF!) & Decomposition Trade-Off:\n  Relation: R(C, T, O)  [C = Cust_ID, T = Loan_Type, O = Officer]\n  FDs:      { CT -> O,  O -> T }  (Each officer handles only 1 loan type)\n\n  Candidate Keys (verified): {CT} and {CO}\n    Check (CT)+ = {C, T, O} = R   |   Check (CO)+ = {C, O, T} = R\n  Prime Attributes = {C, T, O} (ALL attributes are prime!)\n  Check 3NF: For O -> T, O is not a superkey, BUT T is a Prime Attribute -> 3NF PASSES!\n  Check BCNF: For O -> T, LHS O is NOT a superkey -> BCNF FAILS!\n\n  BCNF Decomposition: R1(O, T) and R2(C, O)\n    1) Lossless Join Test: R1 ∩ R2 = {O}, and O+ = {O, T} = R1 (O is superkey of R1) -> LOSSLESS!\n    2) Dependency Preservation: FD (CT -> O) spans R1 and R2 -> NOT preserved!",
+              "bullets": [
+                "Binary Lossless Join Formula: Splitting `R` into `R1` and `R2` is Lossless Join if and only if `(R1 ∩ R2) → R1` OR `(R1 ∩ R2) → R2` holds (their common attribute must be a superkey of at least one piece).",
+                "3NF vs BCNF Golden Theorem: Every relation can ALWAYS be decomposed into 3NF that is BOTH Lossless Join AND Dependency Preserving. BCNF ALWAYS guarantees Lossless Join, but does NOT always preserve all dependencies!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "A Foreign Key CAN contain `NULL` values and duplicate values (unless constrained with `NOT NULL` / `UNIQUE`), whereas a Primary Key can NEVER contain `NULL` or duplicates.",
+            "Do NOT assume a relation with 2 attributes is only 2NF — ANY binary relation `R(A, B)` is ALWAYS in BCNF (no nontrivial FD can have a non-superkey LHS)!",
+            "If EVERY attribute of a table belongs to at least one Candidate Key (zero non-prime attributes), the table is automatically in 3NF — yet it can STILL violate BCNF (as in `CT → O, O → T`).",
+            "In `X → Y` (2NF check), partial dependency means a non-prime attribute depends on a proper subset of ANY candidate key — not just the primary key!",
+            "Normalization reduces redundancy and speeds up updates, but excessive normalization increases the number of `JOIN`s needed for read queries (hence OLAP systems often denormalize!)."
+          ],
+          "quick_recap": [
+            "Keys Hierarchy: Primary Key ⊂ Candidate Key (minimal) ⊂ Super Key; Alternate Keys = other Candidate Keys.",
+            "1NF = atomic values; 2NF = no partial dependency; 3NF = no transitive dependency (`X` superkey OR `Y` prime); BCNF = `X` MUST be a superkey.",
+            "Shortcut for Candidate Keys: Find attributes never appearing on the RHS of any FD — they MUST belong to every Candidate Key; compute their closure `X+`.",
+            "Binary Lossless Join holds iff `(R1 ∩ R2)` is a superkey of `R1` or `R2`.",
+            "3NF guarantees Lossless Join + Dependency Preservation; BCNF guarantees Lossless Join only (may sacrifice dependency preservation)."
+          ]
+        },
+        {
+          "id": "dbms_transactions_acid",
+          "number": 3,
+          "subject_id": 3,
+          "read_minutes": 11,
+          "priority": "High Importance",
+          "title_en": "Transactions, ACID Properties, Concurrency Control & Recovery",
+          "title_bn": "ট্রানজ্যাকশন, ACID প্রোপার্টি, কনকারেন্সি কন্ট্রোল ও রিকভারি",
+          "summary": "Understand how Core Banking Systems protect every single Taka during simultaneous transfers and sudden power failures — ACID properties, SQL isolation levels, conflict serializability precedence graphs, 2PL locking, deadlocks, and WAL crash recovery.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: The Sealed Bank Transfer Envelope",
+            "text": "When you transfer BDT 50,000 from Account A to Account B, two steps occur: debit A (`A = A - 50000`) and credit B (`B = B + 50000`). If the server loses electricity right after debiting A, BDT 50,000 would vanish into thin air! A Database Transaction wraps both steps inside one unbreakable envelope: either BOTH steps finish and are written permanently to the vault ledger, or BOTH are completely undone as if nothing ever happened."
+          },
+          "sections": [
+            {
+              "heading": "1. ACID Properties (BDT 50,000 Fund Transfer) & Transaction States",
+              "intro": "Every banking IT exam asks which ACID property handles which failure scenario and WHICH internal DBMS component enforces it.",
+              "table": {
+                "headers": [
+                  "Property",
+                  "Core Meaning",
+                  "BDT 50,000 Transfer (A → B)",
+                  "Enforced By (DBMS Module)"
+                ],
+                "rows": [
+                  [
+                    "Atomicity (A)",
+                    "All-or-Nothing execution",
+                    "If crash occurs after debiting A, debit is rolled back so money never disappears",
+                    "Recovery Manager (Undo Log)"
+                  ],
+                  [
+                    "Consistency (C)",
+                    "DB moves from one valid state to another",
+                    "Total `(A + B)` before transfer equals `(A + B)` after; no balance violates `CHECK (bal >= 0)`",
+                    "Integrity Constraints + Application Logic"
+                  ],
+                  [
+                    "Isolation (I)",
+                    "Concurrent transactions do not interfere",
+                    "An audit query running mid-transfer never sees A debited before B is credited",
+                    "Concurrency Control Manager (Locks / MVCC)"
+                  ],
+                  [
+                    "Durability (D)",
+                    "Committed changes survive crashes forever",
+                    "Once 'Transfer Successful' (`COMMIT`) is shown, even a power outage cannot erase it",
+                    "Recovery Manager (Redo Log + WAL)"
+                  ]
+                ]
+              },
+              "code": "Transaction State Transition Diagram:\n\n                 (Last stmt done)                 (Changes flushed)\n  [ ACTIVE ] ---------------------> [ PARTIALLY  ] -----------------> [ COMMITTED ] --> [ TERMINATED ]\n       |                            [ COMMITTED  ]\n       | (Error / Abort)                  |\n       v                                  | (Disk / system crash before flush)\n  [ FAILED ] <----------------------------+\n       |\n       | (Rollback / Undo changes)\n       v\n  [ ABORTED ] ---> [ TERMINATED ]  (Can be restarted or killed)"
+            },
+            {
+              "heading": "2. Concurrency Anomalies & SQL Isolation Levels",
+              "intro": "Running thousands of transactions simultaneously boosts throughput, but weak isolation invites 3 famous read anomalies. Memorize this staircase table!",
+              "table": {
+                "headers": [
+                  "SQL Isolation Level",
+                  "Dirty Read",
+                  "Non-Repeatable Read",
+                  "Phantom Read",
+                  "Default In / Concurrency"
+                ],
+                "rows": [
+                  [
+                    "READ UNCOMMITTED",
+                    "Possible",
+                    "Possible",
+                    "Possible",
+                    "Highest speed (almost never used in banking)"
+                  ],
+                  [
+                    "READ COMMITTED",
+                    "Prevented",
+                    "Possible",
+                    "Possible",
+                    "Default in PostgreSQL, Oracle, SQL Server"
+                  ],
+                  [
+                    "REPEATABLE READ",
+                    "Prevented",
+                    "Prevented",
+                    "Possible (ANSI SQL; prevented in MySQL InnoDB)",
+                    "Default in MySQL InnoDB"
+                  ],
+                  [
+                    "SERIALIZABLE",
+                    "Prevented",
+                    "Prevented",
+                    "Prevented",
+                    "Strictest safety, lowest concurrency"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Dirty Read (W-R Uncommitted): `T2` reads a balance updated by `T1` BEFORE `T1` commits; then `T1` rolls back — `T2` acted on phantom money that never existed!",
+                "Non-Repeatable Read (R-W-R): `T1` reads Account A (`10,000`), then `T2` updates A to `15,000` and commits; when `T1` re-reads Account A, it sees a different value.",
+                "Phantom Read (Range Insert/Delete): `T1` counts accounts with `balance > 50000` (gets 10 rows); `T2` INSERTS a new account with `balance = 80000` and commits; `T1` runs the exact same query and suddenly sees 11 rows!",
+                "Lost Update (W-W Overwrite): `T1` and `T2` both read balance `1000`, `T1` writes `1200`, and `T2` overwrites it with `1500` — `T1`'s `+200` deposit vanishes!"
+              ]
+            },
+            {
+              "heading": "3. Conflict Serializability & Precedence Graph (Worked Test)",
+              "intro": "A concurrent schedule is safe if its final result matches SOME serial execution order (`T1 then T2`, or `T2 then T1`). Two operations from DIFFERENT transactions conflict iff they access the SAME data item and AT LEAST ONE is a Write (`R-W`, `W-R`, or `W-W`). Two Reads (`R-R`) NEVER conflict!",
+              "code": "How to Test Conflict Serializability (Precedence / Serialization Graph):\n  1. Create one node per transaction (T1, T2, ...).\n  2. Draw a directed edge Ti -> Tj whenever an operation in Ti conflicts\n     with a LATER operation in Tj on the SAME data item.\n  3. CYCLE EXISTS?  -> NOT Conflict Serializable!\n     NO CYCLE (DAG)? -> Conflict Serializable! Topological sort = equivalent serial order.\n\nWORKED SCHEDULE S1 (Verified Conflict Serializable):\n  T1: R(A), W(A),        R(B),        W(B)\n  T2:             R(A),        W(A),        R(B)\n  Conflicting Pairs:\n    - T1:W(A) before T2:R(A)  =>  Edge T1 -> T2\n    - T1:R(A) before T2:W(A)  =>  Edge T1 -> T2\n    - T1:W(A) before T2:W(A)  =>  Edge T1 -> T2\n    - T1:W(B) before T2:R(B)  =>  Edge T1 -> T2\n  Graph has ONLY edge (T1 -> T2) -> ACYCLIC! Equivalent serial order: T1 -> T2.\n\nWORKED SCHEDULE S2 (Verified NOT Conflict Serializable):\n  T1: R(A),        W(A)\n  T2:       R(A),        W(A)\n  Conflicting Pairs:\n    - T1:R(A) before T2:W(A)  =>  Edge T1 -> T2\n    - T2:R(A) before T1:W(A)  =>  Edge T2 -> T1\n  Cycle T1 -> T2 -> T1 detected! -> NOT Conflict Serializable!",
+              "bullets": [
+                "Conflict vs View Serializability: Every Conflict-Serializable schedule is ALWAYS View-Serializable, but NOT every View-Serializable schedule is Conflict-Serializable (only possible when Blind Writes — writing without reading first — exist).",
+                "Recoverable vs Cascadeless (ACA): A schedule is Recoverable if `T2` commits ONLY AFTER every `T1` whose written data `T2` read has committed. A Cascadeless (Avoids Cascading Aborts) schedule allows transactions to read ONLY committed data — every Cascadeless schedule is automatically Recoverable!"
+              ]
+            },
+            {
+              "heading": "4. Locking Protocols (2PL, Strict 2PL), Deadlocks & WAL Recovery",
+              "intro": "Real banking databases enforce serializability using Lock Managers and guarantee crash recovery using Write-Ahead Logging.",
+              "table": {
+                "headers": [
+                  "Protocol / Mechanism",
+                  "Rule",
+                  "Guarantees",
+                  "Limitation / Note"
+                ],
+                "rows": [
+                  [
+                    "Shared (S) vs Exclusive (X) Locks",
+                    "`S` for reading, `X` for writing; `S-S` is compatible, all pairs with `X` conflict",
+                    "Prevents simultaneous conflicting writes",
+                    "Basic locking alone does NOT guarantee serializability"
+                  ],
+                  [
+                    "Basic 2PL (Two-Phase Locking)",
+                    "Growing phase (acquire locks only) → Shrinking phase (release locks only)",
+                    "Guarantees Conflict Serializability",
+                    "Still prone to Deadlocks AND Cascading Rollbacks!"
+                  ],
+                  [
+                    "Strict 2PL",
+                    "2PL + hold ALL Exclusive (`X`) locks until `COMMIT` or `ABORT`",
+                    "Conflict Serializable + Cascadeless + Recoverable",
+                    "Industry standard (still needs deadlock detection/prevention)"
+                  ],
+                  [
+                    "Rigorous 2PL",
+                    "Hold BOTH `S` and `X` locks until `COMMIT` or `ABORT`",
+                    "Commit order equals serialization order",
+                    "Slightly lower concurrency than Strict 2PL"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Deadlock Detection & Prevention: Detection looks for cycles in a Wait-For Graph and aborts a victim transaction. Timestamp Prevention uses `Wait-Die` (non-preemptive: older waits for younger, younger dies) and `Wound-Wait` (preemptive: older wounds/aborts younger, younger waits for older) — both prevent starvation by keeping the original timestamp on restart!",
+                "Write-Ahead Logging (WAL): Before ANY modified (dirty) data page is flushed to disk, its corresponding log record (`<Ti, X, old_val, new_val>`) MUST be written to stable log storage first!",
+                "Deferred vs Immediate Update: Deferred Update writes to disk only at commit (needs `REDO` only, no `UNDO`). Immediate Update may write before commit (needs BOTH `UNDO` for uncommitted transactions and `REDO` for committed ones).",
+                "Checkpointing & ARIES: A Checkpoint flushes dirty buffers to disk so crash recovery doesn't scan logs from the beginning of time. Modern ARIES recovery runs 3 exact phases: `Analysis` (find dirty pages & active transactions) → `Redo` (repeat history) → `Undo` (roll back losers)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Basic 2PL guarantees Conflict Serializability, NOT Deadlock freedom! Two transactions holding `S` locks trying to upgrade to `X` locks immediately deadlock under 2PL.",
+            "Two Read operations (`R1(A)` and `R2(A)`) NEVER conflict — never draw a precedence graph edge between two reads!",
+            "In `REPEATABLE READ`, standard ANSI SQL prevents Dirty Reads and Non-Repeatable Reads, but Phantom Reads are still theoretically possible (only `SERIALIZABLE` blocks all three in ANSI SQL).",
+            "Do NOT mix up Durability with Atomicity: Atomicity rolls back an incomplete transaction on crash (`UNDO`), whereas Durability ensures an ALREADY committed transaction survives a crash (`REDO`).",
+            "In `Wait-Die` vs `Wound-Wait`, remember the older transaction ALWAYS survives in both schemes (older waits in Wait-Die; older kills younger in Wound-Wait)."
+          ],
+          "quick_recap": [
+            "ACID: Atomicity (all-or-nothing, Undo), Consistency (valid state), Isolation (concurrent safety), Durability (survives crash, Redo).",
+            "Isolation Staircase: Read Uncommitted → Read Committed (stops Dirty Read) → Repeatable Read (stops Non-Repeatable) → Serializable (stops Phantoms).",
+            "Precedence Graph: Cycle = NOT conflict serializable; Acyclic = conflict serializable (topological order = serial schedule).",
+            "Strict 2PL holds all `X` locks until commit/abort → guarantees Conflict Serializability AND prevents Cascading Rollbacks.",
+            "WAL Rule: Write log record to disk BEFORE writing dirty data page; ARIES runs `Analysis → Redo → Undo`."
+          ]
+        },
+        {
+          "id": "dbms_relational_indexing",
+          "number": 4,
+          "subject_id": 3,
+          "read_minutes": 10,
+          "priority": "Moderate",
+          "title_en": "Relational Algebra, Query Optimization & B/B+ Tree Indexing",
+          "title_bn": "রিলেশনাল অ্যালজেব্রা, কুয়েরি অপটিমাইজেশন ও B/B+ ট্রি ইনডেক্সিং",
+          "summary": "Bridge theory and high-speed database internals — master Relational Algebra operators (especially Selection, Projection, Join, and Division), heuristic query optimization, index classifications, and why real RDBMS engines rely on B+ Trees.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: The Book Index vs Scanning Every Page",
+            "text": "Imagine searching a 1,000-page banking law book for the word 'RTGS'. Without an index, you scan every single page from 1 to 1,000 (`O(N)` full table scan). With an alphabetical back-of-the-book index (`B+ Tree`), you jump directly to 'R' in 3 quick hops (`O(log N)`). Even better, if you need every term between 'RTGS' and 'SWIFT', a B+ Tree links all leaf pages side-by-side like a chain so you simply read forward without climbing back to the top!"
+          },
+          "sections": [
+            {
+              "heading": "1. Relational Algebra Operators & SQL Equivalents",
+              "intro": "Relational Algebra is a PROCEDURAL query language (specifies HOW to compute the result using operators), whereas Relational Calculus is NON-PROCEDURAL (specifies WHAT you want). Five operators (`σ, π, ∪, −, ×`) are fundamental; `∩, ⋈, ÷` are derived from them.",
+              "table": {
+                "headers": [
+                  "Operator",
+                  "Symbol",
+                  "What It Does",
+                  "SQL Equivalent",
+                  "Key Exam Rule"
+                ],
+                "rows": [
+                  [
+                    "Selection",
+                    "`σ` (sigma)",
+                    "Filters ROWS matching a predicate (`σ_bal>50000(Acc)`)",
+                    "`WHERE`",
+                    "Degree (cols) unchanged; Cardinality (rows) `<=` input"
+                  ],
+                  [
+                    "Projection",
+                    "`π` (pi)",
+                    "Picks COLUMNS and removes duplicates (`π_branch(Acc)`)",
+                    "`SELECT DISTINCT`",
+                    "Relational algebra sets NEVER keep duplicate rows!"
+                  ],
+                  [
+                    "Rename",
+                    "`ρ` (rho)",
+                    "Renames a relation or its attributes",
+                    "`AS` alias",
+                    "Needed for self-joins (`ρ_E1(Emp) × ρ_E2(Emp)`)"
+                  ],
+                  [
+                    "Union / Diff / Intersect",
+                    "`∪`, `−`, `∩`",
+                    "Set operations on two tables",
+                    "`UNION`, `EXCEPT`, `INTERSECT`",
+                    "Requires Union-Compatibility (same column count & domains)"
+                  ],
+                  [
+                    "Cartesian Product",
+                    "`×`",
+                    "Pairs every row of `R` with every row of `S`",
+                    "`CROSS JOIN`",
+                    "Rows = `|R| × |S|`; Columns = `deg(R) + deg(S)`"
+                  ],
+                  [
+                    "Natural Join",
+                    "`⋈`",
+                    "Equijoin on ALL common attribute names, drops duplicate cols",
+                    "`NATURAL JOIN`",
+                    "If no common attributes exist, reduces to Cartesian Product `×`!"
+                  ],
+                  [
+                    "Division",
+                    "`÷`",
+                    "Finds `A` values linked to ALL `B` values (`R(A,B) ÷ S(B)`)",
+                    "Double `NOT EXISTS`",
+                    "Classic keyword in MCQs: 'for ALL' / 'every branch'!"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Set Intersection Identity: Intersection is NOT fundamental because `R ∩ S = R − (R − S)`!",
+                "Heuristic Query Optimization Rule #1: Always push Selection (`σ`) and Projection (`π`) as far DOWN the query execution tree as possible BEFORE performing Joins (`⋈`) — shrinking a 1,000,000-row table to 500 rows before joining saves massive disk I/O!",
+                "Join Ordering: Joins are associative and commutative (`(A ⋈ B) ⋈ C = A ⋈ (B ⋈ C)`), so the optimizer joins the most restrictive (smallest) intermediate tables first."
+              ]
+            },
+            {
+              "heading": "2. Database Index Types (Primary, Clustering, Secondary, Dense vs Sparse)",
+              "intro": "An index maps search-key values to disk block/record pointers. The physical sort order of the data file determines which index types can exist on a table.",
+              "table": {
+                "headers": [
+                  "Index Type",
+                  "Data File Ordered On?",
+                  "Dense or Sparse?",
+                  "Max Per Table",
+                  "How It Works"
+                ],
+                "rows": [
+                  [
+                    "Primary Index",
+                    "Ordered on Primary Key (unique)",
+                    "Sparse (1 entry per disk block)",
+                    "1",
+                    "Stores first (anchor) key of each block; tiny and ultra-fast"
+                  ],
+                  [
+                    "Clustering Index",
+                    "Ordered on non-key field (e.g., `Branch_ID`)",
+                    "Sparse (1 entry per distinct value)",
+                    "1",
+                    "Points to first block holding each group of matching rows"
+                  ],
+                  [
+                    "Secondary Index",
+                    "Unordered (or ordered on another column)",
+                    "MUST be Dense (1 entry per record)",
+                    "Many",
+                    "Necessary because matching records are scattered across disk blocks"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Clustered vs Non-Clustered Limit: A table can have AT MOST ONE Clustered Index (because rows can only be physically sorted in ONE order on disk), but MANY Non-Clustered / Secondary Indexes!",
+                "Dense vs Sparse Index: A Dense index has an index entry for EVERY search-key value/record (faster existence check, larger size); a Sparse index has entries for only SOME values (e.g., one per block — requires sorted data file).",
+                "Read vs Write Trade-Off: Indexes dramatically speed up `SELECT`, `WHERE`, `JOIN`, and `ORDER BY`, but SLOW DOWN `INSERT`, `UPDATE`, and `DELETE` because every index must be maintained on every write!"
+              ]
+            },
+            {
+              "heading": "3. B-Tree vs B+ Tree (Why Oracle, PostgreSQL & MySQL InnoDB Use B+ Trees)",
+              "intro": "Both B-Trees and B+ Trees are self-balancing multi-way search trees optimized for disk blocks (minimizing expensive disk seeks). Yet almost every production RDBMS chooses B+ Trees — here is why:",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "B-Tree",
+                  "B+ Tree (RDBMS Standard)"
+                ],
+                "rows": [
+                  [
+                    "Where Data / Record Pointers Live",
+                    "In BOTH internal nodes AND leaf nodes",
+                    "In LEAF nodes ONLY (internal nodes hold keys + child pointers only)"
+                  ],
+                  [
+                    "Key Duplication",
+                    "No key is duplicated across levels",
+                    "Internal routing keys also appear in leaf nodes"
+                  ],
+                  [
+                    "Fan-Out (Keys per Block)",
+                    "Lower (record pointers consume space in internal blocks)",
+                    "HIGHER — more keys fit per 4 KB disk block!"
+                  ],
+                  [
+                    "Tree Height & Disk I/Os",
+                    "Taller tree → more disk reads",
+                    "Shallower tree → fewer disk I/Os (usually 3–4 levels for millions of rows)"
+                  ],
+                  [
+                    "Range Queries (`BETWEEN`, `>`)",
+                    "Slow (requires repeated in-order tree traversal)",
+                    "Lightning-fast — all leaf nodes form a Linked List!"
+                  ],
+                  [
+                    "Search Time",
+                    "Best `O(1)` (if key at root), Worst `O(log N)`",
+                    "Always uniform `O(log N)` (every search ends at a leaf)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. Worked B+ Tree Order & Disk Capacity Math (BUET / DU CSE Favorite!)",
+              "intro": "Memorize the two inequality formulas below — they let you solve any disk-block B+ Tree order MCQ in 20 seconds!",
+              "code": "B+ Tree Disk Block Formulas (Block Size = B, Key = K, Block Ptr = P, Record Ptr = R):\n  1) Internal Node Order p (max child pointers):\n       p * P + (p - 1) * K <= B\n  2) Leaf Node Max Entries p_leaf (key + record pointer, plus 1 sibling pointer P):\n       p_leaf * (K + R) + P <= B\n\nWORKED NUMERICAL EXAMPLE (Verified in Python):\n  Given: Disk Block B = 4096 bytes, Key K = 12 bytes,\n         Block Pointer P = 8 bytes, Record Pointer R = 10 bytes.\n\n  Step 1 (B+ Tree Internal Order p):\n    p * 8 + (p - 1) * 12 <= 4096\n    20p - 12 <= 4096  =>  20p <= 4108  =>  p = floor(4108 / 20) = 205!\n    -> Max children = 205, Max keys = 204, Min children (non-root) = ceil(205/2) = 103.\n\n  Compare with a B-Tree Internal Node (also stores R = 10 per key!):\n    p * 8 + (p - 1) * (12 + 10) <= 4096  =>  30p <= 4118  =>  p = 137 (much lower fan-out!)\n\n  Step 2 (B+ Tree Leaf Max Entries p_leaf):\n    p_leaf * (12 + 10) + 8 <= 4096\n    22 * p_leaf <= 4088  =>  p_leaf = floor(4088 / 22) = 185 entries per leaf!\n\n  Step 3 (Why 3 Disk Reads Cover Millions of Bank Accounts!):\n    Max records in just a 3-level B+ Tree (Root -> Internal -> Leaf):\n      205 * 205 * 185 = 7,774,625 (~7.77 MILLION records in 3 disk I/Os!)",
+              "bullets": [
+                "Balance Guarantee: All leaf nodes in a B-Tree or B+ Tree are ALWAYS at the exact same depth (perfectly height-balanced), and every non-root node stays at least half-full (`>= ceil(p/2)` pointers).",
+                "Hash Index vs B+ Tree Index: Hash indexes achieve `O(1)` average time for exact equality (`acc_id = 105`), but CANNOT answer range queries (`balance BETWEEN 10000 AND 50000`) or prefix searches (`LIKE 'Dhak%'`) — B+ Trees handle both!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Relational Algebra Projection (`π`) AUTOMATICALLY removes duplicate rows (set semantics), whereas SQL `SELECT` keeps duplicates unless you explicitly write `SELECT DISTINCT`!",
+            "Whenever an exam asks for a query containing the word 'ALL' or 'EVERY' (e.g., 'customers who hold an account at ALL Dhaka branches'), the Relational Algebra operator is ALWAYS Division (`÷`)!",
+            "A table can have AT MOST ONE Clustered (or Primary) Index, because physical table rows can only be sorted in one sequence on disk — Secondary/Non-Clustered indexes can be many.",
+            "Secondary indexes MUST be Dense (cannot be Sparse), because the data file is not sorted on the secondary key.",
+            "In a B+ Tree, internal nodes do NOT store data/record pointers — that exact omission gives B+ Trees higher fan-out (`p = 205` vs `137`) and shallower height than B-Trees!"
+          ],
+          "quick_recap": [
+            "5 Fundamental Relational Algebra operators: `σ` (rows), `π` (cols), `∪`, `−`, `×`; Derived: `∩`, `⋈` (Join), `÷` (Division = 'ALL').",
+            "Query Optimization Rule: Push `σ` (selection) and `π` (projection) DOWN before `⋈` (join) to shrink intermediate tables.",
+            "Index Rules: Primary/Clustering = Sparse, max 1 per table; Secondary = Dense, many per table; Indexes speed up reads but slow down writes.",
+            "B+ Tree wins over B-Tree via: Leaf-only data pointers → Higher fan-out → Shallower tree + Linked leaves → Fast range queries.",
+            "B+ Tree Internal Order formula: `p * P + (p - 1) * K <= B`; Leaf formula: `p_leaf * (K + R) + P <= B`."
+          ]
+        },
+        {
+          "id": "dbms_nosql_warehousing",
+          "number": 5,
+          "subject_id": 3,
+          "read_minutes": 10,
+          "priority": "Moderate",
+          "title_en": "NoSQL, Distributed Databases, CAP Theorem, Data Warehousing & OLAP",
+          "title_bn": "NoSQL, ডিস্ট্রিবিউটেড ডিবি, ডেটা ওয়্যারহাউস ও OLAP/OLTP",
+          "summary": "Conquer modern database architecture questions — the 4 NoSQL models, ACID vs BASE, CAP Theorem trade-offs (CP vs AP), Sharding vs Replication, OLTP vs OLAP, ETL pipelines, and Star vs Snowflake Data Warehouse schemas.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Bank Teller Counter (OLTP) vs Research Wing (OLAP)",
+            "text": "Walk into a bank branch. At the front counter (`OLTP`), tellers process thousands of rapid deposits and withdrawals every minute — every counter needs instant accuracy (`ACID`) and small, clean forms (`3NF`). Upstairs in the Chief Economist's Analytics Wing (`OLAP` Data Warehouse), analysts never edit a customer's live balance; instead, they combine 10 years of historical data overnight (`ETL`) into big summary cubes to spot fraud trends and regional loan growth!"
+          },
+          "sections": [
+            {
+              "heading": "1. The 4 NoSQL Data Models & ACID vs BASE",
+              "intro": "NoSQL ('Not Only SQL') databases trade rigid tabular schemas for horizontal scalability, flexible data models, and web-scale throughput.",
+              "table": {
+                "headers": [
+                  "NoSQL Model",
+                  "Data Representation",
+                  "Famous Databases",
+                  "Best Banking / ICT Use Case"
+                ],
+                "rows": [
+                  [
+                    "Key-Value Store",
+                    "Simple `key → value` hash map",
+                    "Redis, Amazon DynamoDB, Memcached",
+                    "Session tokens, OTP rate-limiting, ultra-fast caching"
+                  ],
+                  [
+                    "Document Store",
+                    "Nested JSON / BSON documents",
+                    "MongoDB, CouchDB, Firestore",
+                    "Flexible customer e-KYC profiles, loan applications"
+                  ],
+                  [
+                    "Column-Family (Wide-Column)",
+                    "Rows grouped into dynamic column families",
+                    "Apache Cassandra, HBase, Bigtable",
+                    "Billions of time-series ATM/API audit logs & telemetry"
+                  ],
+                  [
+                    "Graph Database",
+                    "Nodes (entities) + Edges (relationships) + Properties",
+                    "Neo4j, Amazon Neptune",
+                    "Fraud ring detection, anti-money-laundering (AML) network traversal"
+                  ]
+                ]
+              },
+              "bullets": [
+                "ACID vs BASE: Traditional RDBMS guarantee `ACID` (strict immediate consistency). Many distributed NoSQL databases follow `BASE` — Basically Available (always responds), Soft state (state may change over time), and Eventual consistency (all replicas converge once updates propagate).",
+                "Schema-on-Write vs Schema-on-Read: RDBMS enforce a fixed schema BEFORE inserting rows (Schema-on-Write). Document/NoSQL stores allow varying fields per record and interpret structure when reading (Schema-on-Read)."
+              ]
+            },
+            {
+              "heading": "2. CAP Theorem, Sharding & Replication (Distributed DB Core)",
+              "intro": "Eric Brewer's CAP Theorem proves that any distributed data store can simultaneously guarantee AT MOST TWO of three properties: Consistency (`C`), Availability (`A`), and Partition Tolerance (`P`).",
+              "table": {
+                "headers": [
+                  "CAP Choice",
+                  "What It Guarantees During a Network Partition",
+                  "What It Sacrifices",
+                  "Classic System Examples"
+                ],
+                "rows": [
+                  [
+                    "CP (Consistency + Partition Tolerance)",
+                    "Every read returns the most recent write (or an error); blocks/rejects inconsistent writes",
+                    "Availability (some nodes refuse requests during split)",
+                    "MongoDB (default), HBase, ZooKeeper, Google Spanner"
+                  ],
+                  [
+                    "AP (Availability + Partition Tolerance)",
+                    "Every non-failing node ALWAYS returns a response without error",
+                    "Strong Consistency (may temporarily serve stale data → eventual consistency)",
+                    "Apache Cassandra, Amazon DynamoDB, CouchDB"
+                  ],
+                  [
+                    "CA (Consistency + Availability)",
+                    "Both C and A hold ONLY when zero network partitions exist",
+                    "Partition Tolerance (not feasible across distributed WAN nodes!)",
+                    "Single-server RDBMS (Oracle / PostgreSQL on 1 node)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Why P Is Mandatory in Distributed Systems: Real-world networks inevitably experience fiber cuts, switch failures, and packet loss. Therefore, a distributed system CANNOT give up `P` — the real architectural decision during a partition is ALWAYS `CP` vs `AP`!",
+                "Sharding (Horizontal Partitioning): Splits a massive table's ROWS across multiple independent servers (e.g., `acc_id 1–5M` on Shard 1, `5M–10M` on Shard 2) to scale WRITE throughput and disk capacity horizontally (Scale-Out).",
+                "Replication (Primary-Replica / Master-Slave): Copies the SAME data onto multiple servers to achieve High Availability (automatic failover if primary crashes) and scale READ throughput (route `SELECT`s to read replicas).",
+                "Vertical vs Horizontal Scaling: Vertical (Scale-Up) adds more CPU/RAM to one machine (hits hardware limits); Horizontal (Scale-Out) adds more commodity servers via sharding and replication."
+              ]
+            },
+            {
+              "heading": "3. OLTP (Core Banking) vs OLAP (Data Warehouse & BI)",
+              "intro": "One of the highest-frequency Bank IT comparison tables — know every single row cold!",
+              "table": {
+                "headers": [
+                  "Dimension",
+                  "OLTP (Online Transaction Processing)",
+                  "OLAP (Online Analytical Processing)"
+                ],
+                "rows": [
+                  [
+                    "Primary Purpose",
+                    "Day-to-day core operations (ATM, EFT, RTGS, mobile banking)",
+                    "Business Intelligence, trend analysis, executive dashboards"
+                  ],
+                  [
+                    "Workload Type",
+                    "Thousands of short, frequent `INSERT` / `UPDATE` / `DELETE` + point lookups",
+                    "Complex, read-heavy `SELECT` queries with `JOIN` + `GROUP BY` aggregations"
+                  ],
+                  [
+                    "Schema Design",
+                    "Highly Normalized (`3NF` / `BCNF`) for fast anomaly-free writes",
+                    "Denormalized (`Star` / `Snowflake` Schema) for fast analytical reads"
+                  ],
+                  [
+                    "Data Scope & Size",
+                    "Current live operational data (MB to GB)",
+                    "Historical multi-year archived data (TB to PB)"
+                  ],
+                  [
+                    "Response Metric",
+                    "Milliseconds latency, high TPS, strict `ACID`",
+                    "Seconds to minutes, query throughput on massive aggregates"
+                  ],
+                  [
+                    "Typical Users",
+                    "Customers, bank tellers, payment gateways",
+                    "Data analysts, risk officers, Bangladesh Bank policymakers"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. Data Warehouse: S-I-T-N Traits, ETL, Star vs Snowflake & OLAP Cube Ops",
+              "intro": "Bill Inmon defined a Data Warehouse by 4 famous properties (memorize `S-I-T-N`): Subject-Oriented (organized around Loans, Deposits, Customers), Integrated (unified formats from multiple branches), Time-Variant (tracks 5–10 years of history), and Non-Volatile (read-only historical snapshots — no live overwrites!).",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Star Schema",
+                  "Snowflake Schema"
+                ],
+                "rows": [
+                  [
+                    "Structure",
+                    "1 central Fact Table connected directly to 1-level Dimension Tables",
+                    "Central Fact Table + Dimension Tables split into sub-dimensions (normalized)"
+                  ],
+                  [
+                    "Dimension Normalization",
+                    "Denormalized (more data redundancy)",
+                    "Normalized to `3NF` (less disk space)"
+                  ],
+                  [
+                    "Query Performance",
+                    "FASTER — fewer `JOIN`s required",
+                    "Slower — requires extra `JOIN`s across sub-dimensions"
+                  ],
+                  [
+                    "Best For",
+                    "Fast BI dashboards & Data Marts (most common)",
+                    "Very large dimensions where storage & maintenance matter"
+                  ]
+                ]
+              },
+              "code": "Star Schema & ETL Pipeline Architecture:\n\n  [Core Banking DB] --\\\n  [Card Switch CSV] ----> [ E: Extract ] -> [ T: Transform ] -> [ L: Load ] -> [ Data Warehouse ]\n  [Mobile App Logs] --/                     (clean, deduplicate, unify currency)\n\n  Inside the Data Warehouse (Star Schema):\n                    +------------------+\n                    |   Dim_Customer   | (cust_key, name, segment, city)\n                    +------------------+\n                             |\n  +--------------+   +--------------------+   +----------------+\n  |  Dim_Branch  |---| Fact_Transactions  |---|    Dim_Date    |\n  | (branch_key, |   | (cust_key,         |   | (date_key, day,|\n  |  zone, city) |   |  branch_key,       |   |  month, quarter|\n  +--------------+   |  date_key,         |   |  year)         |\n                     |  amount_bdt, fee)  |   +----------------+\n                     +--------------------+",
+              "bullets": [
+                "Fact vs Dimension Table: The Fact Table sits in the center holding quantitative numeric MEASURES (`amount_bdt`, `txn_count`) plus Foreign Keys to dimensions; Dimension Tables hold descriptive text context (`Who`, `Where`, `When`).",
+                "ETL vs ELT: Traditional `ETL` (Extract → Transform → Load) cleans data on a staging server before loading into the warehouse; modern cloud `ELT` loads raw data into a Data Lake / Cloud Warehouse first and transforms inside it.",
+                "OLAP Roll-Up & Drill-Down: `Roll-Up` aggregates upward (Branch → City → Division, or Day → Month → Year); `Drill-Down` moves in the opposite direction into finer detail.",
+                "OLAP Slice, Dice & Pivot: `Slice` fixes ONE dimension (e.g., `Year = 2026`); `Dice` filters TWO or more dimensions to create a sub-cube (`Year IN (2025,2026) AND City = 'Dhaka'`); `Pivot` rotates rows and columns for a new view."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Under the CAP Theorem, you CANNOT build a distributed database that guarantees `C + A + P` all at once — and since network partitions (`P`) are unavoidable in distributed networks, systems MUST choose `CP` or `AP`!",
+            "Do NOT confuse Sharding with Replication: Sharding splits DIFFERENT rows across servers (scales writes & storage), while Replication copies the SAME data across servers (improves availability & read scaling).",
+            "In Star vs Snowflake Schema, remember: Star Schema has DENORMALIZED dimensions (faster queries, fewer joins), whereas Snowflake Schema has NORMALIZED dimensions (less storage, more joins).",
+            "OLTP databases use `3NF` normalization (NOT Star Schema), while OLAP Data Warehouses use Star/Snowflake schemas and are Non-Volatile (historical data is appended, not overwritten).",
+            "Graph databases like Neo4j — NOT Key-Value stores — are the best fit for traversing multi-hop relationships like money-laundering or fraud rings."
+          ],
+          "quick_recap": [
+            "4 NoSQL Models: Key-Value (Redis), Document (MongoDB), Column-Family (Cassandra), Graph (Neo4j); NoSQL favors `BASE` & Scale-Out.",
+            "CAP Theorem: `P` is unavoidable in distributed systems → choose `CP` (MongoDB, HBase) or `AP` (Cassandra, DynamoDB).",
+            "Sharding = horizontal row split (write scaling); Replication = full copies (high availability & read scaling).",
+            "OLTP (live banking, `3NF`, `ACID`, write-heavy) vs OLAP (historical analytics, Star/Snowflake, read-heavy, `ETL`).",
+            "Data Warehouse traits (`S-I-T-N`): Subject-Oriented, Integrated, Time-Variant, Non-Volatile; OLAP ops: Roll-Up, Drill-Down, Slice, Dice, Pivot."
+          ]
+        }
+      ]
+    },
+    {
       "subject_id": 4,
       "title_en": "Computer Networks & Cyber Security",
       "title_bn": "কম্পিউটার নেটওয়ার্ক ও সাইবার নিরাপত্তা",
@@ -2474,6 +3419,1722 @@ window.BB_ICT_READING_DATA = {
           ]
         }
       ]
+    },
+    {
+      "subject_id": 5,
+      "title_en": "Operating Systems & Linux",
+      "title_bn": "অপারেটিং সিস্টেম ও লিনাক্স",
+      "short_label": "OS & Linux",
+      "chapters": [
+        {
+          "id": "os_process_scheduling",
+          "number": 1,
+          "subject_id": 5,
+          "read_minutes": 10,
+          "priority": "Tier 1 — Must-Master",
+          "title_en": "Processes, Threads, PCB & CPU Scheduling Algorithms",
+          "title_bn": "প্রসেস, থ্রেড, স্টেট ডায়াগ্রাম ও CPU শিডিউলিং",
+          "summary": "Master the core engine of every Operating System — the 5-state process lifecycle, PCB internals, Process vs Thread memory sharing, fork() process counting, and CPU scheduling Gantt chart calculations.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: The Bank Branch & Its Tellers",
+            "text": "Think of a Program as a printed banking procedure manual sitting on a shelf (passive file on disk). The moment a branch opens and starts executing that manual, it becomes a Process (an active instance in RAM with its own vault, ledgers, and customer queue). Inside that branch, multiple Tellers working simultaneously are Threads — they share the same branch vault (Heap), master ledger (Data), and rulebook (Code), yet each teller keeps a private desk notepad (Stack) and current step bookmark (Program Counter). Meanwhile, the Branch Manager deciding which customer gets served next at the single VIP counter is the CPU Scheduler!"
+          },
+          "sections": [
+            {
+              "heading": "1. 5-State Process Lifecycle & Process Control Block (PCB)",
+              "intro": "A process moves through 5 classic states from creation to completion. The OS tracks every process using a kernel data structure called the Process Control Block (PCB) — essentially the process's ID card and save-game file.",
+              "code": "                Admit                Dispatch (CPU Assigned)\n  +-------+  --------->  +-------+  ------------------------>  +---------+\n  |  NEW  |              | READY |                             | RUNNING |\n  +-------+              +-------+  <------------------------  +---------+\n                             ^      Preempt / Quantum Expired    |     |\n                             |                                   |     | Exit /\n                  I/O or     |        I/O Request or             |     | Terminate\n                  Event Done |        Event Wait                 v     v\n                             |                          +---------+   +------------+\n                             +------------------------- | WAITING |   | TERMINATED |\n                                                        | BLOCKED |   +------------+\n                                                        +---------+\n\nKey State Transitions:\n  New -> Ready       : Process admitted to RAM (by Long-Term Scheduler)\n  Ready -> Running   : CPU assigned to process (by Short-Term CPU Scheduler)\n  Running -> Ready   : Time quantum expired or preempted by higher-priority process\n  Running -> Waiting : Process waits for disk/network I/O or a semaphore/event\n  Waiting -> Ready   : I/O or event finishes (NEVER jumps directly to Running!)\n  Running -> Terminated : Process completes execution or is killed by OS",
+              "bullets": [
+                "PCB Core Contents: Stores Process ID (`PID`), Process State, Program Counter (`PC`), CPU Registers, CPU Scheduling info (priority & queues), Memory info (Page Table Base Register), and Open File Table.",
+                "Context Switching Overhead: Saving the outgoing process's registers and `PC` into its PCB and loading the incoming process's PCB is pure overhead — the CPU executes zero user work during a context switch.",
+                "Three OS Schedulers: Long-Term (Job) Scheduler controls degree of multiprogramming (`New -> Ready`); Short-Term (CPU) Scheduler dispatches processes (`Ready -> Running`, runs in ms); Medium-Term Scheduler swaps processes to/from disk (Suspended states).",
+                "Waiting to Ready Rule: When an I/O request finishes, a process ALWAYS moves from `Waiting` to `Ready` — it NEVER jumps directly from `Waiting` to `Running`!"
+              ]
+            },
+            {
+              "heading": "2. Process vs Thread Comparison & the fork() Rule",
+              "intro": "A thread is the smallest lightweight unit of CPU execution inside a process. Exams love asking exactly which memory areas threads share versus which resources each thread keeps private.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Process (Heavyweight)",
+                  "Thread (Lightweight)"
+                ],
+                "rows": [
+                  [
+                    "Address Space",
+                    "Separate isolated virtual address space",
+                    "Shares parent process's virtual address space"
+                  ],
+                  [
+                    "Shared Resources",
+                    "None by default (uses IPC: pipes, shared mem)",
+                    "Code (Text), Global Data, Heap, Open Files, Signals"
+                  ],
+                  [
+                    "Private Resources",
+                    "Everything (own Code, Data, Heap, Stack, PCB)",
+                    "Own Stack, CPU Registers, Program Counter (PC), Thread ID"
+                  ],
+                  [
+                    "Creation & Switching",
+                    "Slow and expensive (full memory & TLB flush)",
+                    "Fast and cheap (no address-space switch!)"
+                  ],
+                  [
+                    "Fault Isolation",
+                    "High — one process crash does not kill others",
+                    "Low — one thread crash can terminate the whole process"
+                  ],
+                  [
+                    "Communication",
+                    "Slower via OS IPC mechanisms",
+                    "Fast via shared global/heap memory (requires sync!)"
+                  ]
+                ]
+              },
+              "code": "// Classic BB AD ICT Exam Formula: n sequential fork() calls\n#include <stdio.h>\n#include <unistd.h>\nint main() {\n    fork();   // 1st fork -> 2 processes\n    fork();   // 2nd fork -> 4 processes\n    fork();   // 3rd fork -> 8 processes\n    printf(\"BB-ICT\\n\");   // Printed 2^3 = 8 times!\n    return 0;\n}\n// RULE for n unconditional sequential fork() calls:\n//   Total processes = 2^n       (here: 2^3 = 8)\n//   Child processes = 2^n - 1   (here: 8 - 1 = 7)\n//\n// Return value of fork():\n//   0           -> returned to the NEW Child process\n//   child_PID>0 -> returned to the Parent process\n//   -1          -> fork() failed (no child created)",
+              "bullets": [
+                "Private Resources Shortcut (`S-R-P`): Each thread keeps its own `Stack`, `Registers`, and `Program Counter`. Almost everything else (`Code`, `Data`, `Heap`, `Open Files`) is SHARED across threads of the same process!",
+                "User vs Kernel Threads: User-level threads switch quickly without kernel calls, but one blocking system call blocks the entire process. Kernel-level threads support true multi-core execution.",
+                "Zombie vs Orphan Process: A Zombie has finished executing but still occupies a process table slot until its parent calls `wait()`. An Orphan is a running child whose parent exited early (adopted by `init`/`systemd`, PID `1`)."
+              ]
+            },
+            {
+              "heading": "3. CPU Scheduling Algorithms Comparison Table",
+              "intro": "CPU schedulers aim to maximize CPU utilization and throughput while minimizing Turnaround Time, Waiting Time, and Response Time.",
+              "table": {
+                "headers": [
+                  "Algorithm",
+                  "Preemptive?",
+                  "Selection Rule",
+                  "Starvation?",
+                  "Key Exam Trait / Issue"
+                ],
+                "rows": [
+                  [
+                    "FCFS (First-Come First-Served)",
+                    "No",
+                    "Earliest Arrival Time (FIFO queue)",
+                    "No",
+                    "Suffers from Convoy Effect (short jobs stuck behind one long CPU job)"
+                  ],
+                  [
+                    "SJF (Shortest Job First)",
+                    "No",
+                    "Smallest total CPU Burst Time",
+                    "Yes (long jobs)",
+                    "Provably optimal minimum Avg Waiting Time among non-preemptive algos"
+                  ],
+                  [
+                    "SRTF (Shortest Remaining Time First)",
+                    "Yes",
+                    "Smallest remaining CPU Burst Time",
+                    "Yes (long jobs)",
+                    "Preemptive SJF; provably minimum Avg Waiting Time overall"
+                  ],
+                  [
+                    "Round Robin (RR)",
+                    "Yes",
+                    "FIFO with fixed Time Quantum (q)",
+                    "No",
+                    "Best Response Time for time-sharing; large q -> FCFS, tiny q -> high overhead"
+                  ],
+                  [
+                    "Priority Scheduling",
+                    "Both modes",
+                    "Highest Priority process first",
+                    "Yes (low priority)",
+                    "Indefinite blocking (starvation) solved by Aging!"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Convoy Effect (FCFS): When one long CPU-bound process holds the CPU first, many short I/O-bound processes wait behind it, inflating Average Waiting Time.",
+                "Aging (Starvation Fix): Gradually raises the priority of processes waiting in the Ready queue for a long time, guaranteeing that low-priority processes eventually execute.",
+                "SJF Practical Limitation: Real OS kernels cannot know a process's exact future CPU burst in advance, so they estimate it using Exponential Averaging of past bursts."
+              ]
+            },
+            {
+              "heading": "4. Key Formulas & Worked Gantt Chart (SJF vs Round Robin q = 2)",
+              "intro": "Memorize the three core scheduling formulas first, then compare Non-Preemptive SJF against Round Robin (`q = 2`) on the exact same 4 processes (`P1..P4`).",
+              "code": "CORE FORMULAS:\n  Turnaround Time (TAT) = Completion Time (CT) - Arrival Time (AT)\n  Waiting Time    (WT)  = Turnaround Time (TAT) - Burst Time (BT)\n  Response Time   (RT)  = First CPU Run Time    - Arrival Time (AT)\n\nINPUT PROCESSES:  P1(AT=0, BT=5),  P2(AT=1, BT=3),  P3(AT=2, BT=1),  P4(AT=3, BT=2)\n\n--- METHOD A: Non-Preemptive SJF ---\nAt t=0 only P1 has arrived -> P1 runs to completion (0->5).\nAt t=5, P2(BT=3), P3(BT=1), P4(BT=2) are ready -> pick shortest: P3, then P4, then P2.\nGantt: |  P1  | P3 |  P4  |  P2  |\n       0      5    6      8      11\n  P1: CT=5,  TAT=5-0=5,  WT=5-5=0,  RT=0-0=0\n  P2: CT=11, TAT=11-1=10,WT=10-3=7, RT=8-1=7\n  P3: CT=6,  TAT=6-2=4,  WT=4-1=3,  RT=5-2=3\n  P4: CT=8,  TAT=8-3=5,  WT=5-2=3,  RT=6-3=3\n  Avg TAT = (5+10+4+5)/4 = 24/4 = 6.00  |  Avg WT = (0+7+3+3)/4 = 13/4 = 3.25  |  Avg RT = 3.25\n\n--- METHOD B: Round Robin (Time Quantum q = 2) ---\n(Standard convention: processes arriving at or before t join Ready Queue before preempted job)\nGantt: | P1 | P2 | P3 | P1 | P4 | P2 | P1 |\n       0    2    4    5    7    9   10   11\n  Queue trace: [P1]->run(0-2), P2,P3 arrive->[P2,P3,P1]->run P2(2-4), P4 arrives->[P3,P1,P4,P2]\n               ->run P3(4-5,done)->run P1(5-7)->run P4(7-9,done)->run P2(9-10,done)->run P1(10-11,done)\n  P1: CT=11, TAT=11-0=11, WT=11-5=6, RT=0-0=0\n  P2: CT=10, TAT=10-1=9,  WT=9-3=6,  RT=2-1=1\n  P3: CT=5,  TAT=5-2=3,   WT=3-1=2,  RT=4-2=2\n  P4: CT=9,  TAT=9-3=6,   WT=6-2=4,  RT=7-3=4\n  Avg TAT = (11+9+3+6)/4 = 29/4 = 7.25  |  Avg WT = (6+6+2+4)/4 = 18/4 = 4.50  |  Avg RT = 1.75",
+              "bullets": [
+                "Key Takeaway (SJF vs RR): SJF achieves lower Average Waiting Time (`3.25` vs `4.50`) and Turnaround Time (`6.00` vs `7.25`), while Round Robin cuts Average Response Time nearly in HALF (`1.75` vs `3.25`)!",
+                "Non-Preemptive RT Shortcut: In ANY non-preemptive scheduler (FCFS, non-preemptive SJF), a process runs continuously once started, so `Response Time == Waiting Time`!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "For `n` sequential `fork()` calls, TOTAL processes = `2^n`, whereas NEW CHILD processes = `2^n - 1` — read carefully whether the question asks 'total' or 'child' processes!",
+            "Each thread has its OWN private Stack, Registers, and Program Counter — threads do NOT share a stack, though they DO share Code, Data, Heap, and Open Files.",
+            "When I/O completes, a process transitions from `Waiting` to `Ready` (never directly to `Running`) because the CPU might currently be executing another process.",
+            "Round Robin NEVER causes starvation, whereas Priority Scheduling, SJF, and SRTF can all cause starvation of low-priority or long-burst jobs (solved via Aging)."
+          ],
+          "quick_recap": [
+            "5 States: `New -> Ready <-> Running -> Terminated`, plus `Running -> Waiting -> Ready`.",
+            "Threads SHARE: Code, Data, Heap, Open Files; Threads keep PRIVATE: Stack, Registers, Program Counter.",
+            "`n` sequential `fork()` calls yield `2^n` total processes and `2^n - 1` child processes.",
+            "Formulas: `TAT = CT - AT`, `WT = TAT - BT`, `RT = First Run - AT`. Optimal Avg WT = SJF / SRTF; Best interactivity = Round Robin."
+          ]
+        },
+        {
+          "id": "os_sync_deadlock",
+          "number": 2,
+          "subject_id": 5,
+          "read_minutes": 10,
+          "priority": "Tier 1 — Must-Master",
+          "title_en": "Synchronization, Semaphores & Deadlock (Banker's Algorithm)",
+          "title_bn": "সিনক্রোনাইজেশন, সেমাফোর ও ডেডলক (Banker's Algorithm)",
+          "summary": "Prevent data corruption and system freezes — master race conditions, critical section rules, Mutex vs Semaphores, the 4 Coffman deadlock conditions, Resource Allocation Graphs, and Banker's Algorithm.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Joint Bank Account & The Banker's Loan Desk",
+            "text": "Imagine two people withdrawing from the same joint bank account (balance `10,000` Taka) at two ATMs at the exact same millisecond. Without a lock (Critical Section protection), both ATMs read `10,000` before either updates it — creating a Race Condition! A Mutex is like a single restroom key: only the person holding the key can unlock the door and return it. Deadlock is like two managers each holding one of two vault keys and refusing to release theirs until the other does. Banker's Algorithm acts like a prudent credit officer who never approves a loan unless enough cash remains to guarantee every borrower can finish and repay in some safe order."
+          },
+          "sections": [
+            {
+              "heading": "1. Race Condition, Critical Section & Semaphores (Mutex vs Binary vs Counting)",
+              "intro": "A Race Condition occurs when multiple processes or threads read and modify shared data concurrently, making the outcome depend on execution order. The code accessing shared data is the Critical Section, and any valid solution must satisfy 3 requirements:",
+              "bullets": [
+                "1. Mutual Exclusion: At most ONE process can execute inside its Critical Section at any given instant.",
+                "2. Progress: If no process is in the Critical Section and some wish to enter, only processes outside their remainder section decide who enters next — and that selection cannot be postponed indefinitely.",
+                "3. Bounded Waiting: There must be a finite limit on how many times other processes can enter the Critical Section after a process requests entry (prevents starvation!).",
+                "Semaphore Operations (`wait` & `signal`): `wait(S)` (also `P(S)` / `down`) atomically decrements `S` (blocking if `S <= 0`); `signal(S)` (also `V(S)` / `up`) atomically increments `S` and wakes a waiting process.",
+                "Classic Sync Problems: Producer-Consumer (1 mutex + 2 counting semaphores `empty` & `full`), Readers-Writers (concurrent reads, exclusive writes), and Dining Philosophers (classic circular-wait deadlock model)."
+              ],
+              "table": {
+                "headers": [
+                  "Mechanism",
+                  "Value Range",
+                  "Ownership?",
+                  "Primary Purpose & Example"
+                ],
+                "rows": [
+                  [
+                    "Mutex (Lock)",
+                    "Locked / Unlocked (Binary)",
+                    "Yes — ONLY the thread that locked it can unlock it",
+                    "Strict mutual exclusion around a Critical Section"
+                  ],
+                  [
+                    "Binary Semaphore",
+                    "0 or 1",
+                    "No — any thread can call signal(S) to release it",
+                    "Mutual exclusion OR event signaling between threads"
+                  ],
+                  [
+                    "Counting Semaphore",
+                    "0 to N (integer)",
+                    "No — any thread can wait/signal",
+                    "Managing a pool of N identical resources (e.g., 10 DB connections)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "2. Deadlock & The 4 Necessary Coffman Conditions",
+              "intro": "A Deadlock is a permanent state where a set of processes are blocked forever because each holds a resource while waiting for another resource held by someone else in the set. ALL FOUR Coffman conditions must hold simultaneously — breaking ANY ONE prevents deadlock!",
+              "table": {
+                "headers": [
+                  "Coffman Condition",
+                  "What It Means",
+                  "How to Break It (Deadlock Prevention)"
+                ],
+                "rows": [
+                  [
+                    "1. Mutual Exclusion",
+                    "At least one resource is non-sharable (1 process at a time)",
+                    "Make resources sharable where possible (e.g., read-only files); impossible for printers/locks"
+                  ],
+                  [
+                    "2. Hold and Wait",
+                    "A process holds at least one resource while waiting for others",
+                    "Require requesting ALL needed resources upfront, or releasing held ones before asking for more"
+                  ],
+                  [
+                    "3. No Preemption",
+                    "Resources cannot be forcibly reclaimed; must be released voluntarily",
+                    "Allow OS to preempt resources from waiting processes (feasible for CPU registers/RAM)"
+                  ],
+                  [
+                    "4. Circular Wait",
+                    "Closed chain: P0 waits for P1, P1 for P2, ..., Pn waits for P0",
+                    "Impose a strict global numbering on resources and request them only in increasing order!"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Four Deadlock Strategies: (1) Prevention (break a Coffman condition), (2) Avoidance (check safety before granting — Banker's Algorithm), (3) Detection & Recovery (detect cycles and kill/preempt a victim), (4) Ostrich Algorithm (ignore — used by Linux & Windows!).",
+                "Most Practical Prevention: Breaking `Circular Wait` via strict resource ordering (always acquire lock `R1` before `R2`) is the most widely used real-world technique in banking and database kernels."
+              ]
+            },
+            {
+              "heading": "3. Resource Allocation Graph (RAG) & Deadlock Pigeonhole Formula",
+              "intro": "A Resource Allocation Graph uses circles for Processes, rectangles (with dots for instances) for Resources, Request Edges (`P -> R`), and Assignment Edges (`R -> P`).",
+              "bullets": [
+                "RAG Single-Instance Rule: If every resource type has ONLY ONE instance, a cycle in the RAG is BOTH necessary and sufficient — Cycle = Deadlock GUARANTEED!",
+                "RAG Multi-Instance Rule: If resource types have MULTIPLE instances, a cycle is necessary but NOT sufficient — a cycle MAY or MAY NOT mean deadlock (another instance outside the cycle can finish and free up)!",
+                "No Cycle Guarantee: Whether single-instance or multi-instance, if the RAG has NO cycle, there is DEFINITELY NO deadlock."
+              ],
+              "code": "DEADLOCK-FREE MINIMUM RESOURCES (PIGEONHOLE PRINCIPLE — BB AD ICT FAVORITE!)\n\nIf 'n' processes each need a maximum of 'k' identical instances of a resource:\n  Worst-case deadlock holds:  n * (k - 1)  instances (each process misses just 1!)\n  Minimum resources to GUARANTEE NO DEADLOCK:\n      R_min = n * (k - 1) + 1\n\nGeneral formula when processes have varying maximum needs M1, M2, ..., Mn:\n      R_min = (M1 - 1) + (M2 - 1) + ... + (Mn - 1) + 1\n\nWORKED EXAMPLE 1 (Uniform Need):\n  3 processes each need at most 4 tape drives. Minimum drives to guarantee no deadlock?\n  R_min = 3 * (4 - 1) + 1 = 9 + 1 = 10 tape drives.\n  (With 9 drives, each process could hold 3 and deadlock; the 10th lets one finish!)\n\nWORKED EXAMPLE 2 (Varying Needs):\n  3 processes need max 3, 4, and 5 printers respectively.\n  R_min = (3 - 1) + (4 - 1) + (5 - 1) + 1 = 2 + 3 + 4 + 1 = 10 printers."
+            },
+            {
+              "heading": "4. Banker's Algorithm: Step-by-Step Worked Example",
+              "intro": "Banker's Algorithm is a Deadlock Avoidance algorithm. Before granting a request, it checks whether the system stays in a Safe State (at least one Safe Sequence exists). Given Total Resources `A=10, B=5, C=7` and Initial `Available = [3, 3, 2]`, always compute `Need = Max - Allocation` first!",
+              "table": {
+                "headers": [
+                  "Process",
+                  "Allocation (A B C)",
+                  "Max (A B C)",
+                  "Need = Max - Allocation"
+                ],
+                "rows": [
+                  [
+                    "P0",
+                    "0  1  0",
+                    "7  5  3",
+                    "7  4  3"
+                  ],
+                  [
+                    "P1",
+                    "2  0  0",
+                    "3  2  2",
+                    "1  2  2"
+                  ],
+                  [
+                    "P2",
+                    "3  0  2",
+                    "9  0  2",
+                    "6  0  0"
+                  ],
+                  [
+                    "P3",
+                    "2  1  1",
+                    "2  2  2",
+                    "0  1  1"
+                  ],
+                  [
+                    "P4",
+                    "0  0  2",
+                    "4  3  3",
+                    "4  3  1"
+                  ]
+                ]
+              },
+              "code": "SAFETY ALGORITHM TRACE (Start: Work = Available = [3, 3, 2]):\n  Rule: Pick an unfinished Pi with Need[i] <= Work (for every resource A, B, C).\n        When Pi finishes, it releases its Allocation:  Work = Work + Allocation[i].\n\n  Step 1: Check P0: Need [7,4,3] <= [3,3,2]? NO (7 > 3).\n          Check P1: Need [1,2,2] <= [3,3,2]? YES! Run P1.\n          New Work = [3,3,2] + Alloc(P1)[2,0,0] = [5, 3, 2]\n\n  Step 2: Check P2: Need [6,0,0] <= [5,3,2]? NO (6 > 5).\n          Check P3: Need [0,1,1] <= [5,3,2]? YES! Run P3.\n          New Work = [5,3,2] + Alloc(P3)[2,1,1] = [7, 4, 3]\n\n  Step 3: Check P4: Need [4,3,1] <= [7,4,3]? YES! Run P4.\n          New Work = [7,4,3] + Alloc(P4)[0,0,2] = [7, 4, 5]\n\n  Step 4: Check P0: Need [7,4,3] <= [7,4,5]? YES! Run P0.\n          New Work = [7,4,5] + Alloc(P0)[0,1,0] = [7, 5, 5]\n\n  Step 5: Check P2: Need [6,0,0] <= [7,5,5]? YES! Run P2.\n          New Work = [7,5,5] + Alloc(P2)[3,0,2] = [10, 5, 7] (Matches Total!)\n\n  RESULT: All 5 processes finished -> System is in a SAFE STATE!\n  Safe Sequence: < P1, P3, P4, P0, P2 >  (Note: multiple valid safe sequences may exist.)",
+              "bullets": [
+                "Safe vs Unsafe State Trap: Every Safe State is GUARANTEED deadlock-free, but an Unsafe State does NOT mean deadlock has already occurred — it only means deadlock is now POSSIBLE!",
+                "Banker's Time Complexity: For `n` processes and `m` resource types, running the Safety Algorithm takes `O(m * n^2)` time."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "A cycle in a Resource Allocation Graph guarantees deadlock ONLY when every resource type has a SINGLE instance; with multiple instances, a cycle is necessary but NOT sufficient!",
+            "An Unsafe State in Banker's Algorithm does NOT automatically mean Deadlock — every deadlocked state is unsafe, but not every unsafe state leads to deadlock.",
+            "Do NOT forget the `+ 1` in the Pigeonhole formula! `n * (k - 1)` is the MAXIMUM resources that can still deadlock; `n * (k - 1) + 1` is the MINIMUM resources guaranteed deadlock-free.",
+            "In `wait(S)` / `signal(S)`, `wait` (`P`) decrements and `signal` (`V`) increments; a Mutex enforces thread ownership (only the locking thread can unlock it), whereas a Binary Semaphore has no ownership."
+          ],
+          "quick_recap": [
+            "Critical Section 3 Requirements: Mutual Exclusion, Progress, and Bounded Waiting.",
+            "4 Coffman Conditions: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait — break ANY ONE to prevent deadlock.",
+            "Pigeonhole Deadlock-Free Formula: `R_min = n * (k - 1) + 1` (or `sum(M_i - 1) + 1`).",
+            "Banker's Algorithm: Compute `Need = Max - Allocation`; grant only if a Safe Sequence exists (`Need[i] <= Work`, then `Work += Allocation[i]`)."
+          ]
+        },
+        {
+          "id": "os_memory_paging",
+          "number": 3,
+          "subject_id": 5,
+          "read_minutes": 11,
+          "priority": "High Importance",
+          "title_en": "Memory Management, Paging, Virtual Memory & Page Replacement",
+          "title_bn": "মেমরি ম্যানেজমেন্ট, পেজিং, ভার্চুয়াল মেমরি ও পেজ রিপ্লেসমেন্ট",
+          "summary": "Decode how modern OS virtual memory works — First/Best/Worst Fit allocation, Internal vs External fragmentation, Paging address bit-splitting, TLB Effective Access Time (EAT), Page Replacement algorithms, and Belady's Anomaly.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: A Library Book Split Across Shelves",
+            "text": "Imagine RAM is a shelf with numbered 4-KB slots (Frames), and your program is a textbook cut into equal 4-KB chapters (Pages). Instead of hunting for one huge contiguous shelf space to fit the whole book (which leaves awkward gaps called External Fragmentation), Paging lets you place Page 0 in Frame 14, Page 1 in Frame 3, and Page 2 in Frame 9. A sticky index sheet (the Page Table) tells the CPU which Frame holds each Page, while a pocket cheat-sheet of the most recent lookups (the TLB) avoids walking to the index desk every time!"
+          },
+          "sections": [
+            {
+              "heading": "1. Contiguous Allocation & Internal vs External Fragmentation",
+              "intro": "Before paging, processes were placed in single contiguous regions of RAM using dynamic partition allocation strategies:",
+              "table": {
+                "headers": [
+                  "Strategy",
+                  "How It Chooses a Free Hole",
+                  "Speed & Fragmentation Trade-off"
+                ],
+                "rows": [
+                  [
+                    "First Fit",
+                    "Allocates the FIRST free hole large enough",
+                    "Fastest search; generally best balance in practice"
+                  ],
+                  [
+                    "Best Fit",
+                    "Searches entire list for the SMALLEST hole that fits",
+                    "Slowest; leaves behind tiny unusable leftover slivers"
+                  ],
+                  [
+                    "Worst Fit",
+                    "Searches entire list for the LARGEST available hole",
+                    "Slow; tries to leave big reusable leftover holes"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Quick Allocation Trace: Given free holes `[100 KB, 500 KB, 200 KB, 300 KB]` and a `212 KB` process -> First Fit picks `500 KB`, Best Fit picks `300 KB`, Worst Fit picks `500 KB`.",
+                "Internal Fragmentation: Wasted unused memory INSIDE an allocated fixed block (happens in Fixed Partitioning and the LAST page of a process in Paging, averaging `Page Size / 2`).",
+                "External Fragmentation: Total free RAM is enough for a process, but scattered into non-contiguous holes (happens in Variable Partitioning and Segmentation). Solved by Paging or Compaction!"
+              ]
+            },
+            {
+              "heading": "2. Paging Address Translation & Page Table Size (Worked Bit-Split)",
+              "intro": "Paging eliminates External Fragmentation completely by dividing Logical Memory into equal-sized Pages and Physical RAM into equal-sized Frames (`Page Size == Frame Size`).",
+              "code": "PAGING ADDRESS TRANSLATION:\n  Logical Address (m bits)  = [ Page Number (p = m - d bits) | Page Offset (d bits) ]\n                                         |\n                                 (Page Table Lookup: p -> f)\n                                         v\n  Physical Address (n bits) = [ Frame Number (f = n - d bits)| Page Offset (d bits) ]\n\nKEY FORMULAS:\n  Page Size = 2^d bytes     -> Offset bits = d  (Offset NEVER changes during translation!)\n  Number of Pages = 2^p     = Logical Address Space / Page Size\n  Page Table Size           = Number of Pages * Page Table Entry (PTE) Size\n\nWORKED NUMERICAL (Classic DU CSE / BB AD ICT Problem):\n  Given: 32-bit Logical Address, 4 KB Page Size, 4-byte PTE, 16 GB Physical RAM.\n  1) Offset bits (d):   4 KB = 4096 B = 2^12 B        -> d = 12 bits\n  2) Page # bits (p):   32 - 12                       -> p = 20 bits\n  3) Total Pages:       2^20                          -> 1,048,576 pages (1M)\n  4) Page Table Size:   2^20 pages * 4 bytes/PTE      -> 4 MB per process!\n  5) Physical bits:     16 GB = 2^34 B                -> 34-bit physical address\n  6) Frame # bits (f):  34 - 12                       -> f = 22 bits (2^22 frames)\n\nDECIMAL ADDRESS TRANSLATION EXAMPLE (Page Size = 4096 B):\n  Logical Address = 10,500.  Page Table maps Page 2 -> Frame 7.\n  Page # (p) = floor(10,500 / 4096) = 2\n  Offset (d) = 10,500 mod 4096      = 2,308\n  Physical Address = (Frame * Page Size) + Offset = (7 * 4096) + 2,308 = 30,980",
+              "bullets": [
+                "Paging vs Segmentation: Paging uses equal hardware-fixed blocks (no external fragmentation, minor internal fragmentation). Segmentation uses variable logical units like Code/Stack/Heap (matches user view, suffers external fragmentation).",
+                "Multi-Level Paging: Because a flat page table can consume `4 MB` per process, modern CPUs use 2-level or 4-level hierarchical page tables (or Inverted Page Tables) to save RAM."
+              ]
+            },
+            {
+              "heading": "3. TLB (Translation Lookaside Buffer) & Effective Access Time (EAT)",
+              "intro": "Without hardware help, paging requires TWO RAM accesses for every memory read (1 to read the Page Table in RAM + 1 to fetch the actual data). The TLB is a tiny, ultra-fast associative hardware cache inside the MMU that stores recent `(Page -> Frame)` mappings.",
+              "code": "TLB EFFECTIVE ACCESS TIME (EAT) FORMULA:\n  Let:  alpha = TLB Hit Ratio (0 to 1),  t_TLB = TLB lookup time,  t_mem = RAM access time.\n\n  On TLB HIT  (prob = alpha):     Time = t_TLB + t_mem         (1 RAM access!)\n  On TLB MISS (prob = 1 - alpha): Time = t_TLB + 2 * t_mem     (2 RAM accesses: Page Table + Data)\n\n  EAT = alpha * (t_TLB + t_mem) + (1 - alpha) * (t_TLB + 2 * t_mem)\n      = t_TLB + (2 - alpha) * t_mem\n\nWORKED EXAMPLE:\n  Given: TLB Hit Ratio alpha = 80% (0.80),  t_TLB = 20 ns,  RAM access t_mem = 100 ns.\n  EAT = 0.80 * (20 + 100) + 0.20 * (20 + 200)\n      = 0.80 * 120        + 0.20 * 220\n      = 96 ns             + 44 ns\n      = 140 ns\n  (Without TLB, every access takes 200 ns — TLB saves 60 ns per memory reference!)"
+            },
+            {
+              "heading": "4. Demand Paging, Page Replacement (FIFO, Optimal, LRU), Belady's Anomaly & Thrashing",
+              "intro": "Demand Paging loads a page from disk into RAM ONLY when it is actually referenced. Accessing a page not in RAM triggers a Page Fault trap. When all physical frames are full, a Page Replacement Algorithm chooses a victim frame to evict.",
+              "code": "WORKED SIDE-BY-SIDE TRACE: Reference String = 7, 0, 1, 2, 0, 3, 0, 4  (3 Physical Frames)\n\nRef | FIFO (Evict Oldest Loaded) | Optimal (Evict Farthest Future) | LRU (Evict Least Recently Used)\n----+----------------------------+---------------------------------+---------------------------------\n 7  | [7]               Fault 1  | [7]                    Fault 1  | [7]                    Fault 1\n 0  | [7, 0]            Fault 2  | [7, 0]                 Fault 2  | [7, 0]                 Fault 2\n 1  | [7, 0, 1]         Fault 3  | [7, 0, 1]              Fault 3  | [7, 0, 1]              Fault 3\n 2  | [0, 1, 2] (-7)    Fault 4  | [2, 0, 1] (-7)         Fault 4  | [2, 0, 1] (-7)         Fault 4\n 0  | [0, 1, 2]         HIT      | [2, 0, 1]              HIT      | [2, 0, 1]              HIT\n 3  | [1, 2, 3] (-0!)   Fault 5  | [3, 0, 1] (-2)         Fault 5  | [2, 0, 3] (-1)         Fault 5\n 0  | [2, 3, 0] (-1)    Fault 6  | [3, 0, 1]              HIT      | [2, 0, 3]              HIT\n 4  | [3, 0, 4] (-2)    Fault 7  | [4, 0, 1] (-3)         Fault 6  | [4, 0, 3] (-2)         Fault 6\n----+----------------------------+---------------------------------+---------------------------------\nTOT | 7 Page Faults, 1 Hit       | 6 Page Faults, 2 Hits           | 6 Page Faults, 2 Hits\n\nNotice Step 6 (Ref 3): FIFO blindly evicts page 0 even though 0 was JUST hit at Step 5!\nThat triggers an immediate extra fault at Step 7 — explaining why LRU & Optimal beat FIFO!",
+              "table": {
+                "headers": [
+                  "Algorithm",
+                  "Eviction Rule",
+                  "Belady's Anomaly?",
+                  "Key Exam Fact"
+                ],
+                "rows": [
+                  [
+                    "FIFO",
+                    "Oldest page in memory (simple queue)",
+                    "YES! (Classic Trap)",
+                    "Easy to implement, poor hit rate; ignores recent usage"
+                  ],
+                  [
+                    "Optimal (MIN)",
+                    "Page not used for longest time in FUTURE",
+                    "NO (Stack Algo)",
+                    "Theoretical minimum page faults; impossible in real OS (needs future)"
+                  ],
+                  [
+                    "LRU",
+                    "Page not used for longest time in PAST",
+                    "NO (Stack Algo)",
+                    "Best practical approximation of Optimal; uses Locality of Reference"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Belady's Anomaly: A counterintuitive phenomenon where allocating MORE physical frames actually INCREASES page faults! Occurs in FIFO (e.g., on `1,2,3,4,1,2,5,1,2,3,4,5`: 3 frames = `9` faults, 4 frames = `10` faults!), NEVER in LRU or Optimal.",
+                "Thrashing: Happens when active processes lack enough frames for their working pages, so the OS spends more time handling page faults (swapping) than executing instructions — CPU utilization collapses!",
+                "Working Set Model: Denning's Working Set `W(t, delta)` tracks the active pages used over the last `delta` memory references. Keeping each process's Working Set in RAM (or using Page Fault Frequency control) stops thrashing."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Paging COMPLETELY eliminates External Fragmentation, NOT Internal Fragmentation — the last page of a process still averages half a page of Internal Fragmentation.",
+            "Belady's Anomaly happens in FIFO (and Random replacement), NEVER in LRU or Optimal (because LRU and Optimal satisfy the Stack Property).",
+            "In Paging address translation, ONLY the Page Number (`p`) changes to Frame Number (`f`) — the Offset bits (`d`) are copied straight into the Physical Address unchanged!",
+            "On a TLB Miss, total time is `t_TLB + 2 * t_mem` (TLB lookup + Page Table read in RAM + actual Data read in RAM), NOT `t_TLB + t_mem`."
+          ],
+          "quick_recap": [
+            "Internal Fragmentation = wasted space inside fixed block/last page; External Fragmentation = scattered free holes (solved by Paging/Compaction).",
+            "Paging bits: `d = log2(Page Size)`, `p = Logical Bits - d`, `Page Table Size = 2^p * PTE size`.",
+            "TLB EAT formula: `EAT = alpha*(t_TLB + t_mem) + (1 - alpha)*(t_TLB + 2*t_mem)`.",
+            "On `7,0,1,2,0,3,0,4` (3 frames): `FIFO = 7 faults`, `Optimal = 6 faults`, `LRU = 6 faults`. Thrashing is solved via Working Set / PFF control."
+          ]
+        },
+        {
+          "id": "os_filesys_disk",
+          "number": 4,
+          "subject_id": 5,
+          "read_minutes": 9,
+          "priority": "Moderate",
+          "title_en": "File Systems, Inodes, Disk Scheduling & RAID Levels",
+          "title_bn": "ফাইল সিস্টেম, ইনোড, ডিস্ক শিডিউলিং ও RAID",
+          "summary": "Master secondary storage internals critical for Core Banking System (CBS) servers — File Allocation methods, Unix Inode pointer math, Disk Scheduling head movement, and RAID redundancy/capacity calculations.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Warehouse Storage, Elevator & Vault Redundancy",
+            "text": "Storing files on disk is like shelving bank archives: Contiguous Allocation demands one unbroken row of boxes (fast to read, hard to expand); Linked Allocation puts a 'next box number' sticker on each box (easy to grow, slow to jump to page 500); Indexed Allocation (Unix Inode) keeps a master Table of Contents card pointing straight to every box! A spinning hard disk arm moving across tracks behaves like a building Elevator (SCAN algorithm), while RAID mirrors or spreads parity across multiple drives so a single failed hard disk never halts the bank's database."
+          },
+          "sections": [
+            {
+              "heading": "1. File Allocation Methods & Unix Inode Structure",
+              "intro": "Operating systems map logical file blocks to physical disk blocks using three classic allocation strategies:",
+              "table": {
+                "headers": [
+                  "Allocation Method",
+                  "Directory Stores",
+                  "Random Access",
+                  "External Frag?",
+                  "Key Pro / Con"
+                ],
+                "rows": [
+                  [
+                    "Contiguous",
+                    "Start block + Length",
+                    "O(1) — Fastest!",
+                    "Yes (severe)",
+                    "Great read speed, hard to grow files dynamically"
+                  ],
+                  [
+                    "Linked (e.g., FAT)",
+                    "Start block (+ End)",
+                    "O(N) — Sequential only",
+                    "No",
+                    "Easy growth; pointer overhead & broken-link risk (FAT caches links in RAM)"
+                  ],
+                  [
+                    "Indexed (Unix Inode)",
+                    "Index block / Inode #",
+                    "O(1) — Direct jump",
+                    "No",
+                    "Fast random access + dynamic growth; small files waste 1 index block"
+                  ]
+                ]
+              },
+              "code": "CLASSIC UNIX INODE MAX FILE SIZE CALCULATION (BUET / DU CSE Favorite!):\n  Given: Block Size = 4 KB (4096 B), Disk Block Pointer = 4 Bytes.\n  Pointers per index block = 4096 / 4 = 1024 (2^10) pointers.\n\n  Standard Inode Layout (12 Direct + 1 Single + 1 Double + 1 Triple Indirect):\n    12 Direct Pointers         = 12 * 4 KB          = 48 KB\n     1 Single Indirect Pointer = 1024 * 4 KB        = 4 MB\n     1 Double Indirect Pointer = 1024^2 * 4 KB      = 4 GB\n     1 Triple Indirect Pointer = 1024^3 * 4 KB      = 4 TB\n    ------------------------------------------------------------------\n    Max File Size = 48 KB + 4 MB + 4 GB + 4 TB  ~=  4.0039 TB!",
+              "bullets": [
+                "Where Is the Filename Stored?: A Unix `inode` stores metadata (permissions, owner, size, timestamps, block pointers) — NEVER the filename! The Directory maps `filename -> inode number`.",
+                "Hard Link vs Soft (Symbolic) Link: A Hard Link shares the EXACT same `inode` number (file data survives until all hard links are deleted; cannot cross filesystems). A Soft Link (`ln -s`) has its OWN inode pointing to a path string (becomes a broken link if target is deleted)."
+              ]
+            },
+            {
+              "heading": "2. Disk Access Time & Disk Scheduling Algorithms (Worked Head Movement)",
+              "intro": "Disk Access Time = `Seek Time` (moving arm to target cylinder — the slowest mechanical step!) + `Rotational Latency` (waiting for sector to spin under head; avg = `0.5 * 60 / RPM` sec) + `Transfer Time`. Disk scheduling minimizes total Seek Time (head movement).",
+              "table": {
+                "headers": [
+                  "Algorithm",
+                  "How the Disk Head Moves",
+                  "Starvation?",
+                  "Key Exam Characteristic"
+                ],
+                "rows": [
+                  [
+                    "FCFS",
+                    "Serves requests in exact arrival order",
+                    "No",
+                    "Fair, but causes wild back-and-forth head swings (worst total seek)"
+                  ],
+                  [
+                    "SSTF",
+                    "Always moves to the nearest pending cylinder",
+                    "Yes (far tracks)",
+                    "Huge seek reduction, but distant requests can starve"
+                  ],
+                  [
+                    "SCAN (Elevator)",
+                    "Sweeps to one disk END (0 or max), reverses & sweeps back",
+                    "No",
+                    "Uniform service; touches physical boundary (e.g., 199) even if unused"
+                  ],
+                  [
+                    "C-SCAN",
+                    "Sweeps to END, jumps back to 0 (no service on return), sweeps again",
+                    "No",
+                    "Most uniform wait time across all cylinders"
+                  ],
+                  [
+                    "LOOK / C-LOOK",
+                    "Like SCAN/C-SCAN, but reverses at LAST request (not physical end)",
+                    "No",
+                    "Saves wasted travel to empty boundary cylinders (0 or 199)"
+                  ]
+                ]
+              },
+              "code": "WORKED NUMERICAL (Classic Silberschatz Queue — Verified in Python):\n  Cylinders: 0 to 199.  Initial Head = 53 (moving UP toward 199).\n  Request Queue: 98, 183, 37, 122, 14, 124, 65, 67\n\n  1) FCFS:  53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67\n            Total = |98-53|+|183-98|+|37-183|+|122-37|+|14-122|+|124-14|+|65-124|+|67-65|\n                  = 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640 cylinders\n\n  2) SSTF:  53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183\n            Total = 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236 cylinders\n\n  3) SCAN (to 199, then down to 14):  53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 37 -> 14\n            Shortcut = (199 - 53) + (199 - 14) = 146 + 185 = 331 cylinders\n\n  4) C-SCAN (to 199, jump to 0, up to 37):  53 -> ... -> 199 -> 0 -> 14 -> 37\n            Counting 199->0 jump:   (199 - 53) + 199 + (37 - 0) = 146 + 199 + 37 = 382 cylinders\n            Excluding 199->0 jump:  (199 - 53) + (37 - 0)       = 146 + 37       = 183 cylinders\n\n  5) LOOK (stops at 183, reverses to 14):  53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 37 -> 14\n            Shortcut = (183 - 53) + (183 - 14) = 130 + 169 = 299 cylinders"
+            },
+            {
+              "heading": "3. RAID Levels Cheat Sheet (Banking Server Storage Essential!)",
+              "intro": "RAID (Redundant Array of Independent Disks) combines multiple physical drives into one logical unit to boost speed (striping), fault tolerance (mirroring/parity), or both. Assumes `N` identical disks of size `S` each.",
+              "table": {
+                "headers": [
+                  "RAID Level",
+                  "Core Mechanism",
+                  "Min Disks",
+                  "Usable Capacity",
+                  "Fault Tolerance",
+                  "Best Use Case"
+                ],
+                "rows": [
+                  [
+                    "RAID 0",
+                    "Striping only (no redundancy)",
+                    "2",
+                    "N * S (100%)",
+                    "0 disks (1 failure = total loss!)",
+                    "Temp scratch / high-speed non-critical media"
+                  ],
+                  [
+                    "RAID 1",
+                    "Mirroring (exact duplicate copy)",
+                    "2",
+                    "(N / 2) * S (50%)",
+                    "1 disk per mirrored pair",
+                    "OS boot drives, small critical banking ledgers"
+                  ],
+                  [
+                    "RAID 5",
+                    "Block striping + Distributed Parity (XOR)",
+                    "3",
+                    "(N - 1) * S",
+                    "Any 1 disk failure",
+                    "Read-heavy file/app servers (great capacity balance)"
+                  ],
+                  [
+                    "RAID 6",
+                    "Block striping + Dual Distributed Parity",
+                    "4",
+                    "(N - 2) * S",
+                    "Any 2 simultaneous disk failures",
+                    "Large archival / mission-critical enterprise SAN"
+                  ],
+                  [
+                    "RAID 10 (1+0)",
+                    "Stripe of Mirrors (mirror first, then stripe)",
+                    "4 (even)",
+                    "(N / 2) * S (50%)",
+                    "1 disk per mirror pair (fast rebuild)",
+                    "High-IOPS OLTP Core Banking Databases!"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Worked Capacity Check (`4 x 2 TB` drives): `RAID 0` = `8 TB`, `RAID 5` = `(4-1)*2 = 6 TB` (`75%`), `RAID 6` = `(4-2)*2 = 4 TB` (`50%`), `RAID 10` = `(4/2)*2 = 4 TB` (`50%`).",
+                "RAID 5 vs RAID 10 for Banking DBs: RAID 5 incurs a write penalty (reading and recalculating parity on small random writes), whereas RAID 10 delivers fast random writes and rapid rebuilds — ideal for Core Banking OLTP databases!",
+                "RAID Is NOT a Backup: RAID protects ONLY against physical hard-disk hardware failure — it does NOT protect against accidental `DROP TABLE`, human deletion, or ransomware encryption!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "A Unix `inode` does NOT store the filename — the Directory entry maps `filename -> inode number`, which is why one file can have multiple Hard Links with different names!",
+            "SCAN ALWAYS travels all the way to the physical disk boundary (`0` or `199`) before reversing; LOOK reverses right at the farthest pending request (`183`), saving head movement.",
+            "RAID 0 offers ZERO redundancy (losing any single drive destroys ALL data on the array). RAID 5 requires a minimum of `3` disks, while RAID 6 and RAID 10 require at least `4` disks.",
+            "In C-SCAN exam questions, check whether the choices include the return jump (`199 -> 0`, giving `382`) or exclude it (`183`) — compute both numbers quickly to match the exam convention."
+          ],
+          "quick_recap": [
+            "Contiguous = fast O(1) random read but external fragmentation; Linked = no external frag, O(N) random access; Indexed (Inode) = O(1) random access + no external frag.",
+            "Unix Inode (`4 KB` block, `4 B` ptr): `1024` ptrs/block -> `12 direct + single (4 MB) + double (4 GB) + triple (4 TB) ~= 4 TB`.",
+            "Disk Scheduling (`head=53`, Silberschatz queue): `FCFS=640`, `SSTF=236`, `SCAN=331`, `LOOK=299`, `C-SCAN=382` (incl. return) or `183` (excl.).",
+            "RAID Usable Capacity: `RAID 0 = N*S`, `RAID 1/10 = (N/2)*S`, `RAID 5 = (N-1)*S` (min 3), `RAID 6 = (N-2)*S` (min 4)."
+          ]
+        },
+        {
+          "id": "os_linux_shell",
+          "number": 5,
+          "subject_id": 5,
+          "read_minutes": 9,
+          "priority": "Moderate",
+          "title_en": "Linux Architecture, File Permissions (chmod) & Shell Commands",
+          "title_bn": "লিনাক্স আর্কিটেকচার, ফাইল পারমিশন (chmod) ও শেল কমান্ড",
+          "summary": "Build practical Linux mastery for BB AD (ICT) exams and banking server administration — filesystem hierarchy, chmod octal math, essential sysadmin commands, cron syntax, and shell pipes/redirection.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Inverted Tree Building & Access Badges",
+            "text": "Unlike Windows drive letters (`C:\\`, `D:\\`), Linux organizes EVERYTHING under one single inverted tree starting at the root lobby `/`. Every room has a strict purpose (`/etc` holds rulebooks/configs, `/var` holds daily logs, `/dev` treats hardware devices like files!). Every file wears a 3-digit octal security badge (`chmod 755` or `600`) stating exactly what the Owner, the Team (Group), and Strangers (Others) are allowed to read, modify, or execute."
+          },
+          "sections": [
+            {
+              "heading": "1. Linux Architecture & Directory Hierarchy Standard (FHS)",
+              "intro": "Linux uses a Monolithic Kernel (with dynamically loadable modules) running in privileged Kernel Mode (`Ring 0`), while the Shell (`bash`, `sh`, `zsh`) and user utilities run in User Mode (`Ring 3`), communicating via System Calls. In Linux, 'everything is a file' — even disks, terminals, and live process tables!",
+              "table": {
+                "headers": [
+                  "Directory",
+                  "Purpose & Role",
+                  "High-Yield Exam Examples"
+                ],
+                "rows": [
+                  [
+                    "/",
+                    "Root directory — top of the entire single filesystem tree",
+                    "Every absolute path starts with `/`"
+                  ],
+                  [
+                    "/bin & /sbin",
+                    "Essential user binaries (`/bin`) & system admin binaries (`/sbin`)",
+                    "`ls`, `cp`, `cat`, `bash` (`/bin`); `fsck`, `iptables` (`/sbin`)"
+                  ],
+                  [
+                    "/etc",
+                    "Host-specific system configuration files (text configs)",
+                    "`/etc/passwd` (users), `/etc/shadow` (hashed passwords), `/etc/fstab`"
+                  ],
+                  [
+                    "/var",
+                    "Variable/growing data: system logs, mail spools, print queues",
+                    "`/var/log/syslog`, `/var/log/auth.log`, `/var/www`"
+                  ],
+                  [
+                    "/proc",
+                    "Virtual in-memory filesystem exposing live kernel & process stats",
+                    "`/proc/cpuinfo`, `/proc/meminfo`, `/proc/<PID>/`"
+                  ],
+                  [
+                    "/dev",
+                    "Device files representing hardware & special virtual devices",
+                    "`/dev/sda1` (disk partition), `/dev/null` (data black hole)"
+                  ],
+                  [
+                    "/home & /root",
+                    "Normal users' personal directories (`/home/user`) vs superuser home (`/root`)",
+                    "`/home/ad_ict`; root user's home is `/root`, NOT `/home/root`!"
+                  ],
+                  [
+                    "/tmp",
+                    "World-writable temporary files (often cleared on reboot)",
+                    "Has Sticky Bit set (`drwxrwxrwt`) so users can only delete own files"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "2. Linux File Permissions & chmod Octal Calculator",
+              "intro": "Running `ls -l` displays a 10-character permission string: 1 file-type character (`-` regular file, `d` directory, `l` symlink) followed by three 3-bit triplets for Owner (`u`), Group (`g`), and Others (`o`).",
+              "code": "ANATOMY OF ls -l PERMISSION STRING:\n\n   -   rwx   r-x   r--    ->  chmod 754 backup.sh\n   |   \\_/   \\_/   \\_/\n   |    |     |     |\n   |  Owner Group Others\n   |  (u=7) (g=5) (o=4)\n   File Type: '-' = regular file, 'd' = directory, 'l' = symbolic link\n\nOCTAL WEIGHTS (Just Add the 3 Bits!):\n   r (Read)    = 4  (100)\n   w (Write)   = 2  (010)\n   x (Execute) = 1  (001)\n   - (None)    = 0  (000)\n\n   Examples:  rwx = 4+2+1 = 7  |  rw- = 4+2+0 = 6  |  r-x = 4+0+1 = 5  |  r-- = 4+0+0 = 4\n\nUMASK DEFAULT CALCULATION (Standard umask = 022):\n   New Files       = 666 - 022 = 644 (rw-r--r--)   [Files NEVER get execute bit by default!]\n   New Directories = 777 - 022 = 755 (rwxr-xr-x)   [Dirs need 'x' to cd into them!]",
+              "table": {
+                "headers": [
+                  "Octal Mode",
+                  "Symbolic String",
+                  "Owner / Group / Others",
+                  "Classic Server / Banking Use Case"
+                ],
+                "rows": [
+                  [
+                    "777",
+                    "rwxrwxrwx",
+                    "Full / Full / Full",
+                    "DANGEROUS! Never use in production banking servers"
+                  ],
+                  [
+                    "755",
+                    "rwxr-xr-x",
+                    "Full / Read+Exec / Read+Exec",
+                    "Executable scripts, binaries, public web directories"
+                  ],
+                  [
+                    "700",
+                    "rwx------",
+                    "Full / None / None",
+                    "Private user home or `.ssh/` directory"
+                  ],
+                  [
+                    "644",
+                    "rw-r--r--",
+                    "Read+Write / Read / Read",
+                    "Standard text, HTML, and system config files"
+                  ],
+                  [
+                    "600",
+                    "rw-------",
+                    "Read+Write / None / None",
+                    "SSH Private Keys (`~/.ssh/id_rsa`) & DB password files!"
+                  ],
+                  [
+                    "400",
+                    "r--------",
+                    "Read Only / None / None",
+                    "Locked-down cloud `.pem` keys & immutable certificates"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Symbolic `chmod` Syntax: `chmod u+x script.sh` adds execute for owner; `chmod go-w report.txt` removes write from group & others; `chmod -R 755 /var/www` applies recursively.",
+                "Execute Bit on Directories: On a file, `x` permits running it as a program; on a directory, `x` is required to enter (`cd`) into it or traverse its contents!"
+              ]
+            },
+            {
+              "heading": "3. Essential Linux Admin & Banking Server Commands Table",
+              "intro": "High-frequency commands tested in Bangladesh Bank AD (ICT), BIBM, and combined bank IT exams:",
+              "table": {
+                "headers": [
+                  "Command",
+                  "Category",
+                  "What It Does & Key Flags"
+                ],
+                "rows": [
+                  [
+                    "ls -la",
+                    "Files",
+                    "Long listing (`-l`) including hidden dotfiles starting with `.` (`-a`)"
+                  ],
+                  [
+                    "chmod / chown",
+                    "Permissions",
+                    "`chmod 600 key.pem` changes mode; `chown user:group file` changes owner/group"
+                  ],
+                  [
+                    "ps aux / top",
+                    "Processes",
+                    "`ps aux` gives a snapshot of all running processes; `top` shows live CPU/RAM monitor"
+                  ],
+                  [
+                    "kill -9 <PID>",
+                    "Processes",
+                    "Sends `SIGKILL` (force immediate kill, uncatchable); default `kill` sends `SIGTERM` (`-15`)"
+                  ],
+                  [
+                    "grep / find",
+                    "Search",
+                    "`grep -rn 'ERR' /var/log` searches text INSIDE files; `find / -name '*.log'` locates file paths"
+                  ],
+                  [
+                    "awk / sed",
+                    "Text Stream",
+                    "`awk '{print $1}'` extracts columns/fields; `sed 's/old/new/g'` does stream find-and-replace"
+                  ],
+                  [
+                    "tar -czvf / -xzvf",
+                    "Archives",
+                    "`-czvf` creates gzip-compressed `.tar.gz` archive; `-xzvf` extracts it"
+                  ],
+                  [
+                    "df -h / du -sh",
+                    "Disk Usage",
+                    "`df -h` shows mounted filesystem FREE space; `du -sh dir/` shows directory USED size"
+                  ],
+                  [
+                    "ss -tulnp / netstat",
+                    "Networking",
+                    "Lists listening TCP/UDP ports & owning PIDs (`ss` is the modern replacement for `netstat`)"
+                  ],
+                  [
+                    "cron / crontab -e",
+                    "Scheduling",
+                    "Runs recurring jobs; 5 fields: `minute hour day-of-month month day-of-week`"
+                  ],
+                  [
+                    "ssh user@host",
+                    "Remote Admin",
+                    "Encrypted remote shell login over TCP Port `22` (replaces insecure Telnet port `23`)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. Pipes (|), I/O Redirection & File Descriptors (0, 1, 2)",
+              "intro": "Every Linux process opens three standard streams by default: `0 = stdin` (keyboard input), `1 = stdout` (normal output), and `2 = stderr` (error messages). Mastering redirection and pipes lets you chain simple tools into powerful pipelines.",
+              "code": "# 1) Output & Error Redirection:\ncmd > out.txt        # Overwrite out.txt with stdout (FD 1)\ncmd >> out.txt       # Append stdout to end of out.txt (preserves existing lines!)\ncmd < input.txt      # Feed input.txt as stdin (FD 0)\ncmd 2> err.log       # Redirect ONLY stderr (FD 2) to err.log\ncmd > all.log 2>&1   # Redirect BOTH stdout and stderr into all.log\ncmd > /dev/null 2>&1 # Silence all output & errors completely\n\n# 2) Pipes (|): Connects stdout of left command -> stdin of right command\nps aux | grep java                         # Find running Java banking services\ngrep -i \"ERROR\" /var/log/cbs.log | wc -l   # Count total error lines (case-insensitive)\ncat access.log | sort | uniq -c | sort -nr # Rank top repeated lines/IPs\n\n# 3) Cron Schedule Anatomy (min  hour  dom  month  dow):\n0 2 * * * /opt/scripts/db_backup.sh        # Runs daily at 02:00 AM\n*/15 * * * 1-5 /opt/scripts/health.sh      # Runs every 15 mins, Monday through Friday",
+              "bullets": [
+                "Overwrite vs Append Trap: `>` WIPES the destination file before writing; ALWAYS use `>>` when adding to an existing log file!",
+                "Order of `2>&1` Matters: Write `cmd > out.log 2>&1` (redirect stdout first, then point stderr to stdout's new target) — writing `2>&1 > out.log` sends stderr to the screen instead!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "`df -h` checks FREE space on whole mounted filesystems (partitions), while `du -sh` checks USED disk space of specific files or directories — never swap them!",
+            "`kill -9` (`SIGKILL`) forcefully terminates a process immediately and CANNOT be caught or ignored; default `kill` sends `SIGTERM` (`-15`) asking the process to shut down gracefully.",
+            "`chmod 600` (`rw-------`) is required by SSH for private keys (`~/.ssh/id_rsa`) — SSH refuses to use a private key if it is readable by group or others (`644` or `777`)!",
+            "`/etc/passwd` is world-readable and stores user account info, while actual encrypted password hashes live in `/etc/shadow` (readable only by `root`); also remember `/proc` exists only in RAM, not on disk."
+          ],
+          "quick_recap": [
+            "Key Linux dirs: `/etc` (configs), `/var` (logs), `/proc` (virtual live RAM stats), `/dev` (devices), `/root` (superuser home), `/tmp` (sticky-bit temp).",
+            "`chmod` octal weights: `r=4, w=2, x=1` -> `755 = rwxr-xr-x`, `644 = rw-r--r--`, `700 = rwx------`, `600 = rw-------`.",
+            "Commands: `grep` searches inside files, `find` locates files, `df -h` = filesystem free space, `du -sh` = dir size, `kill -9` = SIGKILL, `ssh` = TCP port 22.",
+            "Streams: `0=stdin`, `1=stdout`, `2=stderr`; `>` overwrites, `>>` appends, `|` pipes stdout to next stdin, `2>&1` merges stderr into stdout."
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": 6,
+      "title_en": "Digital Logic & Architecture",
+      "title_bn": "ডিজিটাল লজিক, আর্কিটেকচার ও মাইক্রোপ্রসেসর",
+      "short_label": "Digital Logic & Arch",
+      "chapters": [
+        {
+          "id": "arch_number_systems",
+          "number": 1,
+          "subject_id": 6,
+          "read_minutes": 9,
+          "priority": "High Importance",
+          "title_en": "Number Systems, 1's/2's Complement, IEEE-754 & Binary Codes",
+          "title_bn": "সংখ্যা পদ্ধতি, 1's/2's কমপ্লিমেন্ট, IEEE-754 ও বাইনারি কোড",
+          "summary": "Master rapid binary/octal/hex conversions, signed 2's complement arithmetic & overflow detection, IEEE-754 floating-point encoding, and high-yield binary codes (BCD, Gray, Excess-3, ASCII/UTF-8).",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Odometer & Scientific Notation",
+            "text": "Computers only understand ON (`1`) and OFF (`0`) switches. Grouping 3 binary switches gives an Octal digit (`0–7`), and grouping 4 gives a Hex digit (`0–F`) — just like bundling 100 Taka notes into neat packs for faster counting! For negative numbers, 2's complement works like a car odometer that rolls backward from `00000000` to `11111111` (`-1`), so the exact same adder circuit handles both addition and subtraction. And for decimals like `-13.25`, IEEE-754 simply stores binary scientific notation (`Sign`, `Exponent`, `Mantissa`) in a compact 32-bit envelope."
+          },
+          "sections": [
+            {
+              "heading": "1. Fast Base Conversions (Binary, Octal, Hex & Fractions)",
+              "intro": "Never convert Octal or Hex through Decimal! Because `8 = 2^3` and `16 = 2^4`, Binary converts to Octal in 3-bit chunks and to Hex in 4-bit chunks directly — saving precious seconds in the exam hall.",
+              "code": "// 1) Binary <-> Octal (3-bit groups) & Hex (4-bit groups):\n//    Binary:  10110111_2\n//    Octal:   010  110  111  ->  2 6 7  ->  267_8   (pad left with 0s)\n//    Hex:     1011 0111      ->  B 7    ->  B7_16\n//    Decimal: 128 + 32 + 16 + 4 + 2 + 1 = 183_10\n\n// 2) Decimal to Binary (Integer + Fraction) -> Convert 25.625_10:\n//    Integer part (25): Divide by 2, read remainders BOTTOM -> TOP\n//      25 / 2 = 12 rem 1  (LSB)\n//      12 / 2 =  6 rem 0\n//       6 / 2 =  3 rem 0\n//       3 / 2 =  1 rem 1\n//       1 / 2 =  0 rem 1  (MSB)  ==>  25_10 = 11001_2\n//\n//    Fraction part (0.625): Multiply by 2, read integer parts TOP -> BOTTOM\n//      0.625 * 2 = 1.25  ->  1\n//      0.25  * 2 = 0.50  ->  0\n//      0.50  * 2 = 1.00  ->  1   ==>  0.625_10 = .101_2\n//\n//    Final Answer: 25.625_10 = 11001.101_2",
+              "bullets": [
+                "Powers of 2 Shortcut: Memorize `2^0=1` through `2^10=1024` (`1K`), `2^16=65536` (`64K`), and `2^20=1,048,576` (`1M`) — they appear across Binary, Cache, and 8086 problems!",
+                "Fractional Grouping Rule: For bits AFTER the binary point (`.`), group left-to-right and pad trailing `0`s on the right (e.g., `.101_2` in Hex is `.1010_2 = .A_16`, NOT `.5_16`).",
+                "Radix-r Complement Formula: For an `n`-digit base-`r` number `N`, `(r-1)`'s complement is `(r^n - 1) - N`, and `r`'s complement is `(r^n - N) = (r-1)'s complement + 1`."
+              ]
+            },
+            {
+              "heading": "2. Signed Integer Representations, 2's Complement Trick & Overflow",
+              "intro": "Every modern CPU uses 2's Complement for signed integers because it eliminates the wasteful `-0` representation and lets addition and subtraction share a single hardware adder.",
+              "table": {
+                "headers": [
+                  "Representation (n bits)",
+                  "Min to Max Range",
+                  "8-Bit Range",
+                  "Representation of Zero",
+                  "Exam Key Point"
+                ],
+                "rows": [
+                  [
+                    "Unsigned",
+                    "0 to 2^n − 1",
+                    "0 to 255",
+                    "Single (00000000)",
+                    "No negative numbers; MSB weight is +2^(n-1)"
+                  ],
+                  [
+                    "Sign-Magnitude",
+                    "-(2^(n-1) − 1) to +(2^(n-1) − 1)",
+                    "-127 to +127",
+                    "Two (+0: 00000000, -0: 10000000)",
+                    "Used in IEEE-754 Mantissa/Sign field"
+                  ],
+                  [
+                    "1's Complement",
+                    "-(2^(n-1) − 1) to +(2^(n-1) − 1)",
+                    "-127 to +127",
+                    "Two (+0: 00000000, -0: 11111111)",
+                    "Negate by flipping all bits; end-around carry"
+                  ],
+                  [
+                    "2's Complement",
+                    "-2^(n-1) to +(2^(n-1) − 1)",
+                    "-128 to +127",
+                    "Single (00000000)",
+                    "Standard in CPUs; MSB weight is -2^(n-1)"
+                  ]
+                ]
+              },
+              "code": "// Fast 2's Complement Trick (No '+1' Ripple Needed!):\n// Rule: Scan from RIGHT to LEFT. Copy all bits up to & including the FIRST '1',\n//       then FLIP every remaining bit to its left.\n//\n// Example: Find -44 in 8-bit 2's complement:\n//   +44          = 0 0 1 0 1 | 1 0 0\n//   Flip left    = 1 1 0 1 0 | 1 0 0   (copied '100', flipped '00101' -> '11010')\n//   Check weight = -128 + 64 + 16 + 4 = -44  (EXACT!)\n\n// Signed Overflow Check (8-bit 2's complement: range -128 to +127):\n//   +70  = 0100 0110\n// + +80  = 0101 0000\n// -------------------\n//   Sum  = 1001 0110  (= -106 in signed 8-bit! WRONG SIGN -> OVERFLOW!)\n//   Carry into MSB (Cin) = 1, Carry out of MSB (Cout) = 0  ==> Cin != Cout => OVERFLOW",
+              "bullets": [
+                "Sign Extension Rule: To widen a 2's complement number (e.g., 8-bit to 16-bit), replicate its MSB sign bit to the left (`11010100` → `11111111 11010100`, still `-44`).",
+                "Signed Overflow Detection: Overflow happens ONLY when adding two positives gives a negative, OR two negatives give a positive — hardware checks `Overflow = Carry_in(MSB) XOR Carry_out(MSB)`.",
+                "Unique Minimum Value: In `n`-bit 2's complement, `-2^(n-1)` (`1000...0`) has NO positive counterpart (negating `-128` in 8-bit overflows right back to `-128`)."
+              ]
+            },
+            {
+              "heading": "3. IEEE-754 Single Precision (32-bit) Floating Point",
+              "intro": "IEEE-754 Single Precision (`float`, 32 bits) splits a real number into 3 fields: `1` Sign bit + `8` Biased Exponent bits (Bias = `127`) + `23` Fraction/Mantissa bits. Double Precision (`double`, 64 bits) uses `1` Sign + `11` Exponent (Bias = `1023`) + `52` Mantissa bits.",
+              "code": "IEEE-754 Single Precision (32-bit) Layout:\n+------+------------------+-----------------------------------------------+\n|  S   |  Exponent (8 b)  |              Mantissa / Fraction (23 b)       |\n| 1 b  |  Bias = 127      |   Implicit leading '1.' -> Value = 1.M x 2^E  |\n+------+------------------+-----------------------------------------------+\nFormula (Normalized):  Value = (-1)^S  x  (1.Mantissa)_2  x  2^(Exp - 127)\n\nWORKED EXAMPLE: Convert -13.25 to IEEE-754 Single Precision Hex:\n  Step 1 (Sign):       Negative  =>  S = 1\n  Step 2 (Binary):     13 = 1101_2,  0.25 = .01_2  =>  13.25 = 1101.01_2\n  Step 3 (Normalize):  1101.01_2 = 1.10101_2  x  2^3   (True Exponent = 3)\n  Step 4 (Biased Exp): E = 3 + 127 = 130_10 = 10000010_2\n  Step 5 (Mantissa):   Drop the hidden '1.' -> 10101, pad right with 0s to 23 bits:\n                       10101000000000000000000\n  Step 6 (Combine 32b): 1 | 10000010 | 10101000000000000000000\n  Step 7 (4-bit Hex):   1100 0001 0101 0100 0000 0000 0000 0000\n                          C    1    5    4    0    0    0    0  ==>  0xC1540000",
+              "bullets": [
+                "Hidden Leading 1 Bit: Normalized binary scientific notation ALWAYS starts with `1.`, so IEEE-754 omits it to gain 1 extra bit of precision (`24` effective bits in `float`).",
+                "Special Exponent `00000000`: All-zero exponent + all-zero mantissa = `±0`; all-zero exponent + non-zero mantissa = Denormalized (subnormal) tiny numbers near zero.",
+                "Special Exponent `11111111`: All-one exponent (`255`) + all-zero mantissa = `±Infinity`; all-one exponent + non-zero mantissa = `NaN` (Not a Number, e.g., `0/0`)."
+              ]
+            },
+            {
+              "heading": "4. Binary Codes (BCD, Gray Code, Excess-3, ASCII & UTF-8)",
+              "intro": "Beyond pure binary, hardware and software rely on specialized codes for decimal displays, noise-free rotary sensors, and multilingual text.",
+              "table": {
+                "headers": [
+                  "Code",
+                  "Encoding Rule",
+                  "Example",
+                  "Exam Key Property"
+                ],
+                "rows": [
+                  [
+                    "BCD (8421)",
+                    "Each decimal digit -> 4-bit binary (0000–1001)",
+                    "59_10 -> 0101 1001",
+                    "Weighted code; 1010–1111 (6 states) are INVALID"
+                  ],
+                  [
+                    "Gray Code",
+                    "G = B XOR (B >> 1) (unit-distance code)",
+                    "Binary 1011 -> Gray 1110",
+                    "Adjacent values differ by ONLY 1 bit (K-Maps, encoders)"
+                  ],
+                  [
+                    "Excess-3 (XS-3)",
+                    "BCD digit + 0011 (decimal + 3)",
+                    "4_10 -> 0100 + 0011 = 0111",
+                    "Unweighted & Self-Complementing (9's comp = 1's comp)"
+                  ],
+                  [
+                    "ASCII (7-bit)",
+                    "128 chars (0–127); Extended = 8-bit (256)",
+                    "'0'=48, 'A'=65, 'a'=97",
+                    "'a' - 'A' = 32 (only 1 bit flips: bit 5!)"
+                  ],
+                  [
+                    "UTF-8 (Unicode)",
+                    "Variable-length 1 to 4 bytes per char",
+                    "ASCII = 1B; Bangla = 3B",
+                    "100% backward-compatible with 7-bit ASCII; web standard"
+                  ]
+                ]
+              },
+              "bullets": [
+                "BCD vs Pure Binary: Decimal `15` is `1111` (4 bits) in pure binary, but `0001 0101` (8 bits) in BCD — BCD uses more bits to simplify decimal digit display and financial math.",
+                "Gray-to-Binary Reverse: Keep the MSB unchanged; each next binary bit equals the previous binary bit XOR the current Gray bit (`1110` Gray → `1011` Binary).",
+                "Self-Complementing Advantage: In Excess-3, flipping every bit of a digit produces its 9's complement (e.g., `2` is `0101`; flip → `1010`, which is Excess-3 for `7 = 9 - 2`)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Forgetting the Carry-out vs Overflow distinction: In signed 2's complement addition, a carry out of the MSB does NOT automatically mean overflow! For example, `(-1) + (-1)` produces a carry out of `1` yet gives `-2` with NO overflow (`Cin = 1, Cout = 1`).",
+            "Confusing IEEE-754 Bias values: Single precision (32-bit) uses Bias `127` (8-bit exponent), whereas Double precision (64-bit) uses Bias `1023` (11-bit exponent) — NOT `128` or `1024`!",
+            "Thinking BCD allows `1010` to `1111`: Those 6 four-bit patterns are invalid in BCD; in BCD addition, if a 4-bit sum exceeds `9` (`1001`) or generates a carry, hardware adds `6` (`0110`) to skip the 6 invalid states.",
+            "Padding fractional binary bits on the wrong side: When converting `.11_2` to Hex, pad zeros to the RIGHT (`.1100_2 = .C_16`), never to the left."
+          ],
+          "quick_recap": [
+            "Octal = 3-bit binary groups; Hex = 4-bit binary groups; Decimal fraction → binary multiplies by 2 and reads TOP → BOTTOM.",
+            "n-bit 2's complement range = `-2^(n-1)` to `+(2^(n-1) - 1)` (8-bit: `-128` to `+127`), single zero, overflow iff `Cin(MSB) != Cout(MSB)`.",
+            "IEEE-754 32-bit = `1 Sign | 8 Exp (Bias 127) | 23 Mantissa`; `-13.25` encodes to `0xC1540000`.",
+            "Gray Code `G = B ^ (B >> 1)` changes 1 bit per step; BCD uses 4 bits/decimal digit (`1010–1111` invalid); `'0'=48`, `'A'=65`, `'a'=97`."
+          ]
+        },
+        {
+          "id": "arch_digital_logic",
+          "number": 2,
+          "subject_id": 6,
+          "read_minutes": 10,
+          "priority": "High Importance",
+          "title_en": "Logic Gates, Boolean Algebra, K-Map, Combinational & Sequential Circuits",
+          "title_bn": "লজিক গেট, বুলিয়ান অ্যালজেব্রা, K-Map ও সার্কিট",
+          "summary": "Lock down Universal Gate (NAND/NOR) minimum counts, De Morgan's Laws, Karnaugh Map minimization with Don't Cares, Adders/MUX/Decoders, and Flip-Flops/Mod-N Counters.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Instant Switches vs Memory Latches",
+            "text": "Digital circuits split cleanly into two families. Combinational circuits (like Adders and Multiplexers) are like a simple calculator screen with no memory button — the output depends ONLY on the buttons pressed right now. Sequential circuits (Flip-Flops and Counters) add a memory latch and a rhythmic metronome (the Clock), so the next output depends on BOTH the current input and what the circuit remembers from the previous tick!"
+          },
+          "sections": [
+            {
+              "heading": "1. Universal Gates (NAND/NOR) Cheat Sheet & Boolean Laws",
+              "intro": "`NAND` and `NOR` are called Universal Gates because ANY digital circuit can be built using only NAND gates or only NOR gates. Memorize the exact minimum 2-input gate count table — it is a guaranteed MCQ favorite!",
+              "table": {
+                "headers": [
+                  "Target Gate",
+                  "Boolean Expression",
+                  "Min 2-Input NANDs",
+                  "Min 2-Input NORs"
+                ],
+                "rows": [
+                  [
+                    "NOT",
+                    "A'",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "AND",
+                    "A · B",
+                    "2",
+                    "3"
+                  ],
+                  [
+                    "OR",
+                    "A + B",
+                    "3",
+                    "2"
+                  ],
+                  [
+                    "NAND",
+                    "(A · B)'",
+                    "1",
+                    "4"
+                  ],
+                  [
+                    "NOR",
+                    "(A + B)'",
+                    "4",
+                    "1"
+                  ],
+                  [
+                    "XOR",
+                    "A'B + AB' (A ⊕ B)",
+                    "4",
+                    "5"
+                  ],
+                  [
+                    "XNOR",
+                    "AB + A'B' (A ⊙ B)",
+                    "5",
+                    "4"
+                  ]
+                ]
+              },
+              "bullets": [
+                "De Morgan's Laws: `(A · B)' = A' + B'` and `(A + B)' = A' · B'` — remember the rhyme: 'Break the bar, change the sign!'",
+                "Absorption & Consensus Laws: `A + A·B = A` and `A + A'·B = A + B` (Absorption); `AB + A'C + BC = AB + A'C` (Consensus — the redundant `BC` term drops out!).",
+                "Boolean Distributivity Trap: Unlike normal algebra, OR distributes over AND: `A + (B · C) = (A + B) · (A + C)`.",
+                "XOR / XNOR Identity: `A ⊕ B = 1` when inputs differ (odd-1 detector); `A ⊙ B = 1` when inputs match (equality comparator). Also `A ⊕ 1 = A'` (inverter) and `A ⊕ 0 = A` (buffer)."
+              ]
+            },
+            {
+              "heading": "2. Karnaugh Map (K-Map) Rules & Worked 3-Variable Minimization",
+              "intro": "A K-Map arranges truth-table minterms in Gray Code order (`00, 01, 11, 10`) so adjacent cells differ by only 1 variable. Grouping `2^k` adjacent `1`s eliminates `k` variables!",
+              "code": "// WORKED EXAMPLE: Minimize F(A, B, C) = Sum m(0, 2, 5, 6) + d(4)\n//   (Here d(4) is a Don't Care 'X' — use it ONLY if it makes a group bigger!)\n//\n//          BC\n//    A   | 00   01   11   10\n//   -----+-------------------\n//    0   | 1(0) 0(1) 0(3) 1(2)   <-- Notice column order: 00, 01, 11, 10!\n//    1   | X(4) 1(5) 0(7) 1(6)\n//\n// Step 1 (Quad Wrap-Around): Group left & right edges {m0, m2, m4(X), m6}\n//   - A changes (0 & 1) -> drops\n//   - B changes (0 & 1) -> drops\n//   - C stays 0 in both cols (00, 10) -> Term 1 = C'\n//\n// Step 2 (Pair using Don't Care): Cover remaining 1 at m5 with {m4(X), m5}\n//   - A stays 1, B stays 0, C changes (0 & 1) -> Term 2 = A·B'\n//\n// Final Minimal SOP:  F(A, B, C) = C' + A·B'\n//   Check minterms: m0(C=0)->1, m2(C=0)->1, m5(A=1,B=0)->1, m6(C=0)->1 (ALL MATCH!)\n//   Check zeros:    m1(001)->0, m3(011)->0, m7(111)->0               (ALL MATCH!)",
+              "bullets": [
+                "Power-of-2 Group Sizes: Every K-Map group must contain `1, 2, 4, 8, or 16` cells (never 3 or 6!). Bigger groups yield simpler terms with fewer literals.",
+                "Wrap-Around Adjacency: Top edge wraps to bottom edge, left edge wraps to right edge, and all 4 corners of a 4-variable K-Map form a valid quad!",
+                "Don't Care (`X`) Rule: Treat `X` as `1` ONLY to enlarge a group that covers real `1`s — NEVER create an extra group consisting solely of `X`s!",
+                "SOP vs POS Form: Grouping `1`s gives Sum of Products (SOP, minterms `Σm`); grouping `0`s gives Product of Sums (POS, maxterms `ΠM`)."
+              ]
+            },
+            {
+              "heading": "3. Essential Combinational Circuits (Adders, MUX, Decoder, Encoder)",
+              "intro": "Combinational circuits contain NO memory or clock — outputs respond purely to current inputs after propagation delay.",
+              "table": {
+                "headers": [
+                  "Circuit",
+                  "Inputs / Outputs",
+                  "Core Formula / Behavior",
+                  "Exam Favorite Fact"
+                ],
+                "rows": [
+                  [
+                    "Half Adder",
+                    "2 in (A,B) / 2 out (S,C)",
+                    "S = A ⊕ B;  C = A·B",
+                    "Cannot accept Carry-in from previous bit"
+                  ],
+                  [
+                    "Full Adder",
+                    "3 in (A,B,Cin) / 2 out",
+                    "S = A⊕B⊕Cin; Cout = AB + Cin(A⊕B)",
+                    "Built from 2 Half Adders + 1 OR gate"
+                  ],
+                  [
+                    "Multiplexer (MUX)",
+                    "2^n data + n select / 1 out",
+                    "Routes 1 selected input to output",
+                    "Universal builder! 2^(n-1):1 MUX implements any n-var fn"
+                  ],
+                  [
+                    "Demultiplexer",
+                    "1 data + n select / 2^n out",
+                    "Routes 1 input to selected output",
+                    "Acts as Decoder when data input = Enable (1)"
+                  ],
+                  [
+                    "Decoder",
+                    "n inputs / 2^n outputs",
+                    "Activates exactly 1 output minterm",
+                    "Used for RAM address decoding (e.g., 3x8 decoder)"
+                  ],
+                  [
+                    "Encoder",
+                    "2^n inputs / n outputs",
+                    "Outputs binary code of active input",
+                    "Priority Encoder resolves multiple simultaneous 1s"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Ripple-Carry vs Carry-Lookahead Adder: An `n`-bit Ripple-Carry Adder cascades `n` Full Adders (slow `O(n)` carry delay); a Carry-Lookahead Adder (CLA) computes carries in parallel using Generate (`G=AB`) and Propagate (`P=A⊕B`).",
+                "MUX as Universal Logic: To build a `16:1` MUX using only `4:1` MUXes, use `4` in the first level + `1` in the second level = `5` total `4:1` MUXes!",
+                "Half Subtractor Quick Check: `Diff = A ⊕ B` (same as Half Adder!), `Borrow = A' · B`."
+              ]
+            },
+            {
+              "heading": "4. Sequential Circuits: Flip-Flops, Race-Around & Mod-N Counters",
+              "intro": "A Latch is level-triggered (transparent while clock is high), whereas a Flip-Flop is edge-triggered (updates ONLY on the rising or falling clock edge). Flip-flops are the 1-bit building blocks of registers and counters.",
+              "table": {
+                "headers": [
+                  "Flip-Flop",
+                  "Characteristic Equation",
+                  "Key Behavior",
+                  "Primary Application"
+                ],
+                "rows": [
+                  [
+                    "SR Flip-Flop",
+                    "Q(next) = S + R'·Q  (SR = 0)",
+                    "00=Hold, 01=Reset, 10=Set, 11=INVALID",
+                    "Basic set/reset control latch"
+                  ],
+                  [
+                    "JK Flip-Flop",
+                    "Q(next) = J·Q' + K'·Q",
+                    "00=Hold, 01=Reset, 10=Set, 11=TOGGLE (Q')",
+                    "Universal FF; Master-Slave solves Race-Around"
+                  ],
+                  [
+                    "D Flip-Flop",
+                    "Q(next) = D",
+                    "Copies D directly to Q on clock edge",
+                    "Data registers, shift registers, pipeline latches"
+                  ],
+                  [
+                    "T Flip-Flop",
+                    "Q(next) = T ⊕ Q",
+                    "T=0 Holds; T=1 Toggles (J=K=T)",
+                    "Binary counters & divide-by-2 frequency dividers"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Race-Around Condition: In a level-triggered JK Flip-Flop with `J=1, K=1`, if clock pulse width > propagation delay, `Q` toggles repeatedly within one pulse! Solved by Master-Slave JK or Edge-Triggering.",
+                "Mod-N Counter Formula: A Mod-`N` counter cycles through `N` distinct states and needs `ceil(log2(N))` flip-flops. Example: Mod-10 (Decade/BCD) Counter needs `ceil(log2(10)) = 4` flip-flops (`2^4 = 16` possible states → `6` unused states).",
+                "Frequency Division Rule: Cascading `n` toggle flip-flops (a Mod-`2^n` ripple counter) divides input clock frequency `f` to `f / 2^n` (e.g., 4 FFs divide `16 kHz` to `1 kHz`).",
+                "Ring vs Johnson Counter: With `n` flip-flops, a Ring Counter has `n` states (Mod-`n`), while a Johnson (Twisted Ring) Counter has `2n` states (Mod-`2n`)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Swapping XOR NAND vs NOR counts: XOR takes `4` NAND gates but `5` NOR gates; XNOR takes `5` NAND gates but `4` NOR gates — remember 'NAND likes XOR (4), NOR likes XNOR (4)'!",
+            "Misordering K-Map headers as `00, 01, 10, 11`: The third and fourth columns/rows MUST be `11` then `10` (Gray Code) so adjacent squares differ by only 1 bit.",
+            "Forgetting that `SR = 11` is forbidden while `JK = 11` toggles: Many candidates mix up the invalid state of SR with the toggle state of JK.",
+            "Confusing Ripple (Asynchronous) vs Synchronous Counters: In a Ripple Counter, only the first FF gets the system clock (others clock off previous Q, causing cumulative delay); in a Synchronous Counter, ALL FFs share the same clock simultaneously."
+          ],
+          "quick_recap": [
+            "Minimum 2-input NAND counts: NOT=1, AND=2, OR=3, XOR=4, XNOR=5 (NOR reverses AND/OR and XOR/XNOR).",
+            "De Morgan: `(A·B)' = A' + B'`, `(A+B)' = A'·B'`; K-Map groups must be powers of 2 and wrap around edges.",
+            "Full Adder = 2 Half Adders + 1 OR gate; `2^n:1` MUX needs `n` select lines and is a universal combinational circuit.",
+            "JK (`J=K=1`) toggles; Master-Slave/Edge-triggering fixes Race-Around; Mod-`N` counter needs `ceil(log2 N)` flip-flops."
+          ]
+        },
+        {
+          "id": "arch_cpu_pipelining",
+          "number": 3,
+          "subject_id": 6,
+          "read_minutes": 9,
+          "priority": "Moderate",
+          "title_en": "CPU Organization, RISC vs CISC, Instruction Cycle & Pipelining",
+          "title_bn": "CPU সংগঠন, RISC বনাম CISC ও পাইপলাইনিং",
+          "summary": "Understand Von Neumann vs Harvard architectures, key CPU registers, RISC vs CISC design trade-offs, and master pipelining speedup calculations and hazard resolution.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: A Laundry Assembly Line",
+            "text": "Imagine washing, drying, folding, and ironing 100 shirts. Doing one shirt completely before starting the next (Non-Pipelined) takes forever. Instead, the moment Shirt #1 moves from the Washer to the Dryer, you immediately load Shirt #2 into the Washer (Pipelining)! Each individual shirt still takes the same total time, so latency does NOT shrink — instead, throughput shoots up because a finished shirt pops out at every single stage tick!"
+          },
+          "sections": [
+            {
+              "heading": "1. Von Neumann vs Harvard Architecture & Core CPU Registers",
+              "intro": "Every stored-program computer fetches instructions from memory, decodes them inside the Control Unit, and executes them in the ALU. How buses connect CPU to memory defines the core architecture.",
+              "bullets": [
+                "Von Neumann Architecture: Stores BOTH instructions and data in a single shared memory over a single shared bus — simpler hardware, but causes the Von Neumann Bottleneck (CPU cannot fetch an instruction and read data simultaneously).",
+                "Harvard Architecture: Uses physically separate memories and buses for Instructions and Data — allows simultaneous fetch + data access (used in microcontrollers/DSPs). Modern CPUs use Modified Harvard (separate L1i/L1d caches feeding unified main RAM).",
+                "5-Stage Instruction Cycle: `IF` (Instruction Fetch via PC) → `ID` (Instruction Decode & Register Read) → `EX` (ALU Execute / Effective Address) → `MEM` (Data Memory Read/Write) → `WB` (Write Back result to register)."
+              ],
+              "table": {
+                "headers": [
+                  "CPU Register",
+                  "Full Name",
+                  "Exact Role in Instruction Execution"
+                ],
+                "rows": [
+                  [
+                    "PC",
+                    "Program Counter",
+                    "Holds the memory address of the NEXT instruction to fetch"
+                  ],
+                  [
+                    "IR",
+                    "Instruction Register",
+                    "Holds the CURRENT fetched instruction while being decoded"
+                  ],
+                  [
+                    "MAR",
+                    "Memory Address Register",
+                    "Holds the RAM address being read from or written to (drives Address Bus)"
+                  ],
+                  [
+                    "MDR / MBR",
+                    "Memory Data / Buffer Reg",
+                    "Holds the actual data/instruction transferred to or from RAM (Data Bus)"
+                  ],
+                  [
+                    "AC",
+                    "Accumulator",
+                    "Implicit register storing intermediate ALU operands & results"
+                  ],
+                  [
+                    "SP",
+                    "Stack Pointer",
+                    "Points to the top of the runtime stack (PUSH/POP, function calls)"
+                  ],
+                  [
+                    "PSW / FLAGS",
+                    "Program Status Word",
+                    "Stores condition bits (Zero, Carry, Sign, Overflow) & interrupt mask"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "2. RISC vs CISC Architecture Comparison (High-Yield Table)",
+              "intro": "RISC (Reduced Instruction Set Computer) prioritizes fast, uniform single-cycle instructions for smooth pipelining; CISC (Complex Instruction Set Computer) packs multi-step operations into compact variable-length instructions.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "RISC (ARM, RISC-V, MIPS)",
+                  "CISC (Intel x86 / x86-64)"
+                ],
+                "rows": [
+                  [
+                    "Instruction Length",
+                    "Fixed length (e.g., 32 bits) -> fast decode",
+                    "Variable length (1 to 15 bytes)"
+                  ],
+                  [
+                    "Memory Access Model",
+                    "Load/Store ONLY (ALU works on registers)",
+                    "Memory-to-Memory & Register-to-Memory allowed"
+                  ],
+                  [
+                    "Addressing Modes",
+                    "Few & simple (3–5 modes)",
+                    "Many & complex (12–24 modes)"
+                  ],
+                  [
+                    "General Registers",
+                    "Many (e.g., 32 registers) -> fewer RAM trips",
+                    "Fewer general-purpose registers"
+                  ],
+                  [
+                    "Control Unit Design",
+                    "Hardwired control (fast, pure logic gates)",
+                    "Microprogrammed control (ROM microcode)"
+                  ],
+                  [
+                    "CPI & Pipelining",
+                    "Target CPI ≈ 1; very easy to pipeline",
+                    "Multi-cycle CPI; harder to pipeline directly"
+                  ],
+                  [
+                    "Code Size & Compiler",
+                    "Larger binaries; relies heavily on compiler",
+                    "Compact binaries; more complexity in hardware"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Hardwired vs Microprogrammed Control: Hardwired control uses combinational logic (faster, harder to modify — ideal for RISC); Microprogrammed control fetches control words from a Control Memory ROM (flexible, easier for complex CISC instructions).",
+                "Modern x86 Hybrid Reality: Modern Intel/AMD x86 CPUs present a CISC instruction set externally, but internally decode x86 instructions into fixed-size RISC-like micro-ops (`uops`) for deep pipelining!"
+              ]
+            },
+            {
+              "heading": "3. Instruction Pipelining Formulas & Worked Speedup Numerical",
+              "intro": "A `k`-stage pipeline overlaps up to `k` instructions at once. Always watch out for non-uniform stage delays and inter-stage latch overhead — they set the real clock period!",
+              "code": "CORE PIPELINING FORMULAS:\n  1) Total Cycles for n instructions (k stages, no stalls) = k + n - 1\n  2) Pipelined Clock Period:      T_p = max(stage delays) + T_latch\n  3) Non-Pipelined Time per inst: T_np = sum(stage delays)\n  4) Actual Speedup:              S = (n * T_np) / [ (k + n - 1) * T_p ]\n  5) Ideal Asymptotic Speedup (n -> infinity):  S_max = T_np / T_p\n     (Equals k ONLY when all stages are equal AND T_latch = 0!)\n\nWORKED NUMERICAL (BUET / BB AD ICT Classic!):\n  A 4-stage pipeline has stage delays: 5 ns, 8 ns, 6 ns, 4 ns.\n  Inter-stage buffer (latch) delay = 1 ns. Find speedup for n = 100 instructions.\n\n  Step 1 (Non-pipelined): T_np = 5 + 8 + 6 + 4 = 23 ns\n                          Total Non-pipelined = 100 * 23 = 2300 ns\n  Step 2 (Pipeline clk):  T_p = max(5, 8, 6, 4) + 1 = 8 + 1 = 9 ns\n  Step 3 (Total cycles):  Cycles = k + n - 1 = 4 + 100 - 1 = 103 cycles\n  Step 4 (Total pipe):    Total Pipelined = 103 * 9 = 927 ns\n  Step 5 (Speedup):       S = 2300 / 927 = 2.48x\n                          (Max possible speedup as n -> inf = 23 / 9 = 2.56x)",
+              "bullets": [
+                "Throughput vs Latency: Pipelining increases instruction THROUGHPUT (instructions completed per second), while single-instruction LATENCY actually increases slightly due to latch overhead and clock-cycle padding (`4 × 9 = 36 ns > 23 ns`).",
+                "CPU Time Formula: `CPU Execution Time = Instruction Count × CPI × Clock Cycle Time = (IC × CPI) / Clock Frequency`. Lowering any factor speeds up execution!"
+              ]
+            },
+            {
+              "heading": "4. The Three Pipeline Hazards & How CPUs Solve Them",
+              "intro": "A hazard is any situation that prevents the next instruction from executing on its scheduled clock cycle, forcing a pipeline stall (bubble) that raises `CPI` above `1`.",
+              "table": {
+                "headers": [
+                  "Hazard Type",
+                  "Root Cause",
+                  "Classic Example",
+                  "Standard Hardware/Software Fix"
+                ],
+                "rows": [
+                  [
+                    "Structural Hazard",
+                    "Two stages need the same hardware unit at once",
+                    "IF & MEM both accessing single unified RAM",
+                    "Duplicate hardware (separate L1i & L1d caches)"
+                  ],
+                  [
+                    "Data Hazard (RAW)",
+                    "Read After Write (True dependency)",
+                    "ADD R1,R2,R3 followed by SUB R4,R1,R5",
+                    "Data Forwarding (Bypassing) + 1 stall for Load-Use"
+                  ],
+                  [
+                    "Data Hazard (WAR/WAW)",
+                    "Write After Read (Anti) / Write After Write (Output)",
+                    "Out-of-order execution writing same register",
+                    "Register Renaming (eliminates false name dependencies)"
+                  ],
+                  [
+                    "Control (Branch) Hazard",
+                    "Next PC unknown until branch condition resolves",
+                    "BEQ R1, R2, TARGET followed by wrong-path fetch",
+                    "Branch Prediction (2-bit predictor), Delayed Branch, BTB"
+                  ]
+                ]
+              },
+              "bullets": [
+                "RAW Is the Only True Dependency: `WAR` and `WAW` are 'false' (name) dependencies caused by reusing register names — Register Renaming removes them completely, whereas `RAW` requires Data Forwarding or a stall.",
+                "Load-Use Hazard Exception: Even WITH Data Forwarding, a `LOAD R1, [addr]` followed immediately by `ADD R2, R1, R3` still needs `1` stall cycle because loaded data arrives only after the `MEM` stage!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Confusing `PC` and `IR`: `PC` holds the ADDRESS of the next instruction, whereas `IR` holds the actual BINARY OPCODE/INSTRUCTION currently being decoded.",
+            "Claiming pipelining reduces single-instruction latency: Pipelining boosts THROUGHPUT (`k`× ideal), NOT individual instruction latency (which stays equal or slightly worse due to stage latches).",
+            "Forgetting `+ T_latch` when computing pipeline clock period: Always take `max(all stages) + latch_delay`, never `average(stages)`!",
+            "Assuming Forwarding eliminates ALL Data Hazards: Forwarding solves ALU-to-ALU RAW hazards with zero stalls, but a Load-Use RAW hazard still forces 1 stall cycle (unless compiler reorders an independent instruction into the slot)."
+          ],
+          "quick_recap": [
+            "Von Neumann = shared memory/bus (bottleneck); Harvard = separate instruction & data buses/caches.",
+            "RISC = fixed-length instructions, Load/Store, many registers, hardwired control, CPI ≈ 1; CISC = variable-length, microprogrammed.",
+            "`k`-stage pipeline for `n` instructions takes `k + n - 1` cycles; `T_p = max(stages) + T_latch`; ideal speedup approaches `T_np / T_p`.",
+            "3 Hazards: Structural (separate L1i/L1d), Data RAW/WAR/WAW (Forwarding, Register Renaming, Stalls), Control (Branch Prediction)."
+          ]
+        },
+        {
+          "id": "arch_cache_memory",
+          "number": 4,
+          "subject_id": 6,
+          "read_minutes": 10,
+          "priority": "Moderate",
+          "title_en": "Cache Mapping, Memory Hierarchy, DMA & Interrupt Handling",
+          "title_bn": "ক্যাশ মেমরি ম্যাপিং, মেমরি হায়ারার্কি, DMA ও ইন্টারাপ্ট",
+          "summary": "Master SRAM vs DRAM, Locality of Reference, exact Tag/Index/Offset bit-split calculations for all 3 Cache Mapping schemes, AMAT, Write policies, and DMA vs Interrupt I/O.",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Desk, Bookshelf & Main Library",
+            "text": "Think of studying at a desk. Your CPU Registers are the single formula in your active hand, L1/L2 Cache is the open textbook right on your desk (tiny capacity, instant grab), Main RAM is the bookshelf across your room (medium size, a short walk), and SSD/HDD is the university central library (huge capacity, long trip). Cache works like magic because of Locality: once you open page 42, you will re-read page 42 soon (Temporal Locality) AND flip to page 43 next (Spatial Locality)!"
+          },
+          "sections": [
+            {
+              "heading": "1. Memory Hierarchy Pyramid, Locality & SRAM vs DRAM",
+              "intro": "Memory hierarchy gives us the illusion of a memory that is simultaneously as fast as SRAM and as large/cheap as a disk by keeping hot data close to the CPU.",
+              "code": "          Fastest / Smallest / Costliest per Byte\n                        /\\\n                       /  \\   CPU Registers (~0.3 ns, < 1 KB)\n                      /----\\\n                     / L1/L2\\  Cache Memory — SRAM (1–15 ns, KB–MB)\n                    /--------\\\n                   / Main RAM \\  DRAM (50–100 ns, 8–64 GB)\n                  /------------\\\n                 / NVMe SSD/HDD \\  Secondary Storage (us–ms, TB)\n                /----------------\\\n          Slowest / Largest / Cheapest per Byte",
+              "table": {
+                "headers": [
+                  "Property",
+                  "SRAM (Static RAM)",
+                  "DRAM (Dynamic RAM)"
+                ],
+                "rows": [
+                  [
+                    "Storage Cell",
+                    "6 Transistors (flip-flop latch)",
+                    "1 Transistor + 1 Capacitor (1T1C)"
+                  ],
+                  [
+                    "Refresh Needed?",
+                    "NO (retains data while powered)",
+                    "YES (capacitor leaks -> periodic refresh)"
+                  ],
+                  [
+                    "Speed & Density",
+                    "Very fast, low density, expensive",
+                    "Slower, high density, much cheaper"
+                  ],
+                  [
+                    "Primary Role",
+                    "CPU Caches (L1, L2, L3)",
+                    "Main System Memory (DDR4 / DDR5 RAM)"
+                  ],
+                  [
+                    "Volatility",
+                    "Volatile (loses data on power off)",
+                    "Volatile (loses data on power off)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Temporal Locality (Time): If address `X` is accessed now, `X` is likely to be accessed again soon (e.g., loop counters, frequently called functions) → keep `X` in cache!",
+                "Spatial Locality (Space): If address `X` is accessed now, nearby addresses `X+1, X+2` will likely be accessed soon (e.g., array elements, sequential instructions) → fetch an entire Cache Block (Line) at once!"
+              ]
+            },
+            {
+              "heading": "2. Cache Mapping Bit-Split Formulas & Worked Numerical",
+              "intro": "Every main memory address is split by the cache controller into `[ Tag | Index | Block Offset ]`. Memorize how `Offset` and `Index` bits shrink or grow across the 3 mapping schemes!",
+              "table": {
+                "headers": [
+                  "Mapping Scheme",
+                  "Where Block Can Go",
+                  "Index Bits Formula",
+                  "Comparators & Conflict Misses"
+                ],
+                "rows": [
+                  [
+                    "Direct Mapped",
+                    "1 fixed line: (Block#) mod (#Lines)",
+                    "log2(Total Cache Lines)",
+                    "1 comparator (fastest); HIGH conflict misses"
+                  ],
+                  [
+                    "k-Way Set Associative",
+                    "Any of k lines in 1 set: (Block#) mod (#Sets)",
+                    "log2(Total Lines / k)",
+                    "k comparators in parallel; balanced sweet spot"
+                  ],
+                  [
+                    "Fully Associative",
+                    "ANY cache line anywhere in cache",
+                    "0 bits (No Index field!)",
+                    "All lines compared in parallel (CAM); ZERO conflict misses"
+                  ]
+                ]
+              },
+              "code": "WORKED NUMERICAL (Classic DU CSE / BUET / BB AD ICT Problem!):\n  Given: 32-bit byte-addressable CPU, Cache Size = 64 KB, Block (Line) Size = 64 B.\n  Find [ Tag | Index | Offset ] bits for Direct, 4-Way Set Associative & Fully Associative.\n\n  Common Preliminaries:\n    Block Offset bits = log2(64 B)             = 6 bits\n    Total Cache Lines = 64 KB / 64 B           = 65,536 / 64 = 1024 = 2^10 lines\n\n  1) Direct Mapped:\n     Index bits = log2(1024)                   = 10 bits\n     Tag bits   = 32 - 10 - 6                  = 16 bits   ==> [ 16 | 10 | 6 ]\n\n  2) 4-Way Set Associative (k = 4):\n     Number of Sets = 1024 / 4 = 256 = 2^8 sets\n     Set Index bits = log2(256)                = 8 bits\n     Tag bits       = 32 - 8 - 6               = 18 bits   ==> [ 18 | 8  | 6 ]\n\n  3) Fully Associative:\n     Index bits = 0 bits\n     Tag bits   = 32 - 0 - 6                   = 26 bits   ==> [ 26 | 0  | 6 ]",
+              "bullets": [
+                "Block Offset Never Changes: Regardless of mapping scheme, `Offset = log2(Block Size in bytes)` (here `6` bits) because it locates the byte inside a block.",
+                "Associativity Rule of Thumb: Doubling associativity (`k → 2k`) cuts the number of sets in half, moving `1` bit from `Index` into `Tag`! (Notice `10 → 8` index and `16 → 18` tag for 4-way = `2^2`)."
+              ]
+            },
+            {
+              "heading": "3. Cache Write Policies, Replacement, 3C Misses & AMAT Formula",
+              "intro": "When the CPU writes to a cached word, or suffers a cache miss, performance depends heavily on the write policy and Average Memory Access Time (AMAT).",
+              "code": "AMAT FORMULA (Average Memory Access Time):\n  AMAT = Hit_Time + (Miss_Rate * Miss_Penalty)\n  (Note: Miss_Rate = 1 - Hit_Rate)\n\nWORKED EXAMPLE:\n  L1 Cache Hit Time = 2 ns, Hit Rate = 95%, Miss Penalty = 40 ns.\n  Step 1: Miss Rate = 1 - 0.95 = 0.05 (5%)\n  Step 2: AMAT = 2 + (0.05 * 40) = 2 + 2 = 4 ns",
+              "bullets": [
+                "Write-Through Policy: Updates BOTH Cache and Main RAM on every write — always coherent and simple, but generates heavy memory bus traffic (mitigated by a Write Buffer).",
+                "Write-Back Policy: Updates ONLY the Cache and sets a `Dirty Bit = 1`; writes back to RAM ONLY when that dirty block is evicted — much faster for repeated writes!",
+                "Replacement Policies (Set/Fully Associative): `LRU` (Least Recently Used — best locality, needs tracking bits), `FIFO` (evicts oldest loaded block), `Random` (cheapest hardware). Note: Direct-mapped needs NO replacement policy (only 1 slot!).",
+                "The 3 C's of Cache Misses: Compulsory (cold-start first access), Capacity (cache too small to hold working set), Conflict (multiple blocks map to same Direct/Set slot — reduced by higher associativity)."
+              ]
+            },
+            {
+              "heading": "4. I/O Transfer Modes (Programmed, Interrupt & DMA) & Interrupts",
+              "intro": "Because disks and network cards are thousands of times slower than the CPU, transferring bulk data efficiently requires keeping the CPU off the busy-wait loop.",
+              "table": {
+                "headers": [
+                  "I/O Transfer Mode",
+                  "Who Moves Data?",
+                  "CPU Involvement",
+                  "Best Use Case"
+                ],
+                "rows": [
+                  [
+                    "Programmed I/O (Polling)",
+                    "CPU (word by word)",
+                    "100% busy-waiting checking status flag",
+                    "Tiny embedded sensors; wastes CPU on fast systems"
+                  ],
+                  [
+                    "Interrupt-Driven I/O",
+                    "CPU (word by word)",
+                    "CPU runs other tasks; interrupted per word/byte",
+                    "Low-speed devices (keyboard, mouse, UART)"
+                  ],
+                  [
+                    "DMA (Direct Memory Access)",
+                    "DMA Controller (DMAC)",
+                    "CPU ONLY sets start addr/count & handles end IRQ",
+                    "High-speed bulk blocks (SSD, NIC, GPU)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "DMA Cycle Stealing vs Burst Mode: In Cycle Stealing, the DMAC takes the system bus for 1 memory cycle at a time (CPU slows slightly); in Burst Mode, DMAC holds the bus until the whole block finishes (fastest throughput).",
+                "Maskable vs Non-Maskable Interrupts: Maskable interrupts (`INTR`) can be disabled/ignored by clearing the Interrupt Flag (`IF`); Non-Maskable Interrupts (`NMI`) can NEVER be ignored (used for power failure, hardware memory parity error).",
+                "Vectored vs Non-Vectored Interrupts: In a Vectored Interrupt, the interrupting device or fixed vector number directly supplies the ISR (Interrupt Service Routine) address via the Interrupt Vector Table (IVT) — no polling needed!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Plugging Hit Rate into the AMAT formula instead of Miss Rate: If Hit Rate is `95%`, Miss Rate is `0.05` — NEVER multiply `0.95 × Miss_Penalty`!",
+            "Forgetting that Direct-Mapped Cache does NOT use LRU/FIFO: Because every block maps to exactly ONE fixed line, there is zero choice of victim to replace.",
+            "Thinking DMA transfers data without EVER touching the CPU: The CPU still initializes the DMAC (start address, word count, read/write direction) at the beginning and receives 1 completion interrupt at the end!",
+            "Confusing `Dirty Bit` with `Valid Bit`: `Valid Bit = 0` means the cache line holds no valid data yet (e.g., after power-on/flush); `Dirty Bit = 1` (Write-Back only) means the cached block was modified and differs from RAM."
+          ],
+          "quick_recap": [
+            "SRAM (6T, fast, no refresh) = Cache; DRAM (1T+1C, dense, needs refresh) = Main RAM; Locality = Temporal (time) + Spatial (nearby).",
+            "32-bit addr, 64 KB Cache, 64 B Block → Direct `[16|10|6]`, 4-Way `[18|8|6]`, Fully Associative `[26|0|6]`.",
+            "Write-Back uses a Dirty Bit (writes RAM only on eviction); `AMAT = Hit Time + Miss Rate × Miss Penalty`.",
+            "DMA Controller moves bulk blocks directly between I/O and RAM via Cycle Stealing/Burst Mode, freeing the CPU between setup and final interrupt."
+          ]
+        },
+        {
+          "id": "arch_microprocessor",
+          "number": 5,
+          "subject_id": 6,
+          "read_minutes": 9,
+          "priority": "Moderate",
+          "title_en": "8086 Microprocessor, Addressing Modes & Basic Electronics",
+          "title_bn": "8086 মাইক্রোপ্রসেসর, অ্যাড্রেসিং মোড ও বেসিক ইলেকট্রনিক্স",
+          "summary": "Master Intel 8086 architecture (BIU/EU, 6-byte queue, 20-bit physical address calculation), CPU addressing modes, and high-yield Basic Electronics (Diodes, Rectifiers, Zener, BJT vs MOSFET).",
+          "intuition": {
+            "title": "Simple Real-World Analogy: Book Chapter + Page Number & One-Way Valve",
+            "text": "How can a 16-bit Intel 8086 processor (whose registers only reach `65,536 = 64 KB`) address a full `1 MB` (`1,048,576` bytes) of RAM? Like locating a line in a giant book using Chapter + Page! The 16-bit Segment register picks the starting chapter (`Segment × 16`), and the 16-bit Offset walks inside that 64 KB chapter. Meanwhile, in basic electronics, a PN Diode is a one-way water valve, a Zener Diode is a pressure-relief voltage regulator, and a MOSFET is an electric faucet controlled purely by voltage at its Gate!"
+          },
+          "sections": [
+            {
+              "heading": "1. Intel 8086 Architecture Specs (BIU + EU & 8085 Contrast)",
+              "intro": "The Intel 8086 (the ancestor of all modern x86 CPUs!) was Intel's landmark 16-bit microprocessor. Its internal split into two parallel units introduced basic instruction pipelining.",
+              "table": {
+                "headers": [
+                  "Specification",
+                  "Intel 8086 (16-bit)",
+                  "Intel 8085 (8-bit Contrast)"
+                ],
+                "rows": [
+                  [
+                    "Data Bus Width",
+                    "16 bits (AD0–AD15 multiplexed)",
+                    "8 bits (AD0–AD7 multiplexed)"
+                  ],
+                  [
+                    "Address Bus & Max RAM",
+                    "20 bits -> 2^20 = 1 MB RAM",
+                    "16 bits -> 2^16 = 64 KB RAM"
+                  ],
+                  [
+                    "Instruction Queue",
+                    "6-byte FIFO prefetch queue in BIU",
+                    "None (no fetch/execute overlap)"
+                  ],
+                  [
+                    "Memory Segmentation",
+                    "Yes — 4 Segments (CS, DS, SS, ES), 64 KB each",
+                    "No segmentation (flat 64 KB space)"
+                  ],
+                  [
+                    "Internal Architecture",
+                    "Split into BIU (fetch/bus) + EU (decode/exec)",
+                    "Single non-pipelined unit"
+                  ],
+                  [
+                    "Flags Register",
+                    "16-bit FLAGS (9 active: 6 status + 3 control)",
+                    "8-bit Flags (5 active: S, Z, AC, P, CY)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "BIU (Bus Interface Unit): Generates 20-bit physical addresses, manages the 4 Segment Registers (`CS, DS, SS, ES`) + `IP` (Instruction Pointer), and prefetches up to `6 bytes` into the FIFO Instruction Queue while the EU is busy.",
+                "EU (Execution Unit): Pulls instructions from the queue, decodes & executes them using the 16-bit ALU, General Registers (`AX, BX, CX, DX`), Pointer/Index Registers (`SP, BP, SI, DI`), and `FLAGS`.",
+                "8086 Nine Active Flags: 6 Status Flags (`CF, PF, AF, ZF, SF, OF`) reflect ALU results; 3 Control Flags (`TF` Trap for single-stepping, `IF` Interrupt enable, `DF` Direction for string ops) control CPU behavior."
+              ]
+            },
+            {
+              "heading": "2. 8086 20-Bit Physical Address Formula & Worked Hex Example",
+              "intro": "Every 8086 memory access pairs a 16-bit Segment Register with a 16-bit Offset (such as `CS:IP` for code, `SS:SP` for stack, `DS:SI/BX` for data) to build a 20-bit physical address.",
+              "code": "8086 PHYSICAL ADDRESS FORMULA:\n  Physical Address (20-bit) = (Segment * 16) + Offset\n                            = (Segment * 10H) + Offset\n  Shortcut: Shift Segment LEFT by 1 Hex digit (append '0' at the right), then ADD Offset!\n\nWORKED EXAMPLE:\n  Given: CS = 2400H,  IP = 1234H.  Find the 20-bit Physical Address.\n    Step 1 (Shift CS left 1 hex digit):   2400H * 10H = 24000H\n    Step 2 (Add Offset IP):               24000H + 1234H = 25234H\n\n  Overlapping Segments Proof:\n    Notice that Segment = 2500H, Offset = 0234H ALSO gives:\n    25000H + 0234H = 25234H!  (Multiple Segment:Offset pairs can map to the SAME byte!)",
+              "bullets": [
+                "Default Segment-Offset Pairs: Code uses `CS:IP`; Stack uses `SS:SP` or `SS:BP`; Data defaults to `DS:BX/SI/DI`; String destinations use `ES:DI`.",
+                "Max Segment Size & Range: Since Offset is 16-bit (`0000H` to `FFFFH`), each segment spans `64 KB` (`65,536` bytes), and segments start on 16-byte paragraph boundaries (addresses ending in `0H`)."
+              ]
+            },
+            {
+              "heading": "3. CPU Addressing Modes Cheat Sheet (How Operands Are Found)",
+              "intro": "Addressing modes specify how an instruction locates its operand — directly inside the instruction, inside a register, or by computing an Effective Address (EA) in RAM.",
+              "table": {
+                "headers": [
+                  "Addressing Mode",
+                  "8086 Example",
+                  "Effective Address / Operand",
+                  "Key Exam Use Case"
+                ],
+                "rows": [
+                  [
+                    "Immediate",
+                    "MOV AX, 1234H",
+                    "Operand (1234H) is INSIDE instruction",
+                    "Fastest; loading constants (0 RAM reads)"
+                  ],
+                  [
+                    "Register",
+                    "MOV AX, BX",
+                    "Operand is inside CPU register BX",
+                    "Fastest register-to-register ops"
+                  ],
+                  [
+                    "Direct (Absolute)",
+                    "MOV AX, [2000H]",
+                    "EA = 2000H (address given in instruction)",
+                    "Accessing static / global variables"
+                  ],
+                  [
+                    "Register Indirect",
+                    "MOV AX, [BX]",
+                    "EA = contents of register BX",
+                    "Implementing pointers (`*p` in C)"
+                  ],
+                  [
+                    "Indexed",
+                    "MOV AX, [SI + 04H]",
+                    "EA = SI + displacement (04H)",
+                    "Stepping through 1D arrays (`arr[i]`)"
+                  ],
+                  [
+                    "Base + Indexed",
+                    "MOV AX, [BX + SI]",
+                    "EA = Base (BX/BP) + Index (SI/DI)",
+                    "2D arrays & struct fields (`rec->arr[i]`)"
+                  ],
+                  [
+                    "PC-Relative",
+                    "JMP SHORT +10",
+                    "Target = PC (IP) + signed offset",
+                    "Position-independent code & loops/branches"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Zero-Memory-Reference Modes: `Immediate` and `Register` modes require ZERO extra RAM accesses after instruction fetch; `Memory Indirect` (`[[addr]]`) requires TWO extra RAM accesses!",
+                "Relocatable Code Favorite: `PC-Relative` (and `Base-Register`) addressing enables Position-Independent Code (PIC) because jumping `+10` bytes forward works no matter where the OS loads the program in RAM."
+              ]
+            },
+            {
+              "heading": "4. Basic Electronics Quick-Ref (Diodes, Rectifiers, Zener, BJT vs MOSFET)",
+              "intro": "BUET and Bangladesh Bank ICT exams regularly include 1–2 foundational electronics questions covering semiconductors, rectifiers, and transistors.",
+              "table": {
+                "headers": [
+                  "Device / Circuit",
+                  "Core Operating Principle",
+                  "Key Numbers & Exam Takeaways"
+                ],
+                "rows": [
+                  [
+                    "PN Junction Diode",
+                    "Conducts in Forward Bias (+ to P, - to N); blocks in Reverse Bias",
+                    "Knee/Barrier voltage: Silicon ≈ 0.7 V, Germanium ≈ 0.3 V"
+                  ],
+                  [
+                    "Half-Wave Rectifier",
+                    "1 diode passes only positive half-cycle of AC -> pulsating DC",
+                    "Ripple freq = f (same as input AC); max efficiency = 40.6%"
+                  ],
+                  [
+                    "Full-Wave (Center-Tap)",
+                    "2 diodes + center-tapped transformer conduct on both half-cycles",
+                    "Ripple freq = 2f; max efficiency = 81.2%; PIV = 2·Vm"
+                  ],
+                  [
+                    "Bridge Rectifier",
+                    "4 diodes in bridge (no center-tap transformer needed)",
+                    "Ripple freq = 2f; max efficiency = 81.2%; PIV = Vm (2 diodes drop)"
+                  ],
+                  [
+                    "Zener Diode",
+                    "Heavily doped diode operated safely in REVERSE Breakdown region",
+                    "Maintains constant voltage -> used as a Voltage Regulator!"
+                  ],
+                  [
+                    "BJT (NPN / PNP)",
+                    "3 terminals: Emitter (E), Base (B), Collector (C); Bipolar (e- & holes)",
+                    "CURRENT-controlled device (`Ic = beta * Ib`); lower input impedance"
+                  ],
+                  [
+                    "MOSFET (NMOS / PMOS)",
+                    "3 terminals: Source (S), Gate (G), Drain (D); Unipolar (majority only)",
+                    "VOLTAGE-controlled device (`Vgs`); ultra-high input impedance -> CMOS CPUs"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Why CMOS Dominates Modern CPUs: CMOS pairs an NMOS and a PMOS MOSFET so virtually ZERO static current flows when a gate holds a steady `0` or `1` — power is consumed mainly during `0↔1` switching!",
+                "LED vs Photodiode Bias: An LED (Light Emitting Diode) operates in FORWARD bias (electricity → light), whereas a Photodiode / Solar Cell detects light in REVERSE bias (light → current).",
+                "Bridge vs Half-Wave Ripple Frequency: If AC mains in Bangladesh is `50 Hz`, a Half-Wave Rectifier output ripples at `50 Hz`, while a Full-Wave / Bridge Rectifier ripples at `100 Hz` (`2f`) — making filtering much easier!"
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Multiplying the 8086 Segment by `10` (decimal) instead of `16` (`10H`): Always shift left by 4 binary bits (= 1 hex digit)! `2400H:1234H` is `24000H + 1234H = 25234H`, NEVER `2400*10 + 1234`.",
+            "Confusing 8086 Queue size with 8088: The Intel 8086 has a `6-byte` instruction queue (16-bit external data bus), whereas the Intel 8088 has a `4-byte` queue (8-bit external data bus).",
+            "Saying Zener Diode regulates voltage in Forward Bias: In forward bias, a Zener acts like an ordinary silicon diode (~0.7 V); voltage regulation happens strictly in REVERSE BREAKDOWN!",
+            "Mixing up BJT and MOSFET control quantities: BJT is CURRENT-controlled (Base current controls Collector current), while FET/MOSFET is VOLTAGE-controlled (Gate-Source voltage controls Drain current)."
+          ],
+          "quick_recap": [
+            "Intel 8086: 16-bit data bus, 20-bit address bus (`1 MB` RAM), BIU (`6-byte` queue) + EU (2-stage fetch/execute overlap).",
+            "8086 Physical Address = `(Segment × 16) + Offset` (`CS=2400H, IP=1234H → 25234H`); max segment size = `64 KB`.",
+            "Addressing Modes: Immediate (constant in inst), Register Indirect (`[BX]`, pointers), Indexed (`[SI+d]`, arrays), PC-Relative (relocatable branches).",
+            "Silicon diode `0.7 V`; Bridge Rectifier (4 diodes, ripple `2f`, `81.2%` eff); Zener = reverse breakdown regulator; BJT = current-controlled, MOSFET = voltage-controlled (CMOS)."
+          ]
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -2490,25 +5151,28 @@ window.BB_ICT_READING_DATA = {
       "chapters": 5
     },
     {
+      "subject_id": 3,
+      "title": "Database Management Systems",
+      "status": "available",
+      "chapters": 5
+    },
+    {
       "subject_id": 4,
       "title": "Computer Networks & Cyber Security",
       "status": "available",
       "chapters": 6
     },
     {
-      "subject_id": 3,
-      "title": "Database Management Systems",
-      "status": "coming_soon"
-    },
-    {
       "subject_id": 5,
       "title": "Operating Systems & Linux",
-      "status": "coming_soon"
+      "status": "available",
+      "chapters": 5
     },
     {
       "subject_id": 6,
       "title": "Digital Logic & Architecture",
-      "status": "coming_soon"
+      "status": "available",
+      "chapters": 5
     },
     {
       "subject_id": 7,
