@@ -15,163 +15,804 @@ window.BB_ICT_READING_DATA = {
           "id": "prog_c_basics",
           "number": 1,
           "subject_id": 1,
-          "read_minutes": 8,
-          "priority": "High Importance",
-          "title_en": "C/C++ Basics, Operators, Control Flow & Memory Layout",
+          "read_minutes": 35,
+          "priority": "Tier 1 — Must-Master (BD Govt IT Core)",
+          "title_en": "C/C++ Basics, Data Types, Operators, Control Flow & Memory Layout",
           "title_bn": "C/C++ বেসিক, ডেটা টাইপ, অপারেটর, লুপ ও মেমরি মডেল",
-          "summary": "Build rock-solid C/C++ fundamentals — master data type sizes, operator precedence, bitwise shortcuts, storage classes, and how a running program is organized in RAM.",
+          "summary": "This foundational chapter builds exam-proof mastery over the entire C/C++ execution model — from the compilation pipeline, tokens, data type ranges, and implicit type promotions to operator precedence, bitwise shortcuts, control flow traps, storage classes, and RAM segment layout. Because Bangladesh Bank AD (ICT), Combined Bank IT (AP/AME/SO-IT/Officer-IT), BPSC Assistant Programmer, and Power/Gas/BCC exams (DU CSE, BUET, MIST & BIBM patterns) routinely test 4 to 8 direct MCQs and output-tracing written questions from these exact rules, mastering this chapter guarantees fast, zero-error marks.",
           "intuition": {
-            "title": "Simple Real-World Analogy",
-            "text": "Think of a C/C++ program like a well-organized bank branch floor. Every variable is a labeled locker of fixed capacity (`char` = 1-byte coin slot, `int` = 4-byte cash box, `double` = 8-byte vault). Storage classes decide who is allowed to open that locker (scope) and whether it gets cleared when a clerk finishes a task (lifetime). Meanwhile, RAM is split into neat zones: Code (the rulebook), Global Data (the main ledger), Heap (an expandable warehouse), and Stack (each teller's active desk tray)."
+            "title": "Big-Picture Analogy: The Bank Processing Pipeline",
+            "text": "Think of a C/C++ program like a highly disciplined Bangladesh Bank clearing branch. First, your raw source file passes through a strict document desk (Preprocessor, Compiler, Assembler, Linker) before a single transaction runs — catching typos, missing stamps, or missing signatures early. Inside the vault, every variable is a labeled locker of fixed capacity (`char` = 1-byte coin slot, `int` = 4-byte cash box, `double` = 8-byte gold vault), and signed vs unsigned decides whether the locker can record overdrafts (negative numbers) or only positive balances. Storage classes act like teller access rules: who can see the locker (scope) and whether it is emptied after a shift (lifetime). Finally, RAM is organized into five clean floors: Code/Text (the rulebook), Initialized Data (the pre-filled main ledger), BSS (blank zeroed ledgers), Heap (an expandable warehouse), and Stack (each clerk's active desk tray that clears automatically when a task returns)."
           },
           "sections": [
             {
-              "heading": "1. Data Types, 32-bit vs 64-bit Sizes & Wrap-Around",
-              "intro": "Sizes in C/C++ depend on the architecture (32-bit vs 64-bit), especially for `long` and pointers. Always check whether a type is `signed` or `unsigned` before predicting overflow!",
+              "heading": "1. C/C++ Compilation Pipeline & Error Types",
+              "intro": "Before a single line of C or C++ executes on the CPU, your human-readable code passes through four build stages (plus the OS Loader at runtime). Exam questions frequently ask which stage expands `#include`, which stage generates machine code, and which stage throws `undefined reference` errors.",
+              "code": "C/C++ Build & Load Pipeline (Low-Level Step-by-Step):\n\n  Source (.c / .cpp)\n         |\n         v   [1. Preprocessor  : gcc -E]\n             - Strips comments\n             - Expands #include headers, #define macros, #ifdef\n  Expanded Source (.i / .ii)\n         |\n         v   [2. Compiler      : gcc -S]\n             - Lexical, Syntax & Semantic analysis + Optimization\n             - Translates C/C++ into architecture-specific assembly\n  Assembly Code (.s)\n         |\n         v   [3. Assembler     : gcc -c]\n             - Converts assembly mnemonics to binary object code\n  Object File (.o / .obj)\n         |\n         v   [4. Linker        : ld / gcc]\n             - Combines multiple .o files + static/dynamic libraries\n             - Resolves external function & global variable addresses\n  Executable Binary (.exe / a.out)\n         |\n         v   [5. OS Loader     : Runtime]\n             - Maps segments into RAM (Text, Data, BSS, Heap, Stack)\n             - Jumps CPU to _start -> calls main()",
+              "bullets": [
+                "Header Inclusion (#include): Physically copy-pastes the header file contents into your `.i` file before compilation. Angle brackets `<stdio.h>` search system directories; double quotes `\"my.h\"` search the current directory first.",
+                "Macro Substitution (#define): Pure blind text replacement with NO type checking and NO trailing semicolon. Classic trap: `#define SQR(x) x*x` turns `SQR(2+3)` into `2+3*2+3 = 11` (not `25`!) — always parenthesize as `((x)*(x))`.",
+                "Conditional Compilation: Directives like `#ifdef`, `#ifndef`, `#endif`, and header guards (`#pragma once` or `#ifndef FOO_H`) prevent duplicate declarations when the same header is included multiple times.",
+                "Preprocessor Ignorance: Because preprocessing runs before syntax/type checking, macros ignore variable scope and can accidentally evaluate arguments twice (e.g., `SQR(i++)` expands to `((i++)*(i++))` — Undefined Behavior!).",
+                "Static vs Dynamic Linking: Static linking (`.a`/`.lib`) copies library code directly into the executable (larger file, standalone); dynamic linking (`.so`/`.dll`) loads shared libraries at runtime (smaller file, saves RAM)."
+              ],
               "table": {
                 "headers": [
-                  "Data Type",
-                  "32-bit Size",
-                  "64-bit Size",
-                  "Signed / Unsigned Range",
-                  "printf Specifier"
+                  "Error Type",
+                  "Detected Stage",
+                  "Program Runs?",
+                  "Classic Exam Examples"
                 ],
                 "rows": [
                   [
-                    "char",
-                    "1 byte",
-                    "1 byte",
-                    "-128 to 127 / 0 to 255",
-                    "%c (%d for ASCII)"
+                    "Syntax / Compile-Time",
+                    "Compiler (.i -> .s)",
+                    "No",
+                    "Missing semicolon, unmatched brace, 08 octal literal, undeclared variable"
                   ],
                   [
-                    "short",
-                    "2 bytes",
-                    "2 bytes",
-                    "-32,768 to 32,767 / 0 to 65,535",
-                    "%hd / %hu"
+                    "Semantic / Type Error",
+                    "Compiler (.i -> .s)",
+                    "No",
+                    "Assigning string to int, wrong argument count, switch on float"
                   ],
                   [
-                    "int",
-                    "4 bytes",
-                    "4 bytes",
-                    "-2^31 to 2^31 − 1 (~±2.14B)",
-                    "%d / %u"
+                    "Linker Error",
+                    "Linker (.o -> .exe)",
+                    "No",
+                    "undefined reference to func(), missing main(), duplicate global definition"
                   ],
                   [
-                    "long",
-                    "4 bytes",
-                    "8 bytes (Linux) / 4 (Win64)",
-                    "Platform-dependent (LP64 vs LLP64)",
-                    "%ld / %lu"
+                    "Runtime Error",
+                    "Execution (CPU/OS)",
+                    "Starts, then crashes",
+                    "Division by zero, Segmentation Fault (NULL deref), Stack Overflow"
                   ],
                   [
-                    "long long",
-                    "8 bytes",
-                    "8 bytes",
-                    "-2^63 to 2^63 − 1 (~±9.22 × 10^18)",
-                    "%lld / %llu"
+                    "Logical Error",
+                    "Human / Testing",
+                    "Yes (wrong output)",
+                    "Using = instead of ==, off-by-one loop bound, wrong formula"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "2. Tokens, Identifiers, Keywords & Literal Traps",
+              "intro": "A Token is the smallest indivisible unit recognized by the compiler's lexical analyzer (lexer). Remember the Maximal Munch rule: the lexer greedily grabs the longest valid token, so `a+++b` is tokenized as `(a++) + b`, never `a + (++b)`.",
+              "table": {
+                "headers": [
+                  "C89 Keyword Group",
+                  "Count",
+                  "Exact Keywords (Total = 32)"
+                ],
+                "rows": [
+                  [
+                    "Data Types & Qualifiers",
+                    "11",
+                    "char, short, int, long, float, double, signed, unsigned, void, const, volatile"
                   ],
                   [
-                    "float / double",
-                    "4 / 8 bytes",
-                    "4 / 8 bytes",
-                    "~7 digits / ~15–17 digits (IEEE 754)",
-                    "%f / %lf"
+                    "Storage Classes",
+                    "4",
+                    "auto, register, static, extern"
                   ],
                   [
-                    "Pointer (void*)",
-                    "4 bytes",
-                    "8 bytes",
-                    "Memory address (same for int*, char*, etc.)",
-                    "%p"
+                    "Control Flow Statements",
+                    "12",
+                    "if, else, switch, case, default, for, while, do, break, continue, goto, return"
+                  ],
+                  [
+                    "User-Defined & Misc",
+                    "5",
+                    "struct, union, enum, typedef, sizeof"
                   ]
                 ]
               },
               "bullets": [
-                "Unsigned Wrap-Around (Modulo 2^n): Unsigned integers wrap cleanly like an odometer. For `unsigned char x = 255; x = x + 1;` → `x` becomes `0` (`256 mod 256`). Similarly, `unsigned char y = 0; y = y - 1;` → wraps to `255`!",
-                "Signed Overflow (Two's Complement): In 8-bit `signed char` (`-128` to `+127`), adding `1` to `127` (`01111111 + 1 = 10000000`) flips the sign bit to `-128` on two's-complement CPUs (note: signed overflow is technically Undefined Behavior in the C/C++ standard).",
-                "Integer Division Truncation: `5 / 2` gives `2`, NOT `2.5`! Cast at least one operand (`(double)5 / 2` or `5.0 / 2`) to get floating-point division.",
-                "Compile-Time `sizeof()`: `sizeof(x++)` NEVER executes `x++` — it only inspects the type of `x` at compile time, so `x` stays unchanged!"
-              ]
+                "Six C Token Types: Keywords (`int`, `while`), Identifiers (`sum`, `_val`), Constants/Literals (`42`, `0x1A`, `'A'`), String Literals (`\"BB\"`), Operators (`+`, `&&`, `<<`), and Punctuators/Separators (`;`, `,`, `{}`, `()`).",
+                "ANSI C89 Keyword Count: Exactly `32` keywords (memorize `11 + 4 + 12 + 5 = 32`!). C99 added 5 (`inline`, `restrict`, `_Bool`, `_Complex`, `_Imaginary`), C11 added 7 (e.g., `_Alignas`, `_Atomic`, `_Generic`).",
+                "Identifier Naming Rules: May contain letters (`A-Z`, `a-z`), digits (`0-9`), and underscore (`_`) only. Must start with a letter or `_` (never a digit), is case-sensitive (`Tax` != `tax`), cannot contain spaces or keywords. Note: avoid leading `_` + uppercase (`_X`) — reserved for the compiler.",
+                "Octal Literal Trap: Any integer literal starting with `0` (followed by digits `0-7`) is OCTAL (base 8)! So `010` equals decimal `8`, `012` equals `10`, and `08` or `09` causes a compile-time error because digits 8 and 9 do not exist in base 8.",
+                "Hex and Binary Literals: Prefix `0x` or `0X` means hexadecimal (base 16), so `0x1A = 1*16 + 10 = 26`. Prefix `0b` or `0B` means binary (base 2), so `0b1010 = 10` (standard in C++14 and C23, supported as a GCC extension earlier).",
+                "Char vs String Literal: `'A'` is a single character constant with ASCII value `65` (`'a' = 97`, `'0' = 48`). Crucial exam favorite: `sizeof('A')` is `4` bytes (type `int`) in C, but `1` byte (type `char`) in C++! Meanwhile, `\"A\"` is a null-terminated string (`'A'`, `'\\0'`), so `sizeof(\"A\")` is `2` bytes in both C and C++.",
+                "Common Escape Sequences: `'\\0'` (null, ASCII 0), `'\\n'` (newline, 10), `'\\t'` (horizontal tab, 9), `'\\r'` (carriage return, 13), `'\\b'` (backspace), `'\\a'` (bell), `'\\\\'` (literal backslash), `'\\\"'` (double quote), `'\\101'` (octal 101 = `'A'`), `'\\x41'` (hex 41 = `'A'`)."
+              ],
+              "code": "// Verified Literal & sizeof('A') Traps:\nint oct = 010;      // Octal: 1*8 + 0 = 8 (NOT 10!)\n// int bad = 08;    // COMPILE ERROR: invalid digit '8' in octal constant\nint hex = 0x1A;     // Hex:   1*16 + 10 = 26\nint bin = 0b1010;   // Bin:   8 + 2 = 10 (C++14 / C23)\n\n// C vs C++ size difference:\n// In C:   sizeof('A') == sizeof(int)  == 4\n// In C++: sizeof('A') == sizeof(char) == 1\n// In BOTH: sizeof(\"A\") == 2   (stores 'A' and '\\0')"
             },
             {
-              "heading": "2. Operator Precedence, ++i vs i++, Short-Circuit & Bitwise Tricks",
-              "intro": "Precedence (High → Low): `() [] -> .` > Unary (`! ~ ++ -- * & sizeof`) > `* / %` > `+ -` > `<< >>` > `< <= > >=` > `== !=` > `&` > `^` > `|` > `&&` > `||` > `?:` > `= +=` > `,` (comma).",
-              "code": "// 1) Pre-increment (++a) vs Post-increment (a++):\nint a = 5;\nint b = a++;   // Use a (5) first, THEN increment -> b = 5, a = 6\nint c = ++a;   // Increment a to 7 first, THEN use -> c = 7, a = 7\n\n// 2) Short-Circuit Evaluation (&& and ||):\nint x = 0, y = 5;\nif (x != 0 && ++y > 5) { }  // Left is FALSE -> right (++y) is SKIPPED! y stays 5\nif (x == 0 || ++y > 5) { }  // Left is TRUE  -> right (++y) is SKIPPED! y stays 5\n\n// 3) Must-Know Bitwise Tricks (verified):\n//   Left Shift  (x << k) = x * 2^k   ->  5 << 2 = 20  (0101 -> 10100)\n//   Right Shift (x >> k) = x / 2^k   -> 20 >> 2 = 5   (10100 -> 0101)\n//   Even / Odd Check: (n & 1) == 0 is Even, (n & 1) == 1 is Odd\n//   Power of 2 Check: (n > 0) && ((n & (n - 1)) == 0)\n//     Example: 8 & 7  = 1000 & 0111 = 0000 -> TRUE (8 is 2^3)\n//              6 & 5  = 0110 & 0101 = 0100 -> FALSE\n//   XOR Swap (no temp variable):  a = 5 (101), b = 3 (011)\n//     a = a ^ b;  // a = 6 (110)\n//     b = a ^ b;  // b = 5 (101)\n//     a = a ^ b;  // a = 3 (011)  -> Swapped! Also: x ^ x = 0, x ^ 0 = x",
+              "heading": "3. Data Types, Sizes, Ranges & Signed/Unsigned Overflow",
+              "intro": "The C/C++ standard specifies minimum ranges rather than fixed byte sizes (for example, `sizeof(char) <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)`). On modern 32-bit and 64-bit machines, know both LP64 (Linux/macOS 64-bit) and LLP64 (Windows 64-bit) models — `long` is the classic difference!",
+              "table": {
+                "headers": [
+                  "Data Type",
+                  "LP64 / LLP64 Size",
+                  "Exact Range (Typical 2's Complement)",
+                  "Precision / Note"
+                ],
+                "rows": [
+                  [
+                    "char (signed char)",
+                    "1 byte / 1 byte",
+                    "-128 to +127 (-2^7 to 2^7 - 1)",
+                    "Plain char signedness is impl-defined"
+                  ],
+                  [
+                    "unsigned char",
+                    "1 byte / 1 byte",
+                    "0 to 255 (0 to 2^8 - 1)",
+                    "Wraps cleanly modulo 256"
+                  ],
+                  [
+                    "short (short int)",
+                    "2 bytes / 2 bytes",
+                    "-32,768 to +32,767",
+                    "Unsigned: 0 to 65,535"
+                  ],
+                  [
+                    "int",
+                    "4 bytes / 4 bytes",
+                    "-2,147,483,648 to +2,147,483,647",
+                    "Approx +/- 2.14 x 10^9"
+                  ],
+                  [
+                    "unsigned int",
+                    "4 bytes / 4 bytes",
+                    "0 to 4,294,967,295",
+                    "UINT_MAX = 2^32 - 1 (~4.29 x 10^9)"
+                  ],
+                  [
+                    "long (long int)",
+                    "8 bytes / 4 bytes",
+                    "LP64: +/- 9.22x10^18 | LLP64: +/- 2.14x10^9",
+                    "32-bit systems: 4 bytes everywhere"
+                  ],
+                  [
+                    "long long",
+                    "8 bytes / 8 bytes",
+                    "-9.22x10^18 to +9.22x10^18",
+                    "Exact: -2^63 to 2^63 - 1"
+                  ],
+                  [
+                    "float",
+                    "4 bytes / 4 bytes",
+                    "~1.18x10^-38 to 3.4x10^38",
+                    "IEEE 754: 1 sign, 8 exp, 23 mantissa (~6-7 digits)"
+                  ],
+                  [
+                    "double",
+                    "8 bytes / 8 bytes",
+                    "~2.23x10^-308 to 1.79x10^308",
+                    "IEEE 754: 1 sign, 11 exp, 52 mantissa (~15-17 digits)"
+                  ]
+                ]
+              },
               "bullets": [
-                "Bitwise vs Logical Trap: `4 & 2` is `0` (bitwise `100 & 010 = 000`), whereas `4 && 2` is `1` (logical: non-zero AND non-zero = true)!",
-                "Bitwise Precedence Trap: `==` and `!=` have HIGHER precedence than `&`, `^`, `|`! Always write `(n & 1) == 0`, NEVER `n & 1 == 0` (which parses as `n & (1 == 0)` = `0`!).",
-                "Control Flow (`switch` & Loops): Missing `break;` inside a `switch` causes fall-through into the next `case`. A `do-while` loop is guaranteed to execute at least ONCE because the condition is tested at the end."
-              ]
+                "Compile-Time sizeof() Trap: `sizeof` is an OPERATOR, not a function! For normal types it resolves at compile time and NEVER evaluates its operand (exception: C99 VLAs). So `int x = 5; printf(\"%zu %d\", sizeof(x++), x);` prints `4 5` — `x` is NOT incremented!",
+                "Signed Char Wrap-Around: In 8-bit two's complement, `signed char c = 127;` has bits `01111111`. Adding `1` gives `10000000`, which hardware interprets as `-128` (and `-128 - 1` wraps to `127`). Note strictly: `c = c + 1` promotes to `int` and narrows (implementation-defined), whereas signed `int` overflow (`INT_MAX + 1`) is Undefined Behavior!",
+                "Unsigned Wrap-Around Rule: Unsigned overflow is 100% well-defined modulo `2^n`! For `unsigned char u = 255; u = u + 1;` wraps to `0`. For `unsigned char u = 0; u = u - 1;` wraps to `255` (`-1 mod 256`).",
+                "Float 0.7 Comparison Trap: In `float f = 0.7; if (f < 0.7)`, the condition is TRUE! Why? Because `0.7` cannot be represented exactly in binary, and unsuffixed `0.7` is a 64-bit `double` (`0.69999999999999996`). Truncated to 32-bit `float`, `f` becomes `0.69999998807907104`, which is strictly smaller! Using `0.7f` makes them equal; exact powers of 2 like `0.5` are equal in both.",
+                "Pointer Size Rule: Regardless of type (`char*`, `int*`, `double*`, `void*`), all data pointers have the exact same size on a given architecture: `4` bytes on 32-bit and `8` bytes on 64-bit systems."
+              ],
+              "code": "#include <stdio.h>\nint main() {\n    int x = 5;\n    printf(\"%zu %d\\n\", sizeof(x++), x);  // Output: 4 5 (x++ NEVER runs!)\n\n    signed char sc = 127;\n    sc = sc + 1;                          // Two's complement: -128\n    unsigned char uc = 0;\n    uc = uc - 1;                          // Modulo 256: 255\n    printf(\"%d %u\\n\", sc, uc);            // Output: -128 255\n\n    float f = 0.7;                        // 0.69999998807907104\n    if (f < 0.7)                          // 0.7 is double: 0.69999999999999996\n        printf(\"TRUE: float < double!\\n\");\n    return 0;\n}"
             },
             {
-              "heading": "3. Storage Classes Comparison Table (Frequently Tested!)",
-              "intro": "Storage classes define four properties of a variable: where it lives in memory, its default initial value, its visibility (scope), and how long it survives (lifetime).",
+              "heading": "4. Type Conversion: Implicit Promotion, Signed-Unsigned & Casting",
+              "intro": "Whenever an operator combines two operands of different types, C/C++ automatically applies Usual Arithmetic Conversions (coercion) to promote the narrower or lower-rank type to match the higher-rank type before performing the operation.",
+              "code": "Implicit Promotion Ladder (Lowest Rank  --->  Highest Rank):\n\n  bool / char / short  -->  int  -->  unsigned int  -->  long\n      -->  unsigned long  -->  long long  -->  float  -->  double  -->  long double\n\n  Rule 1 (Integer Promotion): Anything smaller than int (char, short, bool)\n          is ALWAYS promoted to int BEFORE arithmetic!\n          Example: char a = 10, b = 20;  sizeof(a + b) == sizeof(int) == 4\n\n  Rule 2 (Signed vs Unsigned Trap): Mixing signed int (-1) and unsigned int (1U)\n          promotes the signed int to unsigned int!\n          -1 becomes UINT_MAX (4294967295 on 32-bit)\n          So (-1 < 1U) evaluates to (4294967295 < 1)  ==>  0 (FALSE)!  <-- HUGE TRAP!",
+              "bullets": [
+                "Integer Division Truncation: When both operands are integers, the result is an integer truncated toward zero (since C99). Thus `5 / 2 = 2` (NOT `2.5`!) and `-5 / 2 = -2`. Make at least one operand floating-point (`5.0 / 2 = 2.5`).",
+                "Modulo Sign Rule: In C99/C++11+, the remainder `%` keeps the sign of the dividend (left operand): `-10 % 3 = -1`, `10 % -3 = 1`. Also, `%` is strictly illegal on `float` or `double` (use `fmod()` from `<math.h>`).",
+                "Explicit Casting Order: `(double)a / b` casts `a` to `double` FIRST, then promotes `b`, giving `2.5` for `a=5, b=2`. In contrast, `(double)(a / b)` does integer division `5 / 2 = 2` FIRST, then casts `2` to `2.0`!",
+                "Narrowing on Assignment: Assigning a larger type into a smaller type discards high bits or fractional parts: `int k = 3.99;` stores `3`; `int m = 300; unsigned char c = m;` stores `300 mod 256 = 44`.",
+                "C++ Named Casts: Beyond C-style `(type)expr`, C++ provides safer explicit casts: `static_cast<T>` (compile-time numeric/hierarchy casts), `const_cast<T>` (add/remove `const`), `dynamic_cast<T>` (safe runtime polymorphic downcast), and `reinterpret_cast<T>` (raw bit reinterpretation)."
+              ],
+              "table": {
+                "headers": [
+                  "Expression (a=5, b=2)",
+                  "Result Value",
+                  "Result Type",
+                  "Why?"
+                ],
+                "rows": [
+                  [
+                    "a / b",
+                    "2",
+                    "int",
+                    "Both operands are int; fraction truncated"
+                  ],
+                  [
+                    "(double)a / b",
+                    "2.5",
+                    "double",
+                    "Cast binds tighter than /; b promoted to double"
+                  ],
+                  [
+                    "(double)(a / b)",
+                    "2.0",
+                    "double",
+                    "Parentheses force integer division (2) first"
+                  ],
+                  [
+                    "-1 < 1U",
+                    "0 (FALSE)",
+                    "int",
+                    "-1 promoted to UINT_MAX (4294967295)"
+                  ],
+                  [
+                    "sizeof('A' + 'B')",
+                    "4",
+                    "size_t",
+                    "Integer promotion converts char to int"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "5. Input/Output (printf/scanf & cin/cout), Format Specifiers & Return Values",
+              "intro": "BD Govt IT exams love testing exact `printf` formatting, nested `printf` return values, and `scanf` address/whitespace pitfalls. Memorize both the specifier table and the return-value rules below — they take 2 seconds to answer when you know them cold!",
+              "table": {
+                "headers": [
+                  "Specifier",
+                  "Data Type / Meaning",
+                  "Key Exam Note"
+                ],
+                "rows": [
+                  [
+                    "%d",
+                    "signed int (decimal)",
+                    "Always reads base-10 in scanf"
+                  ],
+                  [
+                    "%i",
+                    "signed int (auto-base in scanf)",
+                    "In scanf: 010 -> 8 (octal), 0x10 -> 16 (hex)"
+                  ],
+                  [
+                    "%u",
+                    "unsigned int",
+                    "Printing -1 with %u outputs 4294967295 (32-bit)"
+                  ],
+                  [
+                    "%ld / %lld",
+                    "long / long long",
+                    "Use %lu / %llu for unsigned variants"
+                  ],
+                  [
+                    "%f / %lf",
+                    "float / double",
+                    "In scanf: %f=float*, %lf=double*. In printf: both print double"
+                  ],
+                  [
+                    "%c",
+                    "single character",
+                    "Use \" %c\" (leading space) in scanf to skip newline"
+                  ],
+                  [
+                    "%s",
+                    "C-string (char*)",
+                    "No & needed in scanf; stops at whitespace"
+                  ],
+                  [
+                    "%x / %X",
+                    "unsigned hex (a-f / A-F)",
+                    "Add # flag (%#x) to print leading 0x"
+                  ],
+                  [
+                    "%o",
+                    "unsigned octal (base 8)",
+                    "Prints 8 as 10; %#o prints 010"
+                  ],
+                  [
+                    "%p",
+                    "pointer address (void*)",
+                    "Usually printed in hexadecimal (e.g. 0x7ffc...)"
+                  ],
+                  [
+                    "%zu",
+                    "size_t (sizeof result)",
+                    "Standard C99 specifier for sizeof() output"
+                  ],
+                  [
+                    "%%",
+                    "literal % character",
+                    "Single % starts a specifier; %% prints one %"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Width and Precision: `%.2f` rounds to 2 decimals (`3.14159` -> `3.14`). `%5d` right-aligns in 5 spaces (`\"   42\"`); `%-5d` left-aligns (`\"42   \"`); `%05d` pads with zeros (`\"00042\"`). `%*d` takes the width dynamically from an extra `int` argument.",
+                "printf Return Value: Returns the TOTAL number of characters printed to stdout (or negative on error). Classic chain: `printf(\"%d\", printf(\"BB\"));` prints `BB` (returns `2`), then prints `2` -> total output `BB2`!",
+                "scanf Return Value: Returns the number of input items successfully matched and assigned (or `EOF`, typically `-1`, on end-of-file/failure). Always pass `&var` EXCEPT for arrays/strings (array name already decays to an address).",
+                "scanf Whitespace Trap: `scanf(\"%c\", &ch)` reads a leftover `'\\n'` sitting in the input buffer after a previous `scanf(\"%d\", &n)`! Put a space before `%c` (`scanf(\" %c\", &ch)`) to skip all whitespace.",
+                "C++ Fast I/O: For competitive programming and large I/O, add `ios::sync_with_stdio(false); cin.tie(nullptr);` inside `main()` (never mix `printf`/`scanf` with `cin`/`cout` after disabling sync!). Use `'\\n'` instead of `endl` because `endl` forces an expensive buffer flush."
+              ],
+              "code": "// Verified Nested printf() Output Trace:\nprintf(\"%d\", printf(\"%d\", printf(\"ICT\")));\n// Step 1: Inner printf(\"ICT\") prints \"ICT\" -> returns 3\n// Step 2: Mid   printf(\"%d\", 3) prints \"3\"  -> returns 1\n// Step 3: Outer printf(\"%d\", 1) prints \"1\"  -> returns 1\n// FINAL OUTPUT: ICT31\n\n// Width / Padding Quick Check:\nprintf(\"[%05d] [%-5d] [%.2f]\", 42, 42, 3.14159);\n// FINAL OUTPUT: [00042] [42   ] [3.14]"
+            },
+            {
+              "heading": "6. Operator Precedence, Associativity & Comma Operator",
+              "intro": "When multiple operators appear without parentheses, Precedence decides WHO goes first (binding strength), and Associativity decides direction (Left-to-Right or Right-to-Left) when operators share the same precedence level. Only 3 groups are Right-to-Left: Unary, Ternary (`?:`), and Assignment (`= += ...`)!",
+              "table": {
+                "headers": [
+                  "Level",
+                  "Category",
+                  "Operators",
+                  "Associativity"
+                ],
+                "rows": [
+                  [
+                    "1 (Highest)",
+                    "Postfix",
+                    "()  []  ->  .  a++  a--",
+                    "Left -> Right"
+                  ],
+                  [
+                    "2",
+                    "Unary",
+                    "!  ~  ++a  --a  +  -  *  &  (type)  sizeof",
+                    "Right -> Left"
+                  ],
+                  [
+                    "3",
+                    "Multiplicative",
+                    "*  /  %",
+                    "Left -> Right"
+                  ],
+                  [
+                    "4",
+                    "Additive",
+                    "+  -",
+                    "Left -> Right"
+                  ],
+                  [
+                    "5",
+                    "Bitwise Shift",
+                    "<<  >>",
+                    "Left -> Right"
+                  ],
+                  [
+                    "6",
+                    "Relational",
+                    "<  <=  >  >=",
+                    "Left -> Right"
+                  ],
+                  [
+                    "7",
+                    "Equality",
+                    "==  !=",
+                    "Left -> Right"
+                  ],
+                  [
+                    "8 - 10",
+                    "Bitwise AND / XOR / OR",
+                    "&   then   ^   then   |",
+                    "Left -> Right"
+                  ],
+                  [
+                    "11 - 12",
+                    "Logical AND / OR",
+                    "&&   then   ||",
+                    "Left -> Right"
+                  ],
+                  [
+                    "13",
+                    "Ternary Conditional",
+                    "? :",
+                    "Right -> Left"
+                  ],
+                  [
+                    "14",
+                    "Assignment",
+                    "=  +=  -=  *=  /=  %=  &=  ^=  |=  <<=  >>=",
+                    "Right -> Left"
+                  ],
+                  [
+                    "15 (Lowest)",
+                    "Comma Operator",
+                    ",  (evaluates L->R, returns rightmost value)",
+                    "Left -> Right"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Chained Equality Trap: `a == b == c` does NOT check if all three are equal! For `5 == 5 == 5`, Left-to-Right parsing gives `(5 == 5) == 5` -> `1 == 5` -> `0` (FALSE)!",
+                "Chained Relational Trap: `10 > 5 > 2` parses as `(10 > 5) > 2` -> `1 > 2` -> `0` (FALSE)! In C/C++, always write `10 > 5 && 5 > 2`.",
+                "Comma Operator Lowest Precedence: Assignment `=` beats `,`! So `x = 1, 2, 3;` parses as `(x = 1), 2, 3;` -> `x` gets `1`! Adding parentheses `x = (1, 2, 3);` forces comma evaluation L-to-R and returns the LAST value -> `x` gets `3`!",
+                "Bitwise vs Equality Trap: `==` and `!=` bind TIGHTER than `&`, `^`, `|`! So `n & 1 == 0` parses as `n & (1 == 0)` -> `n & 0` -> `0`. Always write `(n & 1) == 0`!",
+                "Equal-Precedence Left-to-Right: `10 / 5 * 2` is NOT `10 / 10 = 1`! Since `/` and `*` share Level 3 (L-to-R), it evaluates as `(10 / 5) * 2 = 4`."
+              ],
+              "code": "// Verified Precedence Expression Traces:\nint r1 = (5 == 5 == 5);    // (1 == 5) -> 0\nint r2 = (10 > 5 > 2);     // (1 > 2)  -> 0\nint r3 = 10 / 5 * 2;       // (10 / 5) * 2 -> 4\nint r4 = 6 & 1 == 0;       // 6 & (1 == 0) -> 6 & 0 -> 0\nint r5 = (6 & 1) == 0;     // 0 == 0 -> 1 (correct even check!)\nint x, y;\nx = 1, 2, 3;               // (x = 1), 2, 3  -> x = 1\ny = (1, 2, 3);             // comma returns 3 -> y = 3"
+            },
+            {
+              "heading": "7. Increment/Decrement (++i vs i++), Short-Circuit (&&, ||) & Ternary (?:)",
+              "intro": "These three constructs generate the highest number of tricky output-tracing MCQs across DU CSE, BUET, and Combined Bank exams. Understand both guaranteed evaluation rules and when the C/C++ standard explicitly declares Undefined Behavior!",
+              "bullets": [
+                "Prefix (++i) vs Postfix (i++): `++i` increments FIRST, then yields the new value. `i++` yields the old value FIRST, then increments. Also, `i++` returns a temporary value (rvalue), so `(i++) = 5;` is a compile error (in C++ `++i = 5;` is valid, but NOT in C).",
+                "Short-Circuit AND (&&): Evaluates the left operand first. If it is `0` (false), the right operand is completely SKIPPED — zero side effects! Safe guard idiom: `if (p != NULL && p->data == 5)` prevents NULL dereference.",
+                "Short-Circuit OR (||): Evaluates the left operand first. If it is non-zero (true), the right operand is completely SKIPPED! Classic trap: `if (1 || ++y)` never executes `++y`, so `y` stays unchanged.",
+                "Logical Precedence (&& over ||): `&&` binds tighter than `||`. So `1 || 0 && 0` evaluates as `1 || (0 && 0)` -> `1` (in fact, `0 && 0` is skipped entirely due to short-circuiting!).",
+                "Ternary Right-to-Left Associativity: `cond1 ? val1 : cond2 ? val2 : val3` parses as `cond1 ? val1 : (cond2 ? val2 : val3)`. Only the selected branch is evaluated (the other branch is skipped!).",
+                "Undefined Behavior (UB) Warning: Modifying the same variable more than once (or modifying and reading it unsequenced) between two sequence points — such as `i++ + ++i`, `a[i] = i++`, or `printf(\"%d %d\", i, i++)` — is UNDEFINED BEHAVIOR! Different compilers give different outputs; in exams, always select 'Undefined Behavior / Compiler Dependent' if offered."
+              ],
+              "code": "// 1) Prefix vs Postfix Trace:\nint a = 5;\nint b = a++;   // b = 5, a becomes 6\nint c = ++a;   // a becomes 7, c = 7   -> (a, b, c) = (7, 5, 7)\n\n// 2) Short-Circuit Skipping Side Effects:\nint x = 0, y = 5;\nif (x != 0 && ++y > 5) { }  // Left FALSE -> ++y SKIPPED (y stays 5)\nif (x == 0 || ++y > 5) { }  // Left TRUE  -> ++y SKIPPED (y stays 5)\n\n// 3) Nested Ternary (Right-to-Left):\nint t1 = 1 ? 2 : 0 ? 3 : 4;  // 1 ? 2 : (0 ? 3 : 4) -> 2\nint t2 = 0 ? 2 : 1 ? 3 : 4;  // 0 ? 2 : (1 ? 3 : 4) -> 3\nint t3 = 0 ? 2 : 0 ? 3 : 4;  // 0 ? 2 : (0 ? 3 : 4) -> 4\n\n// 4) NEVER rely on output of these (Undefined Behavior!):\n// int bad1 = i++ + ++i;\n// printf(\"%d %d\", i, i++);"
+            },
+            {
+              "heading": "8. Bitwise Operators & High-Yield Bit Manipulation Tricks",
+              "intro": "Bitwise operators act directly on the individual binary bits of integer operands — making them lightning-fast in hardware, networking, OS flags, and competitive coding. Remember: bitwise operators CANNOT be applied to `float` or `double`!",
+              "table": {
+                "headers": [
+                  "Operator",
+                  "Name",
+                  "Bit Rule (a, b)",
+                  "Quick Example (4-bit)"
+                ],
+                "rows": [
+                  [
+                    "&",
+                    "Bitwise AND",
+                    "1 only if both bits are 1",
+                    "5 & 3 = 0101 & 0011 = 0001 (1)"
+                  ],
+                  [
+                    "|",
+                    "Bitwise OR",
+                    "1 if at least one bit is 1",
+                    "5 | 3 = 0101 | 0011 = 0111 (7)"
+                  ],
+                  [
+                    "^",
+                    "Bitwise XOR",
+                    "1 if bits are different",
+                    "5 ^ 3 = 0101 ^ 0011 = 0110 (6)"
+                  ],
+                  [
+                    "~",
+                    "Bitwise NOT (1's comp)",
+                    "Flips every bit (0<->1)",
+                    "~x = -(x + 1) in 2's comp -> ~5 = -6"
+                  ],
+                  [
+                    "<<",
+                    "Left Shift",
+                    "Shifts bits left, fills 0 on right",
+                    "5 << 2 = 0101 << 2 = 20 (5 * 2^2)"
+                  ],
+                  [
+                    ">>",
+                    "Right Shift",
+                    "Shifts bits right, drops LSB",
+                    "20 >> 2 = 5 (20 / 2^2); -8 >> 1 = -4*"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Shift Arithmetic & UB: `x << k` multiplies by `2^k` (for non-overflowing non-negative `x`). For `>>`, unsigned types use Logical Right Shift (fills `0` from left); negative signed integers typically use Arithmetic Right Shift (preserves sign bit, implementation-defined in C/C++ before C++20). Shifting by negative `k` or `k >= bit_width` is Undefined Behavior!",
+                "Bitwise NOT Shortcut: In two's complement, `~x` ALWAYS equals `-(x + 1)`. So `~5 = -6`, `~0 = -1`, and `~(-1) = 0` — saves 30 seconds of flipping 32 bits during an MCQ exam!",
+                "Single-Bit Operations (0-indexed k): Check bit: `(n >> k) & 1`. Set bit to 1: `n | (1U << k)`. Clear bit to 0: `n & ~(1U << k)`. Toggle/flip bit: `n ^ (1U << k)`.",
+                "Lowest Set Bit Tricks: `n & (n - 1)` CLEARS the rightmost `1`-bit (e.g., `12 & 11 = 1100 & 1011 = 1000 = 8`). `n & -n` ISOLATES the rightmost `1`-bit (e.g., `12 & -12 = 0100 = 4`).",
+                "Power-of-2 Test: `n > 0 && (n & (n - 1)) == 0`. A power of 2 has exactly ONE `1`-bit in binary (e.g., `8 = 1000`, `7 = 0111`, `8 & 7 = 0`). Do NOT forget `n > 0`, otherwise `0` falsely passes!",
+                "Brian Kernighan Set-Bit Count: Loop `while (n) { n &= (n - 1); count++; }`. Each step clears one set bit, so it runs in `O(number of 1-bits)` instead of scanning all 32 bits! Example: `29` (`11101`) terminates in 4 iterations.",
+                "XOR Superpowers: Since `x ^ x = 0`, `x ^ 0 = x`, and XOR is commutative/associative: (1) Find the single unique element where all others appear twice by XOR-ing the whole array (`[4,1,2,1,2,4,9]` -> `9`). (2) Swap without temp: `a ^= b; b ^= a; a ^= b;` — warning: fails and zeroes out the value if `a` and `b` alias the SAME memory address!"
+              ],
+              "code": "// Bitwise vs Logical Trap (VERY FREQUENT!):\n//   4 & 2  = 0100 & 0010 = 0\n//   4 && 2 = true && true = 1\n\n// Manipulate k-th bit on n = 10 (binary 1010):\nint n = 10;\nint chk1 = (n >> 1) & 1;     // 1  (bit 1 is set)\nint set2 = n | (1 << 2);     // 14 (1110)\nint clr1 = n & ~(1 << 1);    // 8  (1000)\nint tgl0 = n ^ (1 << 0);     // 11 (1011)\n\n// Brian Kernighan's count set bits (n = 29 = 11101 -> count = 4):\nint t = 29, count = 0;\nwhile (t != 0) { t &= (t - 1); count++; }\n// count == 4"
+            },
+            {
+              "heading": "9. Conditional Statements (if-else, Dangling-Else & switch-case Rules)",
+              "intro": "In C and C++, any zero value (`0`, `0.0`, `'\\0'`, `NULL`) evaluates to FALSE, and ANY non-zero value (including `-1`, `-100`, `0.5`, `'0'`) evaluates to TRUE. Know the classic syntax traps in `if-else` and the strict compile-time rules of `switch-case`!",
+              "bullets": [
+                "Assignment in Condition Trap: `if (x = 5)` does NOT compare `x` with `5` — it assigns `5` to `x`, evaluates to `5` (non-zero = TRUE), and ALWAYS enters the `if` body! Defensive tip (Yoda condition): write `if (5 == x)` so accidentally typing `=` becomes a compile error.",
+                "Stray Semicolon Trap: `if (a > 10); { printf(\"Hi\"); }` has an empty statement terminated by `;`. The `{ ... }` block is completely detached from `if` and executes UNCONDITIONALLY every time!",
+                "Dangling-Else Rule: Indentation means NOTHING to the compiler! An `else` ALWAYS binds to the nearest unmatched `if` in the same block. Use `{ }` braces whenever nesting `if` inside `if`.",
+                "Floating-Point Equality Trap: `if (0.1 + 0.2 == 0.3)` is FALSE in IEEE 754 binary floating-point! Compare floats using an epsilon tolerance: `if (fabs(a - b) < 1e-9)`.",
+                "switch Expression Rule: Only integral types (`int`, `char`, `short`, `long`, `enum`, `bool`) are allowed in `switch(expr)`. Using `float`, `double`, or strings (`char*` / `std::string`) is a COMPILE ERROR!",
+                "case Label Rules: Every `case` value must be a unique compile-time integer constant (e.g., `case 1:`, `case 'A':`, `case 1+2:`). Variables (`case x:`) and duplicate values cause compile errors.",
+                "Fall-Through & default Position: Missing `break;` causes execution to fall straight into the next `case` body (ignoring its label!). `default:` is optional and can appear ANYWHERE (top, middle, or bottom) — it only jumps in if NO `case` matches, and still falls through downward unless stopped by `break;`.",
+                "continue Inside switch: Using `continue;` inside a `switch` that is NOT enclosed in a loop is a compile error (if inside a loop, `continue` skips to the next iteration of that enclosing loop)."
+              ],
+              "code": "// Dangling-Else Trap (Indentation lies!):\nint a = 0, b = 1;\nif (a == 1)\n    if (b == 1) printf(\"X\");\nelse                  // Binds to INNER 'if (b == 1)', NOT outer 'if (a == 1)'!\n    printf(\"Y\");\n// Output: (NOTHING printed because outer if (a == 1) is FALSE!)\n\n// switch fall-through with default in middle:\nint k = 5;\nswitch (k) {\n    case 1:  printf(\"A\"); break;\n    default: printf(\"D\");          // Matches k=5, NO break -> falls through!\n    case 2:  printf(\"B\");          // Runs even though k != 2!\n    case 3:  printf(\"C\"); break;   // Runs, then break exits switch\n}\n// Output: DBC"
+            },
+            {
+              "heading": "10. Loops (for, while, do-while), break, continue & Iteration Counting",
+              "intro": "Loops are split into Entry-Controlled (`for`, `while` — condition tested BEFORE body, may execute `0` times) and Exit-Controlled (`do-while` — condition tested AFTER body, guaranteed to execute at least `1` time, and MUST end with a semicolon `;`!).",
+              "bullets": [
+                "for-Loop Semicolon Trap: `for (i = 0; i < 5; i++);` has an empty body. The loop runs silently until `i == 5` breaks the condition, and any statement after `;` executes only ONCE with `i == 5`!",
+                "continue Difference (for vs while): In a `for` loop, `continue` jumps to the UPDATE expression (`i++`) and then checks the condition. In a `while` / `do-while` loop, `continue` jumps straight to the CONDITION — if your increment sits AFTER `continue`, you get an INFINITE LOOP!",
+                "break Scope: `break` terminates ONLY the innermost enclosing loop or `switch`, never an outer loop. To break out of nested loops cleanly, use a boolean flag (or return from a helper function / `goto` in C).",
+                "Infinite Loop Forms: Standard idioms are `for (;;)` (middle empty condition defaults to true!) and `while (1)`. Watch out for the accidental unsigned infinite loop: `for (unsigned int i = 5; i >= 0; i--)` NEVER ends because after `0`, `i--` wraps to `UINT_MAX >= 0`!",
+                "Nested Loop Order: Outer loop runs `n` times; inner loop runs fully for each outer step. Keep independent checks inside the inner loop when counting exact executions."
+              ],
+              "table": {
+                "headers": [
+                  "Loop Pattern",
+                  "Exact Iteration Count (n >= 1)",
+                  "Time Complexity",
+                  "Worked Example (n = 16)"
+                ],
+                "rows": [
+                  [
+                    "for (i = 0; i < n; i++)",
+                    "n",
+                    "O(n)",
+                    "16 iterations (0..15)"
+                  ],
+                  [
+                    "for (i = 0; i < n; i += k)",
+                    "ceil(n / k)",
+                    "O(n / k) = O(n)",
+                    "k=3, n=10 -> 4 (0,3,6,9)"
+                  ],
+                  [
+                    "for (i = n; i > 0; i /= 2)",
+                    "floor(log2(n)) + 1",
+                    "O(log n)",
+                    "5 (16, 8, 4, 2, 1)"
+                  ],
+                  [
+                    "for (i = 1; i <= n; i *= 2)",
+                    "floor(log2(n)) + 1",
+                    "O(log n)",
+                    "5 (1, 2, 4, 8, 16)"
+                  ],
+                  [
+                    "for i=0..n-1: for j=i+1..n-1",
+                    "n * (n - 1) / 2",
+                    "O(n^2)",
+                    "16 * 15 / 2 = 120"
+                  ],
+                  [
+                    "for i=0..n-1: for j=0..m-1",
+                    "n * m",
+                    "O(n * m)",
+                    "n=4, m=5 -> 20"
+                  ]
+                ]
+              },
+              "code": "// Classic continue Infinite Loop Trap in while:\nint i = 0;\nwhile (i < 5) {\n    if (i == 2) continue;   // JUMPS straight to (i < 5) skipping i++!\n    printf(\"%d \", i);\n    i++;                    // Never reached once i == 2 -> INFINITE LOOP!\n}\n// Prints: 0 1  then hangs forever!"
+            },
+            {
+              "heading": "11. Scope, Lifetime, Linkage & Storage Classes (auto, static, extern, register)",
+              "intro": "Storage classes define five properties: WHERE a variable lives in RAM, its DEFAULT initial value, WHERE it is visible (Scope), HOW LONG it survives (Lifetime), and whether other `.c`/`.cpp` files can see it (Linkage). This table appears almost every year in BB AD ICT and BPSC AP exams!",
               "table": {
                 "headers": [
                   "Storage Class",
-                  "Memory Location",
+                  "Memory",
                   "Default Value",
                   "Scope",
-                  "Lifetime"
+                  "Lifetime",
+                  "Linkage"
                 ],
                 "rows": [
                   [
                     "auto (default local)",
                     "Stack",
                     "Garbage",
-                    "Local to block {}",
-                    "Until control exits block"
-                  ],
-                  [
-                    "static (local)",
-                    "Data / BSS segment",
-                    "0",
-                    "Local to block {}",
-                    "Entire program run (retains value!)"
-                  ],
-                  [
-                    "static (global)",
-                    "Data / BSS segment",
-                    "0",
-                    "Current file only (internal linkage)",
-                    "Entire program run"
-                  ],
-                  [
-                    "extern",
-                    "Data / BSS segment",
-                    "0",
-                    "Global across multiple files",
-                    "Entire program run"
+                    "Block {}",
+                    "Until block exits",
+                    "None"
                   ],
                   [
                     "register",
-                    "CPU Register (hint)",
+                    "CPU Reg (hint)",
                     "Garbage",
-                    "Local to block {}",
-                    "Until control exits block"
+                    "Block {}",
+                    "Until block exits",
+                    "None"
+                  ],
+                  [
+                    "static (local)",
+                    "Data / BSS",
+                    "0",
+                    "Block {}",
+                    "Entire program run",
+                    "None"
+                  ],
+                  [
+                    "static (global)",
+                    "Data / BSS",
+                    "0",
+                    "Current file only",
+                    "Entire program run",
+                    "Internal"
+                  ],
+                  [
+                    "extern (global)",
+                    "Data / BSS",
+                    "0",
+                    "All project files",
+                    "Entire program run",
+                    "External"
                   ]
                 ]
-              }
+              },
+              "bullets": [
+                "static Local Variable: Initialized to `0` (or a constant expression in C) EXACTLY ONCE — NOT every time the function runs! It preserves its modified value across calls while staying invisible outside its block.",
+                "static Global Variable & Function: Restricts visibility to the current source file (Internal Linkage). Prevents name clashes when linking multiple `.c` files together — crucial for modular software.",
+                "extern Declaration vs Definition: `extern int g;` is a DECLARATION (tells the compiler `g` exists elsewhere, allocates NO memory). `int g = 10;` is a DEFINITION (allocates RAM). Note: writing `extern int g = 10;` at global scope turns it back into a definition!",
+                "register Rules: Hints the compiler to store a frequently used variable in a CPU register. In C, taking its address (`&r`) is a COMPILE ERROR because CPU registers have no RAM address! Note: in C++11 `register` was deprecated and in C++17 it was removed as a storage class specifier.",
+                "const Qualifier (Read-Only): Prevents modification through that name. Quick pointer rule: `const int *p` means pointer to constant data (can't do `*p = 5`, CAN do `p++`), while `int *const p` means constant pointer to mutable data (CAN do `*p = 5`, can't do `p++`).",
+                "volatile Qualifier: Tells the compiler 'DO NOT optimize away or cache this variable in a CPU register — its value can change unexpectedly outside program flow!' Essential for memory-mapped hardware registers, Interrupt Service Routines (ISRs), and signal handlers (`sig_atomic_t`).",
+                "Scope Shadowing: A local variable with the same name hides (shadows) an outer or global variable inside its block. In C++, use the scope resolution operator `::g` to reach the shadowed global variable."
+              ],
+              "code": "#include <stdio.h>\nint counter() {\n    static int count = 0;   // Lives in BSS/Data; initialized ONCE!\n    count++;\n    return count;\n}\nint main() {\n    int a = counter(), b = counter(), c = counter();\n    printf(\"%d %d %d\\n\", a, b, c);\n    // Output: 1 2 3   (if count were 'auto', it would print 1 1 1!)\n    return 0;\n}"
             },
             {
-              "heading": "4. Program Memory Layout in RAM (ASCII Diagram)",
-              "intro": "When the OS loads a compiled C/C++ program into RAM, its virtual address space is divided into 5 classic segments from low address to high address:",
-              "code": "High Memory Address (e.g., 0x7FFFFFFF)\n+-----------------------------------------------------+\n|  STACK  (grows DOWNWARD ↓)                          |\n|  Local variables, function params, return addresses |\n+-----------------------------------------------------+\n|           ↓         (Free RAM)          ↑           |\n+-----------------------------------------------------+\n|  HEAP   (grows UPWARD ↑)                            |\n|  Dynamic memory: malloc(), calloc(), realloc(), new |\n+-----------------------------------------------------+\n|  BSS Segment (Block Started by Symbol)              |\n|  Uninitialized global & static variables (auto = 0) |\n+-----------------------------------------------------+\n|  Initialized Data Segment                           |\n|  Initialized global & static vars (e.g. int g = 9;) |\n+-----------------------------------------------------+\n|  TEXT / CODE Segment (Read-Only)                    |\n|  Compiled machine instructions & string literals    |\n+-----------------------------------------------------+\nLow Memory Address (e.g., 0x00400000)"
+              "heading": "12. C/C++ Program Memory Layout (Text, Data, BSS, Heap & Stack)",
+              "intro": "When the OS Loader starts an executable, it allocates a neat virtual address space split into 5 classic segments. Memorize the exact Low-to-High order (`Text -> Data -> BSS -> Heap -> Stack`) and which direction Heap and Stack grow — this is a top BUET & BB AD ICT written/MCQ question!",
+              "code": "High Virtual Address (e.g., 0xFFFF / 0x7FFFFFFF)\n+--------------------------------------------------------------+\n|  STACK Segment  (grows DOWNWARD toward low addresses)   |    |\n|  - Local (auto) variables, function params, return addrs|    v\n|  - Managed automatically (LIFO frames on call/return)   |\n+--------------------------------------------------------------+\n|                v     Free Virtual Memory     ^               |\n+--------------------------------------------------------------+\n|  HEAP Segment   (grows UPWARD toward high addresses)    |    ^\n|  - Dynamic memory: malloc(), calloc(), realloc(), new   |    |\n|  - Managed manually (must free() / delete to avoid leak)|\n+--------------------------------------------------------------+\n|  BSS Segment  (Block Started by Symbol)                      |\n|  - Uninitialized / zero-init global & static variables       |\n|  - Saves disk space: executable stores size, not actual 0s   |\n+--------------------------------------------------------------+\n|  Initialized Data Segment  (.data)                           |\n|  - Non-zero initialized global & static variables            |\n+--------------------------------------------------------------+\n|  TEXT / CODE Segment  (.text + .rodata, Read-Only!)          |\n|  - Compiled CPU machine instructions & string literals       |\n+--------------------------------------------------------------+\nLow Virtual Address (e.g., 0x0000 / 0x00400000)",
+              "table": {
+                "headers": [
+                  "Code Construct Example",
+                  "Memory Segment",
+                  "Access / Lifetime"
+                ],
+                "rows": [
+                  [
+                    "Compiled functions (main, foo)",
+                    "Text / Code (Read-Only)",
+                    "Shared across processes; entire run"
+                  ],
+                  [
+                    "char *s = \"BB\"; (literal \"BB\")",
+                    "Text / Rodata (Read-Only)",
+                    "Modifying s[0] causes Segfault!"
+                  ],
+                  [
+                    "int g = 5;  /  static int s = 7;",
+                    "Initialized Data (.data)",
+                    "Read-Write; entire program run"
+                  ],
+                  [
+                    "int g;  /  static int s;",
+                    "BSS (auto zero-initialized)",
+                    "Read-Write; entire program run"
+                  ],
+                  [
+                    "malloc(40)  /  new int[10]",
+                    "Heap (dynamic)",
+                    "Read-Write; until free() / delete"
+                  ],
+                  [
+                    "Local int x;  /  func params",
+                    "Stack (LIFO frame)",
+                    "Read-Write; until function returns"
+                  ],
+                  [
+                    "char *s = \"BB\"; (pointer s itself)",
+                    "Stack (if local) / Data (if global)",
+                    "s holds address pointing to Rodata"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Stack Overflow: Occurs when the Stack runs out of space — most commonly from infinite recursion (missing base case) or declaring massive local arrays like `int arr[10000000];` inside a function.",
+                "Memory Leak: Occurs on the Heap when you allocate via `malloc()`/`new` and lose the pointer without calling `free()`/`delete`. Memory remains locked until the process terminates.",
+                "Segmentation Fault (SIGSEGV): OS kills the program when it touches invalid or protected memory — e.g., dereferencing a `NULL` or dangling pointer, writing to a read-only string literal in Text/Rodata, or extreme out-of-bounds access.",
+                "Dangling Pointer & Buffer Overflow: A dangling pointer still points to freed Heap RAM (fix: set `p = NULL;` after `free(p)`). A buffer overflow writes past array bounds, corrupting adjacent Stack frames or return addresses (classic security exploit!).",
+                "Why BSS Saves Disk Space: If you declare `int big[1000000];` globally (uninitialized), it lives in BSS — the `.exe` file only records 'reserve 4 MB of zeros' rather than storing 4 MB of zero bytes on disk!"
+              ]
+            },
+            {
+              "heading": "13. C vs C++ Key Differences for BD Govt IT Exams",
+              "intro": "C++ is largely backward-compatible with C, yet exams frequently ask 'Which feature exists in C++ but NOT in C?' or test subtle behavioral differences between compiling the exact same snippet as `.c` vs `.cpp`.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "C (Procedural)",
+                  "C++ (Multi-Paradigm / OOP)"
+                ],
+                "rows": [
+                  [
+                    "Programming Paradigm",
+                    "Procedural (top-down)",
+                    "Procedural + OOP + Generic (templates)"
+                  ],
+                  [
+                    "struct Capabilities",
+                    "Data only (no member funcs); all public",
+                    "Supports methods/ctors; default access: public"
+                  ],
+                  [
+                    "class Keyword",
+                    "Does not exist",
+                    "Exists; default member access is private"
+                  ],
+                  [
+                    "Boolean Type",
+                    "_Bool (C99) or <stdbool.h> bool",
+                    "Built-in keyword: bool (true/false, 1 byte)"
+                  ],
+                  [
+                    "References (&)",
+                    "Not supported (use pointers only)",
+                    "Supported (int &ref = x; alias, non-null)"
+                  ],
+                  [
+                    "Dynamic Memory",
+                    "malloc() / calloc() / free() (functions)",
+                    "new / delete (operators; call ctor/dtor!)"
+                  ],
+                  [
+                    "Function/Op Overloading",
+                    "Not supported (unique names required)",
+                    "Fully supported (via name mangling)"
+                  ],
+                  [
+                    "Default Arguments",
+                    "Not supported",
+                    "Supported (must be trailing parameters)"
+                  ],
+                  [
+                    "Null Pointer Constant",
+                    "NULL (usually (void*)0 or 0)",
+                    "nullptr (C++11, strongly typed null ptr)"
+                  ],
+                  [
+                    "Namespaces & Strings",
+                    "No namespaces; null-terminated char[]",
+                    "namespace std; built-in std::string"
+                  ],
+                  [
+                    "Standard I/O",
+                    "printf() / scanf() (<stdio.h>)",
+                    "cout / cin streams (<iostream>, type-safe)"
+                  ],
+                  [
+                    "Exception Handling",
+                    "Not built-in (return codes / errno)",
+                    "try / catch / throw built into language"
+                  ],
+                  [
+                    "Empty Params void f()",
+                    "Unspecified params (before C23)",
+                    "Strictly zero parameters (same as f(void))"
+                  ],
+                  [
+                    "Size of char literal 'A'",
+                    "sizeof('A') == sizeof(int) (4 bytes)",
+                    "sizeof('A') == sizeof(char) (1 byte)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "malloc vs new Quick Trap: `malloc` only allocates raw bytes (does NOT call constructors) and returns `NULL` on failure. `new` allocates AND calls the constructor, is type-safe (no cast needed), and throws `std::bad_alloc` on failure.",
+                "Reference vs Pointer: A C++ reference (`int &r = x;`) must be initialized at declaration, cannot be reseated to another variable, and has no separate NULL state — ideal for clean pass-by-reference.",
+                "C23 Modern Note: In C23, `void f()` finally means zero parameters (matching C++), and `true`/`false`/`bool`/`nullptr` become keywords — though most BD Govt IT exams still follow C89/C99 conventions!"
+              ]
+            },
+            {
+              "heading": "14. BD Govt IT Exam Output-Tracing Drill (10 Classic Exam Patterns, Fully Traced)",
+              "intro": "Practice these 10 verified mini-snippets — each one represents a real recurring pattern from Bangladesh Bank AD (ICT), Combined Bank IT, BPSC Assistant Programmer, and BUET/DU CSE exams. Cover the Output comment and trace every step yourself first!",
+              "code": "// [Pattern 1] Octal & Hex Literal Addition\nint a = 010 + 0x10;\nprintf(\"%d\", a);\n// Trace: 010 (octal) = 8;  0x10 (hex) = 16;  8 + 16 = 24.\n// OUTPUT: 24\n\n// [Pattern 2] Nested printf() Return Value\nprintf(\"%d\", printf(\"BB\"));\n// Trace: Inner prints \"BB\" (2 chars) and returns 2. Outer prints 2.\n// OUTPUT: BB2\n\n// [Pattern 3] Short-Circuit && and || Side Effect\nint p = 0, q = 1, r = 5;\nif ((p && ++r > 0) || (q && (r += 10) > 0)) { }\nprintf(\"%d\", r);\n// Trace: p is 0 -> ++r SKIPPED (r=5). q is 1 -> r+=10 runs (r=15).\n// OUTPUT: 15\n\n// [Pattern 4] Bitwise NOT, XOR & Left Shift\nprintf(\"%d %d %d\", ~5, 5 ^ 3, 1 << 3);\n// Trace: ~5 = -(5+1) = -6;  5^3 = 0101^0011 = 0110 = 6;  1<<3 = 8.\n// OUTPUT: -6 6 8\n\n// [Pattern 5] switch Fall-Through with default in Middle\nint k = 5;\nswitch (k) {\n    case 1:  printf(\"A\"); break;\n    default: printf(\"D\");\n    case 2:  printf(\"B\");\n    case 3:  printf(\"C\"); break;\n}\n// Trace: k=5 matches default -> prints D, no break -> falls into B, C -> stops.\n// OUTPUT: DBC",
+              "bullets": [
+                "Pattern 6 (for-loop semicolon): `int i; for (i = 0; i < 5; i++); printf(\"%d\", i);` -> Empty loop finishes when `i` reaches `5`. OUTPUT: `5`.",
+                "Pattern 7 (static local retention): `int f() { static int s = 1; s += 2; return s; }` called 3 times in `printf(\"%d %d %d\", f(), f(), f());` (assuming sequential calls `x=f(); y=f(); z=f();`) -> `s` persists across calls: `3`, `5`, `7`. Note: avoid relying on argument evaluation order inside one `printf` in real code!",
+                "Pattern 8 (8-bit overflow wrap): `signed char sc = 127; sc += 1; unsigned char uc = 0; uc -= 1; printf(\"%d %u\", sc, uc);` -> Two's complement `127+1` wraps to `-128` (narrowing impl-defined; standard hardware result); unsigned `0-1` wraps mod 256 to `255`. OUTPUT: `-128 255`.",
+                "Pattern 9 (comma operator precedence): `int x, y; x = 2, 5, 9; y = (2, 5, 9); printf(\"%d %d\", x, y);` -> `=` binds tighter than `,`, so `(x = 2), 5, 9` sets `x = 2`. Parentheses return the rightmost operand, so `y = 9`. OUTPUT: `2 9`.",
+                "Pattern 10 (signed-unsigned & sizeof): `int x = 5; printf(\"%d %zu %d\", -1 < 1U, sizeof(x++), x);` -> `-1` converts to `UINT_MAX` so `-1 < 1U` is `0` (FALSE); `sizeof(x++)` is compile-time `4` and never executes `x++`, so `x` stays `5`. OUTPUT: `0 4 5`."
+              ]
             }
           ],
           "exam_traps": [
-            "All pointer types (`char*`, `int*`, `double*`) have the EXACT same size on a given machine: 4 bytes on 32-bit systems and 8 bytes on 64-bit systems.",
-            "In C, you CANNOT take the address (`&r`) of a `register` variable because CPU registers do not have RAM addresses.",
-            "`sizeof(a++)` evaluates at compile time and NEVER increments `a`; similarly, the right side of `0 && ++b` or `1 || ++b` is never executed.",
-            "Uninitialized local (`auto`) variables hold garbage values, while uninitialized `global` and `static` variables are automatically initialized to `0` in the BSS segment."
+            "Octal Trap: Leading zero `010` is octal `8` (NOT `10`), and `08` / `09` is a compile-time error because octal digits are only `0` to `7`.",
+            "Signed-Unsigned Trap: `-1 < 1U` evaluates to `0` (FALSE) because `-1` is implicitly promoted to `UINT_MAX` (`4294967295` on 32-bit).",
+            "Compile-Time sizeof(): `sizeof(x++)` NEVER executes `x++` — it only inspects the expression type at compile time, leaving `x` unchanged.",
+            "Bitwise Precedence Trap: `==` binds tighter than `&`, `^`, `|`, so always write `(n & 1) == 0`, NEVER `n & 1 == 0` (which parses as `n & 0 = 0`).",
+            "Float Comparison Trap: `float f = 0.7; if (f < 0.7)` is TRUE because `0.7` is a higher-precision `double` (`0.69999999999999996`) while `float(0.7)` truncates to `0.69999998807907104`.",
+            "Chained Comparison Trap: `10 > 5 > 2` and `5 == 5 == 5` both evaluate to `0` (FALSE) because relational/equality operators associate Left-to-Right (`1 > 2` and `1 == 5`).",
+            "Comma & Assignment Trap: `x = 1, 2, 3;` assigns `1` (because `=` beats `,`), whereas `x = (1, 2, 3);` assigns `3` (comma returns the rightmost value).",
+            "Undefined Behavior Alert: Never guess outputs for unsequenced modifications like `i++ + ++i`, `a[i] = i++`, or `printf(\"%d %d\", i, i++)` — they are Undefined Behavior!",
+            "Address of register Variable: In C, taking `&r` of a `register` variable is a compile error, and modifying a string literal pointed to by `char *s = \"BB\";` causes a Segmentation Fault (Text/Rodata is read-only!)."
           ],
           "quick_recap": [
-            "Pre-increment `++i` updates first then returns; Post-increment `i++` returns old value then updates.",
-            "Power-of-2 check: `n > 0 && (n & (n - 1)) == 0`; `x << k` multiplies by `2^k`; XOR cancels pairs (`a ^ a = 0`).",
-            "Always wrap bitwise checks in parentheses: `(n & 1) == 0`, because `==` binds tighter than `&`.",
-            "RAM Layout (Low → High): Text/Code → Initialized Data → BSS → Heap ↑ ... ↓ Stack."
+            "Pipeline: Source (.c/.cpp) -> Preprocessor (.i) -> Compiler (.s) -> Assembler (.o) -> Linker (.exe) -> Loader (RAM).",
+            "C89 Keywords: Exactly 32 (`11` types/qualifiers + `4` storage + `12` control + `5` user-defined/misc); `sizeof('A')` is `4` in C, `1` in C++.",
+            "Overflow Rules: Unsigned wraps cleanly mod `2^n` (`0 - 1 = 255` for 8-bit); signed `127 + 1` flips to `-128` in two's complement.",
+            "Type Promotion: `char`/`short` promote to `int` first; cast `(double)a / b` (NOT `(double)(a / b)`) to prevent integer truncation.",
+            "I/O Return Values: `printf` returns characters printed (`printf(\"%d\", printf(\"BB\"))` -> `BB2`); `scanf` returns items matched.",
+            "Right-to-Left Precedence: Only 3 groups — Unary, Ternary (`?:`), and Assignment (`=`). Everything else is Left-to-Right!",
+            "Bitwise Toolkit: `~x = -(x + 1)`, power-of-2 `n > 0 && (n & (n - 1)) == 0`, set-bit count `n &= (n - 1)`, XOR cancels pairs (`x ^ x = 0`).",
+            "Control Flow: `switch` takes integral/char/enum constants only; `default` can sit anywhere; `do-while` runs at least once; `for(...);` runs empty.",
+            "RAM Layout (Low -> High): Text/Code (RO) -> Initialized Data -> BSS (zero-init) -> Heap (grows UP) ... Stack (grows DOWN)."
           ]
         },
         {
