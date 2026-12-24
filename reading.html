@@ -444,9 +444,49 @@
     .callout-trap .callout-title { color: var(--trap-title); }
     .callout-recap .callout-title { color: var(--recap-title); }
 
-    .section-block { margin: 24px 0; }
+    .section-block { margin: 24px 0; scroll-margin-top: 16px; }
     .section-block h3 { margin: 0 0 8px; font-size: 1.15em; font-weight: 800; color: var(--text); line-height: 1.35; }
     .section-intro { margin: 0 0 10px; }
+
+    .in-chapter-toc {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 22px;
+    }
+
+    .in-chapter-toc summary {
+      cursor: pointer;
+      font-size: 0.86em;
+      font-weight: 800;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .in-chapter-toc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 14px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .in-chapter-toc-links a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 0.84em;
+      line-height: 1.35;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .in-chapter-toc-links a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
 
     ul.clean-list { margin: 6px 0 0; padding-left: 20px; }
     ul.clean-list li { margin-bottom: 8px; }
@@ -986,9 +1026,29 @@
           articleInner.appendChild(box);
         }
 
-        for (const sec of (ch.sections || [])) {
+        if (Array.isArray(ch.sections) && ch.sections.length >= 6) {
+          const details = document.createElement("details");
+          details.className = "in-chapter-toc no-print";
+          details.open = true;
+          const summary = document.createElement("summary");
+          summary.textContent = `🧭 Quick Jump Outline (${ch.sections.length} Sections • ~${ch.read_minutes} min)`;
+          details.appendChild(summary);
+          const linksWrap = document.createElement("div");
+          linksWrap.className = "in-chapter-toc-links";
+          ch.sections.forEach((sec, sIdx) => {
+            const a = document.createElement("a");
+            a.href = "#sec-" + sIdx;
+            a.textContent = sec.heading;
+            linksWrap.appendChild(a);
+          });
+          details.appendChild(linksWrap);
+          articleInner.appendChild(details);
+        }
+
+        (ch.sections || []).forEach((sec, sIdx) => {
           const secEl = document.createElement("section");
           secEl.className = "section-block";
+          secEl.id = "sec-" + sIdx;
 
           const h3 = document.createElement("h3");
           h3.textContent = sec.heading;
@@ -1061,7 +1121,7 @@
           }
 
           articleInner.appendChild(secEl);
-        }
+        });
 
         if (Array.isArray(ch.exam_traps) && ch.exam_traps.length) {
           const box = document.createElement("div");
