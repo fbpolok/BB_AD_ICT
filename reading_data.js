@@ -1,8 +1,8 @@
 window.BB_ICT_READING_DATA = {
   "metadata": {
     "title": "Topic-Wise Reading Material — Bangladesh Bank AD (ICT)",
-    "total_subjects_live": 6,
-    "total_chapters_live": 31
+    "total_subjects_live": 8,
+    "total_chapters_live": 40
   },
   "subjects": [
     {
@@ -7076,6 +7076,1822 @@ window.BB_ICT_READING_DATA = {
           ]
         }
       ]
+    },
+    {
+      "subject_id": 7,
+      "title_en": "Software Engineering, Web & Emerging Tech",
+      "title_bn": "সফটওয়্যার ইঞ্জিনিয়ারিং, ওয়েব ও আধুনিক প্রযুক্তি",
+      "short_label": "SE, Web & Cloud",
+      "chapters": [
+        {
+          "id": "se_sdlc_agile",
+          "number": 1,
+          "subject_id": 7,
+          "read_minutes": 11,
+          "priority": "High Importance",
+          "title_en": "SDLC Models (Waterfall, Agile, Scrum, DevOps) & Requirements",
+          "title_bn": "SDLC মডেল (Waterfall, Agile, Scrum, DevOps) ও রিকোয়ারমেন্ট ইঞ্জিনিয়ারিং",
+          "summary": "This chapter covers the core Software Engineering pillars tested in Bangladesh Bank AD (ICT), Combined Bank IT, and BPSC AP exams: classical and modern SDLC models, the Agile Manifesto and Scrum ceremonies, CI/CD and DevOps pipelines, Functional vs Non-Functional Requirements with IEEE 830 SRS quality attributes, and COCOMO Basic effort estimation with worked calculations.",
+          "intuition": {
+            "title": "Big-Picture Analogy: Building a Central Bank Branch",
+            "text": "Think of building a core banking app like constructing a new Bangladesh Bank branch. Waterfall is locking the entire blueprint on day one before laying a single brick — ideal when rules are fixed (like vault thickness), disastrous when requirements change halfway. Spiral acts like a cautious engineer checking structural risks before every new floor. Agile and Scrum build one working counter at a time every 2 weeks (`Sprint`) so branch managers can test and give feedback early. DevOps adds an automated conveyor belt (`CI/CD`) that inspects, tests, and opens each updated counter smoothly with zero downtime. Finally, `SRS` is the signed legal contract stating what the branch must do (Functional) and how fast and secure it must be (Non-Functional), while `COCOMO` estimates how many workers and months the project will take."
+          },
+          "sections": [
+            {
+              "heading": "1. Classical & Modern SDLC Models Comparison",
+              "intro": "Every exam tests which SDLC model fits a given scenario. Memorize the keyword trigger for each model: Waterfall = fixed requirements, Spiral = risk-driven, V-Model = verification paired with validation (safety-critical), Incremental = phased delivery, Agile = rapidly changing requirements with frequent feedback.",
+              "table": {
+                "headers": [
+                  "Model",
+                  "Core Nature",
+                  "Risk Handling",
+                  "Best Used When",
+                  "Key Weakness"
+                ],
+                "rows": [
+                  [
+                    "Waterfall",
+                    "Linear, sequential phases (no easy backtrack)",
+                    "Very poor (risks caught late)",
+                    "Stable, well-understood, fixed requirements",
+                    "Late working software; costly late changes"
+                  ],
+                  [
+                    "Incremental",
+                    "Builds & delivers system in working modules",
+                    "Moderate (core modules first)",
+                    "Partial system needed early; clear core features",
+                    "Needs solid upfront architecture design"
+                  ],
+                  [
+                    "Spiral (Boehm)",
+                    "Iterative + explicit risk analysis each loop",
+                    "Excellent (risk-driven model!)",
+                    "Large, expensive, high-risk mission-critical apps",
+                    "Costly; requires risk assessment expertise"
+                  ],
+                  [
+                    "V-Model",
+                    "Each dev phase paired with a testing phase",
+                    "Good (early test planning)",
+                    "Strict reliability (banking core, medical, avionics)",
+                    "Rigid like Waterfall; dislikes changing specs"
+                  ],
+                  [
+                    "Agile",
+                    "Short time-boxed iterations & customer feedback",
+                    "High (continuous adaptation)",
+                    "Dynamic, evolving requirements; rapid time-to-market",
+                    "Less upfront docs; hard to fix total budget/scope"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Spiral 4 Quadrants: Each loop follows `Objectives -> Risk Analysis -> Engineering/Development -> Review & Next-Phase Planning`. Whenever an MCQ asks which model is risk-driven, the answer is always `Spiral`.",
+                "V-Model Pairing: `Requirements <-> Acceptance Testing`, `System Design <-> System Testing`, `HLD (Architecture) <-> Integration Testing`, `LLD (Module Design) <-> Unit Testing`.",
+                "Prototype Model: Quickly builds a throwaway or evolutionary mockup to clarify vague user requirements before committing to full engineering.",
+                "RAD (Rapid Application Dev): Emphasizes reusable components and short `60-90 day` delivery cycles; unsuitable for low-interoperability or safety-critical systems.",
+                "Verification vs Validation: Verification asks `Are we building the product right?` (reviews, static checks); Validation asks `Are we building the right product?` (executing tests against user needs)."
+              ]
+            },
+            {
+              "heading": "2. Agile Manifesto & Scrum Framework",
+              "intro": "The Agile Manifesto (2001) defines 4 core values (always valuing the left side more, though the right side still has value) and 12 principles. Scrum is the most popular Agile framework, organizing work into fixed-length `Sprints` (typically `1-4 weeks`).",
+              "bullets": [
+                "Agile Value 1: `Individuals and interactions` over processes and tools.",
+                "Agile Value 2: `Working software` over comprehensive documentation.",
+                "Agile Value 3: `Customer collaboration` over contract negotiation.",
+                "Agile Value 4: `Responding to change` over following a plan.",
+                "Scrum Role - Product Owner: Owns the `Product Backlog`, defines features, maximizes business value, and prioritizes user stories (`WHO-WHAT-WHY`).",
+                "Scrum Role - Scrum Master: Servant-leader who coaches the team on Scrum, facilitates ceremonies, and removes blockers (`impediments`). Not a traditional boss!",
+                "Scrum Role - Dev Team: Cross-functional, self-organizing builders (typically `3-9` members, total Scrum team `<= 10`) who deliver the `Increment`.",
+                "Sprint Planning: Team selects high-priority items from the Product Backlog to commit to the `Sprint Backlog` and sets the Sprint Goal.",
+                "Daily Scrum (Standup): Time-boxed to `15 minutes` daily — inspects progress toward the Sprint Goal and surfaces blockers.",
+                "Sprint Review: Demo of working software (`Increment`) to stakeholders for feedback at the end of the Sprint (product-focused).",
+                "Sprint Retrospective: Internal team reflection after Sprint Review to improve processes and teamwork for the next Sprint (process-focused)."
+              ],
+              "table": {
+                "headers": [
+                  "Scrum Artifact",
+                  "Owner",
+                  "Commitment",
+                  "Exam Purpose"
+                ],
+                "rows": [
+                  [
+                    "Product Backlog",
+                    "Product Owner",
+                    "Product Goal",
+                    "Dynamic, prioritized wish list of all desired features"
+                  ],
+                  [
+                    "Sprint Backlog",
+                    "Developers",
+                    "Sprint Goal",
+                    "Selected items + action plan for the current Sprint"
+                  ],
+                  [
+                    "Increment",
+                    "Scrum Team",
+                    "Definition of Done (DoD)",
+                    "Sum of completed, shippable backlog items so far"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. DevOps & CI/CD Automated Pipeline",
+              "intro": "DevOps breaks the wall between Development (`Dev`) and Operations (`Ops`) using automation, Infrastructure as Code (`IaC`), monitoring, and continuous feedback. Notice the classic infinite loop of 8 stages frequently tested in MCQ ordering questions.",
+              "code": "DevOps Infinite Loop & CI/CD Pipeline:\n\n   [PLAN] ---> [CODE] ---> [BUILD] ---> [TEST]\n     ^                                    |\n     |     <--- CI (Continuous            v\n     |          Integration) --->     [RELEASE]\n     |                                    |\n  [MONITOR] <--- [OPERATE] <--- [DEPLOY] <+\n              (CD: Continuous Delivery/Deployment)\n\n  Key Distinction:\n  - CI  : Developers merge code frequently -> auto build + unit test.\n  - CD1 (Continuous Delivery)   : Release-ready, MANUAL gate to prod.\n  - CD2 (Continuous Deployment) : Fully AUTO deploy to prod on pass.",
+              "bullets": [
+                "Continuous Integration (CI): Merges code into a shared branch multiple times a day with automated build and unit tests (`GitHub Actions`, `Jenkins`, `GitLab CI`).",
+                "Delivery vs Deployment: Continuous Delivery pauses for a human approval button before production; Continuous Deployment pushes every passing build straight to production.",
+                "Blue-Green Deployment: Keeps two identical production environments (`Blue` live, `Green` new); switches router traffic instantly for zero-downtime release and easy rollback.",
+                "Canary Deployment: Rolls out a new release to a small fraction of users (e.g., `5%`) first to monitor errors before full rollout.",
+                "MTTR vs Change Failure Rate: Core DORA DevOps metrics include Deployment Frequency, Lead Time for Changes, Change Failure Rate, and `MTTR` (Mean Time To Recovery)."
+              ]
+            },
+            {
+              "heading": "4. Requirements Engineering & IEEE 830 SRS",
+              "intro": "Requirement Engineering covers Elicitation, Analysis, Specification (`SRS`), Validation, and Management. Fixing a requirement error after deployment can cost `50x to 100x` more than fixing it during specification.",
+              "table": {
+                "headers": [
+                  "Dimension",
+                  "Functional Requirements (FR)",
+                  "Non-Functional Requirements (NFR)"
+                ],
+                "rows": [
+                  [
+                    "Core Question",
+                    "WHAT the system must do",
+                    "HOW WELL the system performs it"
+                  ],
+                  [
+                    "Focus",
+                    "Features, inputs, outputs, business rules",
+                    "Quality attributes, constraints, SLAs"
+                  ],
+                  [
+                    "Banking Example",
+                    "Transfer BDT via BEFTN; generate PDF statement",
+                    "99.98% uptime; API latency < 300 ms; TLS 1.3"
+                  ],
+                  [
+                    "Categories",
+                    "Auth, transactions, reporting, notifications",
+                    "Performance, security, scalability, usability, reliability"
+                  ]
+                ]
+              },
+              "bullets": [
+                "SRS Unambiguous: Every statement has exactly ONE possible interpretation (avoid vague words like `fast` or `user-friendly`; quantify as `< 2s`).",
+                "SRS Complete: Covers all required functions, edge cases, error conditions, and external interfaces with no `TBD` placeholders left.",
+                "SRS Consistent: No two requirements contradict each other (e.g., saying `password expires in 30 days` in Section 2 and `90 days` in Section 5).",
+                "SRS Verifiable: Every requirement can be objectively tested or measured to prove pass/fail (`Response time <= 500 ms for 1,000 concurrent users`).",
+                "Traceability: Good `IEEE 830` (superseded by `ISO/IEC/IEEE 29148`) SRS documents are uniquely numbered so every requirement traces forward to design and test cases."
+              ]
+            },
+            {
+              "heading": "5. COCOMO Basic Effort Estimation Model",
+              "intro": "Barry Boehm's Basic COCOMO (Constructive Cost Model) estimates software effort `E` in person-months (`PM`), development time `D` in months, and average team size `P` directly from estimated code size in `KLOC` (thousands of lines of code).",
+              "code": "Basic COCOMO Equations:\n  Effort (Person-Months) :  E = a * (KLOC)^b\n  Duration (Months)      :  D = c * (E)^d\n  Average Staffing       :  P = E / D\n\nWorked Example 1 (Embedded Bank Switch, KLOC = 32):\n  Notice 32 = 2^5, so 32^1.20 = 2^(5 * 1.2) = 2^6 = 64!\n  E = 3.6 * 64         = 230.40 person-months (EXACT)\n  D = 2.5 * (230.40)^0.32 = 14.25 months\n  P = 230.40 / 14.25      = 16.16 persons (~16-17 staff)\n\nWorked Example 2 (Organic Reporting App, KLOC = 10):\n  E = 2.4 * (10)^1.05  = 26.93 person-months\n  D = 2.5 * (26.93)^0.38 = 8.74 months\n  P = 26.93 / 8.74       = 3.08 persons (~3 staff)",
+              "table": {
+                "headers": [
+                  "Project Mode",
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "Typical Project Profile"
+                ],
+                "rows": [
+                  [
+                    "Organic",
+                    "`2.4`",
+                    "`1.05`",
+                    "`2.5`",
+                    "`0.38`",
+                    "Small team, familiar tech, flexible reqs (2-50 KLOC)"
+                  ],
+                  [
+                    "Semi-detached",
+                    "`3.0`",
+                    "`1.12`",
+                    "`2.5`",
+                    "`0.35`",
+                    "Mixed experience, medium constraints (50-300 KLOC)"
+                  ],
+                  [
+                    "Embedded",
+                    "`3.6`",
+                    "`1.20`",
+                    "`2.5`",
+                    "`0.32`",
+                    "Tight hardware/regulatory constraints (ATM, avionics)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Super-Linear Effort: Because `b > 1` in every mode, doubling `KLOC` MORE than doubles effort (communication overhead grows quadratically!).",
+                "Brooks Law: `Adding manpower to a late software project makes it later` — new members need onboarding and add `n(n-1)/2` communication channels.",
+                "COCOMO II Note: Modern `COCOMO II` replaces pure `KLOC` with Function Points, Object Points, and Reuse/Post-Architecture multipliers."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Spiral Trap: Spiral is the classic `risk-driven` model (Boehm), NOT Waterfall and NOT Prototype.",
+            "Scrum Master Trap: The Scrum Master is NOT the project manager and does NOT assign tasks or prioritize the Product Backlog (`Product Owner` prioritizes!).",
+            "Review vs Retrospective: `Sprint Review` inspects the product (`Increment`); `Sprint Retrospective` inspects the team's process and collaboration.",
+            "Delivery vs Deployment: Continuous Delivery requires manual approval to push to production; Continuous Deployment automates production release completely.",
+            "Functional vs NFR Trap: `Page must load in under 2 seconds` and `Passwords must use bcrypt` are `Non-Functional`, NOT Functional requirements.",
+            "COCOMO Constant c: Notice `c = 2.5` is identical across all three Basic COCOMO modes (`Organic`, `Semi-detached`, `Embedded`) — only `a`, `b`, and `d` change.",
+            "Verification Trap: Static code inspection and walkthroughs are `Verification`, while running test cases on executing code is `Validation`."
+          ],
+          "quick_recap": [
+            "SDLC Triggers: Fixed=`Waterfall`, Risk=`Spiral`, Paired tests=`V-Model`, Phased=`Incremental`, Changing reqs=`Agile`.",
+            "Scrum 3-4-3: 3 Roles (`PO, SM, Devs`), 4 Ceremonies (`Planning, Daily 15m, Review, Retro`), 3 Artifacts (`Product Backlog, Sprint Backlog, Increment`).",
+            "DevOps Order: `Plan -> Code -> Build -> Test -> Release -> Deploy -> Operate -> Monitor`.",
+            "SRS Qualities: `Unambiguous, Complete, Consistent, Verifiable, Traceable` (`IEEE 830`).",
+            "COCOMO Organic: `a=2.4, b=1.05, c=2.5, d=0.38`; Semi-detached: `3.0, 1.12, 2.5, 0.35`; Embedded: `3.6, 1.20, 2.5, 0.32`.",
+            "Embedded Trick: `32 KLOC` -> `32^1.2 = 64` -> `E = 3.6 * 64 = 230.40 PM`.",
+            "Channel Formula: For `n` developers, pairwise communication links = `n(n - 1) / 2`."
+          ]
+        },
+        {
+          "id": "se_uml_patterns_test",
+          "number": 2,
+          "subject_id": 7,
+          "read_minutes": 11,
+          "priority": "High Importance",
+          "title_en": "UML Diagrams, Design Patterns, Software Testing & Quality Metrics",
+          "title_bn": "UML ডায়াগ্রাম, ডিজাইন প্যাটার্ন, টেস্টিং ও সফটওয়্যার মেট্রিক্স",
+          "summary": "This chapter distills the design, testing, and metrics topics that dominate BUET/DU CSE-style IT exams: Structural vs Behavioral UML diagrams, Coupling vs Cohesion rankings, GoF Design Patterns and MVC, Black-Box vs White-Box testing with Smoke vs Sanity distinctions, and McCabe Cyclomatic Complexity solved step-by-step on a real Control Flow Graph.",
+          "intuition": {
+            "title": "Big-Picture Analogy: Blueprints, Lego Bricks & Crash Tests",
+            "text": "Good software design follows one golden rule: `High Cohesion, Low Coupling`. Picture a modern bank branch: each desk does ONE focused job (Cash Desk handles cash, Loan Desk handles loans — high cohesion) and desks communicate through clean standardized slips rather than reaching into each other's drawers (low coupling). `UML` gives you two camera modes for that branch: Structural diagrams freeze the floor plan (what exists), while Behavioral diagrams record a video (what happens over time). `Design Patterns` are proven reusable Lego templates for recurring headaches. Finally, `McCabe Cyclomatic Complexity` counts the distinct decision paths through your code — telling you the exact minimum number of test cases needed to walk every branch at least once."
+          },
+          "sections": [
+            {
+              "heading": "1. UML Diagrams: Structural vs Behavioral",
+              "intro": "UML 2.x defines 14 diagram types split into two families: `Structural` (static architecture — nouns/boxes) and `Behavioral` (dynamic interactions and workflows — verbs/arrows). Exams constantly ask which family a given diagram belongs to.",
+              "table": {
+                "headers": [
+                  "Category",
+                  "Diagram Name",
+                  "What It Models",
+                  "Key Exam Clue"
+                ],
+                "rows": [
+                  [
+                    "Structural",
+                    "Class Diagram",
+                    "Classes, attributes, methods, relationships",
+                    "Most common UML diagram; inheritance & aggregation"
+                  ],
+                  [
+                    "Structural",
+                    "Object Diagram",
+                    "Snapshot of instances at a specific time",
+                    "Underlined `objectName : ClassName`"
+                  ],
+                  [
+                    "Structural",
+                    "Component Diagram",
+                    "Modular software units & interfaces",
+                    "Libraries, APIs, microservices wiring"
+                  ],
+                  [
+                    "Structural",
+                    "Deployment Diagram",
+                    "Physical hardware nodes & artifacts",
+                    "Servers, Docker hosts, firewalls, network links"
+                  ],
+                  [
+                    "Behavioral",
+                    "Use Case Diagram",
+                    "Actors interacting with system goals",
+                    "Stick figures, ovals, `<<include>>` / `<<extend>>`"
+                  ],
+                  [
+                    "Behavioral",
+                    "Sequence Diagram",
+                    "Message order between objects over time",
+                    "Vertical lifelines; time flows top-to-bottom"
+                  ],
+                  [
+                    "Behavioral",
+                    "Activity Diagram",
+                    "Workflow, branching, parallel forks/joins",
+                    "Flowchart with swimlanes & concurrency bars"
+                  ],
+                  [
+                    "Behavioral",
+                    "State Machine",
+                    "States of one object & event transitions",
+                    "Order lifecycle: Pending -> Paid -> Shipped"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Include vs Extend: In Use Case diagrams, `<<include>>` is mandatory (arrow points TO the reused base step, e.g., Transfer `<<include>>` Authenticate); `<<extend>>` is optional/conditional (arrow points TO the base case being extended).",
+                "Aggregation vs Composition: Aggregation (`hollow diamond`) = weak `has-a` where child survives parent deletion (Department-Teacher); Composition (`filled diamond`) = strong `owns-a` where child dies with parent (House-Room).",
+                "Interaction Diagrams: A subset of Behavioral UML focusing on messages — includes `Sequence`, `Communication` (formerly Collaboration), `Timing`, and `Interaction Overview`."
+              ]
+            },
+            {
+              "heading": "2. Coupling (Low is Good) vs Cohesion (High is Good)",
+              "intro": "Memorize both rankings strictly from BEST to WORST — almost every Bangladesh Bank ICT exam asks either which coupling is best/worst or which cohesion is best/worst. Rule of thumb: modules should be tightly bound internally (`High Cohesion`) and loosely linked externally (`Low Coupling`).",
+              "code": "COUPLING (Inter-module dependence — LOWER is BETTER):\n  BEST  [1] Data Coupling     -> Pass only primitive/needed data (int x)\n        [2] Stamp Coupling    -> Pass whole struct/object, use part of it\n        [3] Control Coupling  -> Pass a flag telling callee what to do\n        [4] External Coupling -> Share external file/protocol/device format\n        [5] Common Coupling   -> Multiple modules share mutable global data\n  WORST [6] Content Coupling  -> One module directly modifies another's internals\n\nCOHESION (Intra-module focus — HIGHER is BETTER):\n  BEST  [1] Functional        -> Every line serves ONE well-defined task\n        [2] Sequential        -> Output of step A feeds directly as input to B\n        [3] Communicational   -> Different tasks operating on the same dataset\n        [4] Procedural        -> Tasks grouped purely by execution sequence\n        [5] Temporal          -> Tasks run at same time (e.g., startup init())\n        [6] Logical           -> Similar-category tasks chosen via switch flag\n  WORST [7] Coincidental      -> Unrelated grab-bag dumped into one module",
+              "bullets": [
+                "Mnemonic Coupling: `Don't Stop Calling Every Crazy Cousin` (`Data, Stamp, Control, External, Common, Content`). Note some textbooks list the 5 classic types omitting External.",
+                "Mnemonic Cohesion: `Foolish Students Can't Pass Tests Like Champs` (`Functional, Sequential, Communicational, Procedural, Temporal, Logical, Coincidental`).",
+                "Global Variable Penalty: Using global variables creates `Common Coupling`, making debugging and unit testing hard because hidden side effects leak across modules."
+              ]
+            },
+            {
+              "heading": "3. GoF Design Patterns & MVC Cheat Sheet",
+              "intro": "The Gang of Four (GoF) cataloged 23 object-oriented design patterns in 3 families: `Creational` (how objects are made), `Structural` (how classes/objects are composed), and `Behavioral` (how objects communicate). Know these high-yield patterns plus `MVC`.",
+              "table": {
+                "headers": [
+                  "Family",
+                  "Pattern",
+                  "Core Intent",
+                  "Classic Real-World Example"
+                ],
+                "rows": [
+                  [
+                    "Creational",
+                    "Singleton",
+                    "Exactly one instance with global access",
+                    "Logger, DB connection pool, app config"
+                  ],
+                  [
+                    "Creational",
+                    "Factory Method",
+                    "Subclass/helper decides which object to build",
+                    "Payment factory returning bKash/Card/BEFTN"
+                  ],
+                  [
+                    "Creational",
+                    "Builder",
+                    "Constructs complex objects step-by-step",
+                    "Building HTTP requests or SQL query objects"
+                  ],
+                  [
+                    "Structural",
+                    "Adapter",
+                    "Converts incompatible interface into expected one",
+                    "Wrapping legacy SOAP bank API as REST"
+                  ],
+                  [
+                    "Structural",
+                    "Decorator",
+                    "Adds new behavior dynamically without subclassing",
+                    "Java I/O streams; adding logging/compression"
+                  ],
+                  [
+                    "Structural",
+                    "Facade",
+                    "Simple unified entry point over complex subsystem",
+                    "One `checkout()` hiding inventory, tax, SMS"
+                  ],
+                  [
+                    "Behavioral",
+                    "Observer",
+                    "One-to-many auto-notify on state change",
+                    "Pub/Sub events, SMS/email alert on debit"
+                  ],
+                  [
+                    "Behavioral",
+                    "Strategy",
+                    "Swaps interchangeable algorithms at runtime",
+                    "Choosing sorting, tax, or discount rules"
+                  ],
+                  [
+                    "Architectural",
+                    "MVC",
+                    "Separates Model (data), View (UI), Controller (flow)",
+                    "Django (MTV), Spring MVC, Laravel, ASP.NET"
+                  ]
+                ]
+              },
+              "bullets": [
+                "SOLID Principles: `S` Single Responsibility, `O` Open/Closed (open for extension, closed for modification), `L` Liskov Substitution, `I` Interface Segregation, `D` Dependency Inversion.",
+                "DRY & KISS: `DRY` (Don't Repeat Yourself) avoids duplicated logic; `KISS` (Keep It Simple, Stupid) avoids premature over-engineering."
+              ]
+            },
+            {
+              "heading": "4. Software Testing Levels & Techniques",
+              "intro": "Testing aims to expose defects early and verify both functional correctness and quality metrics. Remember Dijkstra's famous quote: `Testing shows the presence, not the absence, of bugs.`",
+              "table": {
+                "headers": [
+                  "Black-Box (No Internal Code Needed)",
+                  "White-Box (Inspects Source Code & Logic)"
+                ],
+                "rows": [
+                  [
+                    "Called `Specification-based` / Behavioral testing",
+                    "Called `Glass-box` / `Structural` / Clear-box testing"
+                  ],
+                  [
+                    "`Equivalence Partitioning (EP)`: split inputs into valid/invalid classes",
+                    "`Statement Coverage`: every executable line runs >= 1 time"
+                  ],
+                  [
+                    "`Boundary Value Analysis (BVA)`: test edges (`min-1, min, min+1, max-1, max, max+1`)",
+                    "`Branch / Decision Coverage`: every true & false outcome runs"
+                  ],
+                  [
+                    "`Decision Table` & `State Transition` testing",
+                    "`Path Coverage`: every independent path runs (strongest!)"
+                  ],
+                  [
+                    "Used mainly in System & Acceptance Testing",
+                    "Used mainly in Unit & Integration Testing"
+                  ]
+                ]
+              },
+              "bullets": [
+                "V-Level Order: `Unit` (single function, devs) -> `Integration` (module interfaces: Big Bang, Top-Down with `Stubs`, Bottom-Up with `Drivers`) -> `System` (whole app) -> `UAT` (Alpha at dev site, Beta at real user site).",
+                "Regression Testing: Re-running existing test suites after a code change or bug fix to confirm previously working features did not break.",
+                "Smoke vs Sanity: `Smoke Testing` = wide, shallow build-verification check (`Does the app even start?`). `Sanity Testing` = narrow, deep check on a specific changed/fixed module after a minor build.",
+                "Error vs Fault vs Failure: Human makes an `Error` (mistake) -> introduces a `Fault` (bug/defect in code) -> causes a `Failure` (wrong observable behavior at runtime).",
+                "Coverage Hierarchy: `Path Coverage > Branch/Decision Coverage > Statement Coverage`. Achieving `100%` branch coverage guarantees `100%` statement coverage (assuming no unreachable dead code), not vice versa!"
+              ]
+            },
+            {
+              "heading": "5. McCabe Cyclomatic Complexity (Worked CFG Example)",
+              "intro": "Thomas McCabe's Cyclomatic Complexity `V(G)` measures the structural complexity of a program's Control Flow Graph (`CFG`). It equals the exact number of linearly independent paths — and therefore the `upper bound` on minimum test cases needed for basis-path (branch) coverage.",
+              "code": "Three Equivalent Formulas (for P connected components, usually P = 1):\n  1) Edge-Node Formula :  V(G) = E - N + 2P\n  2) Predicate Formula :  V(G) = P_pred + 1    (P_pred = binary decision nodes)\n  3) Planar Regions    :  V(G) = R             (bounded + 1 outer region)\n\nWorked Example — Loan Screening Function (N = 9 nodes, E = 11 edges):\n  (1) Start\n       |\n  (2) while (moreApps) -----------[FALSE]-----------> (9) End\n       | [TRUE]\n  (3) if (age >= 21) ---------[FALSE]---> (7) reject() --+\n       | [TRUE]                                          |\n  (4) if (score >= 700) --[FALSE]--> (6) review() -------+--> (8) merge\n       | [TRUE]                                          |       |\n  (5) approve() -----------------------------------------+       |\n                                             (loop back to 2) <--+\n\n  Edges (11): (1,2), (2,3), (2,9), (3,4), (3,7), (4,5), (4,6),\n              (5,8), (6,8), (7,8), (8,2)\n  Formula 1 : V(G) = 11 - 9 + 2(1) = 4\n  Formula 2 : Decision nodes = {2, 3, 4} -> 3 + 1 = 4\n  Formula 3 : 3 bounded regions + 1 outer region = 4\n\n  4 Basis Paths:\n   Path 1: 1 -> 2 -> 9                         (no applications)\n   Path 2: 1 -> 2 -> 3 -> 7 -> 8 -> 2 -> 9     (age < 21)\n   Path 3: 1 -> 2 -> 3 -> 4 -> 6 -> 8 -> 2 -> 9 (score < 700)\n   Path 4: 1 -> 2 -> 3 -> 4 -> 5 -> 8 -> 2 -> 9 (approved)",
+              "bullets": [
+                "Compound Condition Trap: A condition with `&&` or `||` like `if (a && b)` splits into TWO binary predicates, adding `+2` (not `+1`) to `V(G)`!",
+                "Risk Thresholds: McCabe recommends keeping `V(G) <= 10` per module; values `> 20` indicate high defect risk and untestable spaghetti code.",
+                "Minimum Test Note: `V(G)` gives the `minimum` basis-path test count (`upper bound` for branch coverage, `lower bound` for full path coverage with loops)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Coupling vs Cohesion: Always aim for `LOW Coupling` and `HIGH Cohesion` — swapping them is the #1 MCQ trap.",
+            "Include vs Extend Arrow: In Use Case UML, `<<include>>` is mandatory while `<<extend>>` is optional — and `<<extend>>` points FROM the extension TO the base use case.",
+            "Bottom-Up vs Top-Down: `Top-Down` integration uses dummy `Stubs` (fake callees); `Bottom-Up` integration uses `Drivers` (fake callers).",
+            "Smoke vs Sanity: `Smoke` = broad & shallow (build stability); `Sanity` = narrow & deep (specific bug fix or new change).",
+            "Statement vs Branch: `100%` statement coverage does NOT guarantee `100%` branch coverage (e.g., an `if` with no `else` skipped on its false branch).",
+            "Adapter vs Facade: `Adapter` makes an existing interface match another; `Facade` simplifies a complex multi-class subsystem into one clean API.",
+            "Compound Predicates: When counting `P_pred` for `V(G)`, split `&&` / `||` into separate atomic conditions (and a `switch` with `k` cases adds `k-1` or `k` decision branches depending on `default`)."
+          ],
+          "quick_recap": [
+            "Structural UML: `Class, Object, Component, Deployment` (static); Behavioral: `Use Case, Sequence, Activity, State` (dynamic).",
+            "Best -> Worst Coupling: `Data > Stamp > Control > External > Common > Content`.",
+            "Best -> Worst Cohesion: `Functional > Sequential > Communicational > Procedural > Temporal > Logical > Coincidental`.",
+            "GoF Trio: Creational (`Singleton, Factory, Builder`), Structural (`Adapter, Decorator, Facade`), Behavioral (`Observer, Strategy`).",
+            "BVA Rule: Boundary values for range `[1, 100]` are `0, 1, 2, 99, 100, 101` (classic defect hotspots!).",
+            "McCabe Formula: `V(G) = E - N + 2P = P_pred + 1 = R`; worked loan CFG has `N=9, E=11 -> V(G)=4`.",
+            "Alpha vs Beta: `Alpha` = internal users at developer site; `Beta` = real customers in the live world."
+          ]
+        },
+        {
+          "id": "se_web_api",
+          "number": 3,
+          "subject_id": 7,
+          "read_minutes": 11,
+          "priority": "High Importance",
+          "title_en": "Web Tech (HTML/CSS/JS), REST/SOAP APIs, HTTP Methods & Auth (JWT/OAuth)",
+          "title_bn": "ওয়েব টেকনোলজি (HTML/CSS/JS), REST API, HTTP স্ট্যাটাস ও অথেন্টিকেশন",
+          "summary": "This high-yield chapter connects modern frontend and API architecture tested heavily in BD Bank IT exams: semantic HTML5, CSS Box Model math and specificity rules, JavaScript hoisting/closures/event loop, REST vs SOAP and the 6 REST constraints, HTTP methods (safe vs idempotent) and status codes (including 401 vs 403), browser storage, JWT anatomy, OAuth 2.0, and CORS.",
+          "intuition": {
+            "title": "Big-Picture Analogy: Restaurant Waiter & Signed Entry Pass",
+            "text": "Think of a web app as a well-run restaurant. `HTML` is the skeleton (menu items and tables), `CSS` is the interior design and spacing, and `JavaScript` is the live waiter reacting to button clicks without reloading the entire room. When you ask for data, an `API` waiter carries your request using `HTTP` verbs (`GET` to read the menu, `POST` to place a new order, `PUT` to replace an order, `DELETE` to cancel). A `REST` response carries a 3-digit status note (`200` here is your dish, `401` show your ID first, `403` we know who you are but VIPs only, `500` the kitchen caught fire). Finally, a `JWT` token is a tamper-proof wax-sealed wristband: anyone holding it can read the name written on it (`Base64URL`, NOT encrypted!), so never write passwords inside it — the server trusts it only because its cryptographic signature cannot be forged."
+          },
+          "sections": [
+            {
+              "heading": "1. Semantic HTML5, CSS Box Model & Specificity",
+              "intro": "Semantic HTML5 tags (`<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`) describe meaning rather than mere layout — boosting SEO, accessibility (`screen readers`), and maintainability. On CSS, two exam calculations show up constantly: `box-sizing` width math and selector specificity.",
+              "code": "CSS Box Model Worked Calculation:\n  Given:  width: 200px;  padding: 20px;  border: 5px solid;  margin: 10px;\n\n  1) box-sizing: content-box  (CSS default!)\n     Content width        = 200 px\n     Rendered box width   = 200 + 2*(20) + 2*(5) = 250 px\n     Total space w/margin = 250 + 2*(10)         = 270 px\n\n  2) box-sizing: border-box   (preferred modern reset!)\n     Rendered box width   = 200 px  (locked!)\n     Content width        = 200 - 2*(20) - 2*(5) = 150 px\n     Total space w/margin = 200 + 2*(10)         = 220 px\n\nCSS Specificity Tuple:  (inline, #id, .class/attr/:pseudo-class, tag/::pseudo-el)\n  style=\"...\"       -> (1, 0, 0, 0)   [highest normal rule]\n  #nav .item        -> (0, 1, 1, 0)\n  div.card a:hover  -> (0, 0, 2, 2)\n  p                 -> (0, 0, 0, 1)\n  RULE: 1 ID beats ANY number of classes — (0,1,0,0) > (0,0,15,0)!",
+              "bullets": [
+                "Flexbox vs Grid: `Flexbox` is `1D` (one axis at a time — row OR column; great for navbars/toolbars). `CSS Grid` is `2D` (rows AND columns simultaneously; great for full page dashboards).",
+                "Position Modes: `static` (normal flow), `relative` (offsets from own spot), `absolute` (relative to nearest positioned ancestor), `fixed` (locked to viewport), `sticky` (switches relative -> fixed on scroll).",
+                "!important Note: `!important` overrides normal specificity rules (use sparingly!); if two rules both have `!important`, higher specificity and then later source order win.",
+                "Inline vs Block: `<span>`, `<a>`, `<img>` are inline (ignore `width`/`height`); `<div>`, `<p>`, `<section>` are block (start on new line, take full width)."
+              ]
+            },
+            {
+              "heading": "2. JavaScript Exam Essentials & Event Loop",
+              "intro": "JavaScript is single-threaded with non-blocking asynchronous I/O powered by the Event Loop. Bank IT exams love testing `var` vs `let` vs `const`, loose vs strict equality, hoisting, closures, and async execution order.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "var",
+                  "let",
+                  "const"
+                ],
+                "rows": [
+                  [
+                    "Scope",
+                    "Function-scoped",
+                    "Block-scoped (`{ }`)",
+                    "Block-scoped (`{ }`)"
+                  ],
+                  [
+                    "Re-declare in same scope",
+                    "Allowed",
+                    "Error (`SyntaxError`)",
+                    "Error (`SyntaxError`)"
+                  ],
+                  [
+                    "Re-assign value",
+                    "Allowed",
+                    "Allowed",
+                    "Error (binding is constant; object props mutable!)"
+                  ],
+                  [
+                    "Hoisting behavior",
+                    "Hoisted & initialized to `undefined`",
+                    "Hoisted in `TDZ` (ReferenceError)",
+                    "Hoisted in `TDZ` (ReferenceError)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "== vs ===: `==` coerces types (`'5' == 5` is `true`, `null == undefined` is `true`, `0 == false` is `true`). `===` checks BOTH value AND type (`'5' === 5` is `false`). Always prefer `===`!",
+                "Closure: A function that remembers and accesses variables from its outer lexical scope even after the outer function has returned — used for data privacy, counters, and memoization.",
+                "Event Loop Priority: `1) Call Stack` (synchronous code) -> `2) Microtask Queue` (`Promise.then`, `async/await`, `queueMicrotask`) -> `3) Macrotask Queue` (`setTimeout`, `setInterval`, I/O). Microtasks ALWAYS drain before the next macrotask!",
+                "Classic Output Order: `console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);` prints `1, 4, 3, 2`.",
+                "Classic typeof Traps: `typeof null === 'object'` (historic JS bug!), `typeof [] === 'object'` (use `Array.isArray()`), and `typeof NaN === 'number'`."
+              ]
+            },
+            {
+              "heading": "3. REST vs SOAP & The 6 REST Constraints",
+              "intro": "Both REST (Representational State Transfer — Roy Fielding, 2000) and SOAP (Simple Object Access Protocol) enable system-to-system APIs. Modern web and fintech apps favor REST, while legacy banking clearing systems often still expose SOAP.",
+              "table": {
+                "headers": [
+                  "Dimension",
+                  "REST (Architectural Style)",
+                  "SOAP (Strict Protocol)"
+                ],
+                "rows": [
+                  [
+                    "Message Format",
+                    "JSON (dominant), XML, HTML, plain text",
+                    "XML ONLY (strict Envelope/Header/Body)"
+                  ],
+                  [
+                    "Transport",
+                    "HTTP/HTTPS",
+                    "HTTP, SMTP, JMS, TCP"
+                  ],
+                  [
+                    "Contract / Spec",
+                    "OpenAPI / Swagger (optional)",
+                    "`WSDL` (mandatory formal contract)"
+                  ],
+                  [
+                    "Performance",
+                    "Lightweight, fast, cacheable via HTTP",
+                    "Heavier XML overhead, slower"
+                  ],
+                  [
+                    "Built-in Security",
+                    "Relies on HTTPS + OAuth2/JWT",
+                    "Built-in `WS-Security` & `WS-AtomicTransaction`"
+                  ]
+                ]
+              },
+              "bullets": [
+                "6 REST Constraints: `1) Client-Server` (decoupled UI/data), `2) Stateless` (every request holds all context — no server session!), `3) Cacheable` (responses declare cacheability), `4) Uniform Interface` (resource URIs + standard HTTP verbs), `5) Layered System` (proxies/load balancers transparent), `6) Code on Demand` (optional — sending executable JS)."
+              ]
+            },
+            {
+              "heading": "4. HTTP Methods (Safe vs Idempotent) & Status Codes",
+              "intro": "Two definitions get tested relentlessly: `Safe` = does NOT modify server state (read-only). `Idempotent` = calling the exact same request 1 time vs 10 times leaves the server in the exact same final state (`f(f(x)) = f(x)`).",
+              "table": {
+                "headers": [
+                  "HTTP Method",
+                  "Typical CRUD Action",
+                  "Safe?",
+                  "Idempotent?",
+                  "Exam Note"
+                ],
+                "rows": [
+                  [
+                    "`GET`",
+                    "Read resource(s)",
+                    "Yes",
+                    "Yes",
+                    "Cacheable; no body recommended"
+                  ],
+                  [
+                    "`HEAD`",
+                    "Read headers only",
+                    "Yes",
+                    "Yes",
+                    "Checks existence / `Content-Length`"
+                  ],
+                  [
+                    "`OPTIONS`",
+                    "Discover allowed verbs",
+                    "Yes",
+                    "Yes",
+                    "Used in `CORS` preflight requests"
+                  ],
+                  [
+                    "`PUT`",
+                    "Full replace (or upsert)",
+                    "No",
+                    "Yes",
+                    "Repeating sets the exact same state"
+                  ],
+                  [
+                    "`DELETE`",
+                    "Remove resource",
+                    "No",
+                    "Yes",
+                    "Resource stays deleted on repeat"
+                  ],
+                  [
+                    "`POST`",
+                    "Create new resource / action",
+                    "No",
+                    "No",
+                    "Double-submit creates 2 records/payments!"
+                  ],
+                  [
+                    "`PATCH`",
+                    "Partial update",
+                    "No",
+                    "Generally No*",
+                    "*Idempotent if `{age:30}`, not if `{+1}`"
+                  ]
+                ]
+              },
+              "bullets": [
+                "2xx Success: `200 OK` (standard success), `201 Created` (after `POST` creates a resource), `204 No Content` (success with empty body — common for `DELETE`).",
+                "3xx Redirection: `301 Moved Permanently` (SEO cached permanently), `302 Found` (temporary redirect), `304 Not Modified` (use cached copy via `ETag`).",
+                "4xx Client Errors: `400 Bad Request` (invalid syntax/JSON), `401 Unauthorized` (unauthenticated — missing/invalid login token!), `403 Forbidden` (authenticated, NO permission!), `404 Not Found`, `409 Conflict` (duplicate email/version conflict), `429 Too Many Requests` (rate limit hit).",
+                "5xx Server Errors: `500 Internal Server Error` (unhandled bug), `502 Bad Gateway` (invalid upstream response), `503 Service Unavailable` (down/overloaded/maintenance), `504 Gateway Timeout` (upstream API timed out)."
+              ]
+            },
+            {
+              "heading": "5. Browser Storage, JWT, OAuth 2.0 & CORS",
+              "intro": "Securing modern SPAs and banking APIs requires knowing where to store tokens, how stateless JWT verification works, and why browsers enforce Same-Origin Policy (`SOP`).",
+              "table": {
+                "headers": [
+                  "Storage",
+                  "Capacity",
+                  "Lifetime",
+                  "Sent on Every HTTP Request?",
+                  "Security Flag / Note"
+                ],
+                "rows": [
+                  [
+                    "Cookie",
+                    "`~4 KB`",
+                    "Configurable (`Expires`/`Max-Age`)",
+                    "Yes (matching domain/path)",
+                    "`HttpOnly` blocks JS XSS; `SameSite` stops CSRF"
+                  ],
+                  [
+                    "LocalStorage",
+                    "`~5-10 MB`",
+                    "Permanent until cleared",
+                    "No (JS only)",
+                    "Shared across tabs; vulnerable to XSS"
+                  ],
+                  [
+                    "SessionStorage",
+                    "`~5 MB`",
+                    "Cleared when tab closes",
+                    "No (JS only)",
+                    "Isolated per browser tab; vulnerable to XSS"
+                  ]
+                ]
+              },
+              "bullets": [
+                "JWT Structure: Three Base64URL-encoded segments separated by dots: `Header.Payload.Signature` (Header = alg/typ, Payload = claims like `sub, iat, exp`, Signature = HMAC/RSA proof).",
+                "Critical JWT Truth: A standard `JWT` (`JWS`) is `SIGNED, NOT ENCRYPTED`! Anyone can decode `Header` and `Payload` via Base64URL — never put passwords, PINs, or NID numbers inside.",
+                "OAuth 2.0 vs OIDC: `OAuth 2.0` handles `Authorization` (delegated access via Access Tokens, e.g., Authorization Code + `PKCE` flow). `OpenID Connect (OIDC)` adds `Authentication` (`ID Token`) on top of OAuth 2.0.",
+                "CORS & Same-Origin Policy: Origin = `scheme + host + port` (e.g., `https://api.bb.org.bd:443`). Browsers block cross-origin JS reads unless the server replies with `Access-Control-Allow-Origin` headers (after an `OPTIONS` preflight for non-simple requests)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "401 vs 403 Trap: `401 Unauthorized` actually means `Unauthenticated` (who are you? login required); `403 Forbidden` means authenticated, but lacks permission/role.",
+            "JWT Encryption Myth: Standard `JWT` is only `Base64URL-encoded + Signed`, NOT encrypted! Use `JWE` if payload secrecy is required.",
+            "PUT vs POST Idempotency: `PUT` and `DELETE` are NOT safe, yet ARE idempotent; `POST` is neither safe nor idempotent.",
+            "content-box Default: CSS defaults to `content-box`, so `width: 200px; padding: 20px; border: 5px;` actually draws a `250px` box!",
+            "const Object Trap: `const user = {a: 1}; user.a = 2;` is VALID in JS — `const` locks the reference binding, not the object's internal properties.",
+            "Microtask Beats Macrotask: A resolved `Promise.then()` ALWAYS executes before `setTimeout(fn, 0)`!",
+            "LocalStorage + XSS: Storing auth tokens in `localStorage` exposes them to XSS scripts; prefer `HttpOnly; Secure; SameSite` cookies for sensitive banking apps."
+          ],
+          "quick_recap": [
+            "Box Model (200/p20/b5/m10): `content-box` = `250px` box (`270px` w/margin); `border-box` = `200px` box (`150px` content).",
+            "Specificity Order: `inline > #id > .class/:pseudo-class/[attr] > element/::pseudo-element`.",
+            "JS Async Order: `Call Stack -> Microtasks (Promises) -> Macrotasks (setTimeout)`.",
+            "REST 6 Constraints: `Client-Server, Stateless, Cacheable, Uniform Interface, Layered System, Code on Demand (opt.)`.",
+            "Safe + Idempotent: `GET, HEAD, OPTIONS`; Not Safe + Idempotent: `PUT, DELETE`; Neither: `POST` (and usually `PATCH`).",
+            "Key Status Codes: `201` Created, `204` No Content, `301` Perm Redirect, `401` Authn, `403` Authz, `409` Conflict, `429` Rate Limit, `502` Bad Gateway, `504` Timeout.",
+            "Auth Split: `OAuth 2.0` = Authorization; `OIDC` = Authentication; `CORS` = browser-enforced origin policy."
+          ]
+        },
+        {
+          "id": "se_cloud_datacenter",
+          "number": 4,
+          "subject_id": 7,
+          "read_minutes": 10,
+          "priority": "Moderate",
+          "title_en": "Cloud Computing (IaaS/PaaS/SaaS), Virtualization, Docker & Data Centers",
+          "title_bn": "ক্লাউড কম্পিউটিং, ভার্চুয়ালাইজেশন, কন্টেইনার ও ডেটা সেন্টার টিয়ার",
+          "summary": "This chapter covers essential infrastructure and cloud concepts increasingly tested in Bangladesh Bank ICT exams: NIST's 5 essential cloud characteristics, the IaaS/PaaS/SaaS Shared Responsibility matrix, Type-1 vs Type-2 hypervisors, Docker/Kubernetes containers vs VMs, exact Uptime Institute Data Center Tier I–IV availability and downtime figures, load balancing (L4 vs L7), CDN, and horizontal vs vertical scaling.",
+          "intuition": {
+            "title": "Big-Picture Analogy: Owning a Car vs Taxi vs Pizza Service",
+            "text": "Cloud service models follow a simple kitchen analogy. `On-Premises` is cooking pizza from scratch in your own house (you buy the oven, dough, electricity, everything). `IaaS` (`AWS EC2`) is renting an empty kitchen — you control the OS, runtime, and recipes. `PaaS` (`Azure App Service`) is a dough-and-oven service where you only bring your recipe (application code). `SaaS` (`Gmail`, `Microsoft 365`) is ordering ready-made pizza to your table — you just eat (use it). Similarly, a `Virtual Machine` is building separate houses on one plot (each with its own plumbing/OS), whereas a `Docker Container` is modern apartments sharing the same building foundation (`Host OS Kernel`), making containers dramatically lighter and faster to spin up."
+          },
+          "sections": [
+            {
+              "heading": "1. NIST Cloud Characteristics, Deployment & Service Models",
+              "intro": "The NIST SP 800-145 definition lists exactly `5 essential characteristics` (`On-demand self-service`, `Broad network access`, `Resource pooling` / multi-tenancy, `Rapid elasticity`, `Measured service` / pay-as-you-go), `4 deployment models`, and `3 core service models`.",
+              "table": {
+                "headers": [
+                  "Layer",
+                  "On-Premises",
+                  "IaaS (EC2 / GCE)",
+                  "PaaS (App Service / Heroku)",
+                  "SaaS (Gmail / Salesforce)"
+                ],
+                "rows": [
+                  [
+                    "Application & Data",
+                    "Customer",
+                    "Customer",
+                    "Customer",
+                    "Customer (data) / Provider (app)"
+                  ],
+                  [
+                    "Runtime & Middleware",
+                    "Customer",
+                    "Customer",
+                    "Provider",
+                    "Provider"
+                  ],
+                  [
+                    "Operating System (OS)",
+                    "Customer",
+                    "Customer",
+                    "Provider",
+                    "Provider"
+                  ],
+                  [
+                    "Virtualization & Servers",
+                    "Customer",
+                    "Provider",
+                    "Provider",
+                    "Provider"
+                  ],
+                  [
+                    "Storage & Networking",
+                    "Customer",
+                    "Provider",
+                    "Provider",
+                    "Provider"
+                  ],
+                  [
+                    "Physical Data Center",
+                    "Customer",
+                    "Provider",
+                    "Provider",
+                    "Provider"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Public Cloud: Infrastructure owned by a third-party provider and shared across multiple tenants over the internet (`AWS`, `Azure`, `GCP`). Low CapEx, pay-per-use OpEx.",
+                "Private Cloud: Dedicated to a single organization (on-prem or hosted) for strict regulatory compliance (e.g., Bangladesh Bank core ledger, government National Data Center).",
+                "Hybrid Cloud: Connects private and public clouds together via secure links (`VPN`/`Direct Connect`) — keeping sensitive PII private while bursting peak web traffic to the public cloud.",
+                "Community Cloud: Shared infrastructure governed by organizations with common regulations or missions (e.g., a consortium of banks, universities, or defense agencies).",
+                "Serverless (FaaS): Event-driven cloud execution (`AWS Lambda`, `Azure Functions`) where developers upload functions with zero server provisioning and pay only per millisecond run."
+              ]
+            },
+            {
+              "heading": "2. Hypervisors: Type-1 (Bare-Metal) vs Type-2 (Hosted)",
+              "intro": "A `Hypervisor` (Virtual Machine Monitor / VMM) creates and runs Virtual Machines by abstracting physical CPU, RAM, disk, and NIC resources. Exams frequently test examples of Type-1 vs Type-2.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Type-1 Hypervisor (Bare-Metal)",
+                  "Type-2 Hypervisor (Hosted)"
+                ],
+                "rows": [
+                  [
+                    "Where It Runs",
+                    "Directly on physical server hardware",
+                    "On top of a conventional Host OS (Win/Linux/macOS)"
+                  ],
+                  [
+                    "Performance",
+                    "Near-native, lowest overhead",
+                    "Lower (extra Host OS layer)"
+                  ],
+                  [
+                    "Typical Use",
+                    "Enterprise data centers, public clouds",
+                    "Developer laptops, labs, personal testing"
+                  ],
+                  [
+                    "Examples",
+                    "`VMware ESXi`, `Microsoft Hyper-V`, `KVM`, `Xen`",
+                    "`VirtualBox`, `VMware Workstation`, `Parallels`"
+                  ]
+                ]
+              },
+              "bullets": [
+                "KVM Nuance: `KVM` (Kernel-based Virtual Machine) turns the Linux kernel itself into a `Type-1` hypervisor — powering major clouds like AWS Nitro/Google Compute Engine.",
+                "Hyper-V Nuance: Even though you toggle `Hyper-V` inside Windows, architecturally it installs below the management partition as a `Type-1` bare-metal hypervisor."
+              ]
+            },
+            {
+              "heading": "3. Containers (Docker / Kubernetes) vs Virtual Machines",
+              "intro": "Containers package an app and all its libraries into a lightweight, portable unit that runs identically on a developer laptop and in production. Kubernetes (`K8s`) automates container orchestration (scaling, self-healing, rolling updates).",
+              "table": {
+                "headers": [
+                  "Attribute",
+                  "Virtual Machine (VM)",
+                  "Container (Docker)"
+                ],
+                "rows": [
+                  [
+                    "OS Architecture",
+                    "Full separate Guest OS per VM",
+                    "Shares the `Host OS Kernel` (namespaces/cgroups)"
+                  ],
+                  [
+                    "Image Footprint",
+                    "Heavy (`GBs`)",
+                    "Lightweight (`MBs`)"
+                  ],
+                  [
+                    "Startup Time",
+                    "Seconds to minutes",
+                    "Milliseconds to ~1-2 seconds"
+                  ],
+                  [
+                    "Isolation Level",
+                    "Strong (hardware-level virtualization)",
+                    "Process-level isolation (weaker than VM)"
+                  ],
+                  [
+                    "Cross-OS Support",
+                    "Run Windows VM on Linux host freely",
+                    "Shares host kernel (Linux container on Linux kernel)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Linux Building Blocks: Docker relies on two Linux kernel features: `Namespaces` (isolation of PID, network, filesystem) and `cgroups` (control groups — limits CPU, RAM, I/O).",
+                "Image vs Container: A `Docker Image` is an immutable read-only blueprint (built from a `Dockerfile`); a `Container` is a live running instance of that image.",
+                "Kubernetes Pod: The smallest deployable unit in `Kubernetes` is a `Pod` (wraps 1 or more tightly coupled containers sharing IP/storage)."
+              ]
+            },
+            {
+              "heading": "4. Uptime Institute Data Center Tier I–IV Standards",
+              "intro": "Data center reliability is measured using the Uptime Institute's 4-Tier standard (`N` = minimum capacity needed to run IT load). Annual downtime figures below are computed on a standard 365-day year (`8,760 hours = 525,600 minutes`).",
+              "table": {
+                "headers": [
+                  "Tier Level",
+                  "Redundancy & Fault Design",
+                  "Availability %",
+                  "Max Downtime / Year"
+                ],
+                "rows": [
+                  [
+                    "Tier I (Basic)",
+                    "Single path, NO redundancy (`N`)",
+                    "`99.671%`",
+                    "`28.82 hrs` (`1,729.22 min`)"
+                  ],
+                  [
+                    "Tier II (Redundant Comp.)",
+                    "Single path + redundant components (`N+1`)",
+                    "`99.741%`",
+                    "`22.69 hrs` (`1,361.30 min`)"
+                  ],
+                  [
+                    "Tier III (Concurrently Maint.)",
+                    "Multiple paths (1 active, 1 passive); `N+1`",
+                    "`99.982%`",
+                    "`1.58 hrs` (`94.61 min`)"
+                  ],
+                  [
+                    "Tier IV (Fault Tolerant)",
+                    "Multiple active paths; `2N` or `2(N+1)`",
+                    "`99.995%`",
+                    "`0.44 hrs` (`26.28 min`)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Five Nines Benchmark: `99.999%` availability (`Five Nines`) permits only `5.26 min/year` (`0.09 hrs/year`) of downtime across all systems.",
+                "Bangladesh Context: Bangladesh's `National Data Center` at Kaliakoir (Gazipur, BCC) is famously certified as a `Tier IV` facility — engineered to survive single component/path failures with zero downtime.",
+                "Tier III Key Phrase: `Concurrently Maintainable` — you can shut down and service any power/cooling component without stopping IT operations. Tier IV adds `Fault Tolerant` (handles unplanned failures automatically)."
+              ]
+            },
+            {
+              "heading": "5. Load Balancing (L4 vs L7), CDN & Scaling",
+              "intro": "High-traffic banking portals and e-commerce platforms survive peak bursts using Load Balancers, Content Delivery Networks (`CDN`), and smart scaling strategies.",
+              "bullets": [
+                "L4 Load Balancer (Transport): Routes traffic using `IP address + TCP/UDP port` only (no packet payload inspection). Ultra-fast, low latency, TLS passthrough.",
+                "L7 Load Balancer (Application): Reads `HTTP/HTTPS headers, URL path, cookies` (e.g., send `/api/pay` to payment servers, `/images` to media servers). Supports TLS termination & WAF rules.",
+                "CDN (Content Delivery Network): Geographically distributed edge servers (`Cloudflare`, `Akamai`, `CloudFront`) caching static assets close to users to slash latency and absorb DDoS floods.",
+                "Vertical Scaling (Scale-Up): Adding more CPU/RAM/SSD to ONE existing machine. Simple, no distributed lock headaches — hits a hard physical ceiling and creates a `Single Point of Failure (SPOF)`.",
+                "Horizontal Scaling (Scale-Out): Adding MORE machines behind a load balancer. Virtually limitless capacity and high availability, but requires stateless apps and distributed data handling."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Tier III vs Tier IV: `Tier III` is `Concurrently Maintainable` (`99.982%`, `~1.58 hrs/yr`); `Tier IV` is `Fault Tolerant` (`99.995%`, `~26.28 min/yr`).",
+            "Hyper-V Classification: `Hyper-V` and `KVM` are `Type-1` (bare-metal) hypervisors, whereas `VirtualBox` and `VMware Workstation` are `Type-2` (hosted).",
+            "Docker Isolation Myth: Containers do NOT include a full Guest OS kernel — they share the `Host OS kernel`, so a Linux container cannot natively run on a pure Windows kernel without a Linux VM layer.",
+            "Shared Responsibility: Even in `SaaS`, the CUSTOMER still owns their `data, user accounts, and access permissions` (security IN the cloud vs OF the cloud!).",
+            "Scale-Up vs Scale-Out: `Vertical` = Scale-`Up` (bigger single box); `Horizontal` = Scale-`Out` (more boxes in parallel).",
+            "L4 vs L7 Routing: URL-based routing (`/login` vs `/static`) requires an `L7` (Application-layer) load balancer, NEVER `L4`."
+          ],
+          "quick_recap": [
+            "NIST 5 Traits: `On-demand self-service, Broad network access, Resource pooling, Rapid elasticity, Measured service`.",
+            "Service Ladder: `IaaS` (manage OS+) -> `PaaS` (manage code+data) -> `SaaS` (just use app+data).",
+            "Hypervisors: Type-1 (`ESXi, KVM, Hyper-V, Xen`) vs Type-2 (`VirtualBox, VMware Workstation`).",
+            "Docker Core: Shared host kernel + `namespaces` (isolation) + `cgroups` (resource limits); smallest K8s unit = `Pod`.",
+            "Data Center Tiers: I `99.671%` (`28.82h`), II `99.741%` (`22.69h`), III `99.982%` (`1.58h`), IV `99.995%` (`26.28m`), Five Nines `99.999%` (`5.26m`).",
+            "Traffic Layers: `L4` = IP/Port (faster); `L7` = HTTP URL/Header/Cookie (smarter)."
+          ]
+        },
+        {
+          "id": "se_ai_ml_emerging",
+          "number": 5,
+          "subject_id": 7,
+          "read_minutes": 10,
+          "priority": "Moderate",
+          "title_en": "AI, Machine Learning, Big Data, Blockchain & IoT Fundamentals",
+          "title_bn": "AI, মেশিন লার্নিং, বিগ ডেটা, ব্লকচেইন ও IoT",
+          "summary": "This modern-tech chapter covers the emerging topics appearing with growing frequency in Bangladesh Bank AD (ICT) and Combined Bank IT exams: ML learning paradigms, overfitting vs underfitting (bias-variance), a Python-verified Confusion Matrix & F1-Score banking fraud example, Transformers and LLMs, Big Data 5Vs with Hadoop vs Spark, Blockchain (hash chaining, Merkle Trees, PoW vs PoS), and IoT protocols (MQTT vs CoAP).",
+          "intuition": {
+            "title": "Big-Picture Analogy: Fraud Analyst, Library & Tamper-Proof Ledger",
+            "text": "Imagine training a junior Bangladesh Bank fraud analyst. Giving them past transactions already stamped `Fraud` or `Legit` is `Supervised Learning`; handing them unlabeled transactions and asking them to group unusual spending clusters is `Unsupervised Learning`; letting them earn points for catching fraud and lose points for blocking real customers is `Reinforcement Learning`. If the analyst memorizes yesterday's exact card numbers instead of learning general patterns, that's `Overfitting`. Meanwhile, `Blockchain` is a shared public ledger whose pages are stapled together by cryptographic hashes — alter even one digit on page 2, and every hash from page 2 to the end snaps instantly!"
+          },
+          "sections": [
+            {
+              "heading": "1. Machine Learning Paradigms Comparison",
+              "intro": "Artificial Intelligence (`AI`) is the broad goal of mimicking intelligent behavior; Machine Learning (`ML`) learns patterns from data without explicit if-else rules; Deep Learning (`DL`) is a subset of ML using multi-layer Artificial Neural Networks.",
+              "table": {
+                "headers": [
+                  "Paradigm",
+                  "Input Data Type",
+                  "Goal / Output",
+                  "Core Algorithms & Examples"
+                ],
+                "rows": [
+                  [
+                    "Supervised: Classification",
+                    "Labeled (discrete class)",
+                    "Predict category (`Fraud`/`Legit`, `Spam`/`Ham`)",
+                    "Logistic Regression, SVM, Decision Tree, Random Forest, k-NN"
+                  ],
+                  [
+                    "Supervised: Regression",
+                    "Labeled (continuous number)",
+                    "Predict numeric value (house price, credit score)",
+                    "Linear Regression, Ridge/Lasso, Random Forest Regressor"
+                  ],
+                  [
+                    "Unsupervised",
+                    "Unlabeled data",
+                    "Discover hidden structure, clusters, compression",
+                    "`K-Means` clustering, Hierarchical, `PCA` (dim. reduction), Apriori"
+                  ],
+                  [
+                    "Reinforcement (RL)",
+                    "Agent + Environment rewards",
+                    "Maximize cumulative long-term reward via trial",
+                    "Q-Learning, Deep Q-Network (`DQN`), PPO, AlphaGo, robotics"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Logistic Regression Trap: Despite the word `Regression` in its name, `Logistic Regression` is a `Classification` algorithm (outputs probabilities `0-1` using the `Sigmoid` function)!",
+                "k-NN vs K-Means: `k-NN` (k-Nearest Neighbors) is `Supervised` (lazy learner); `K-Means` is `Unsupervised` clustering (partitions data into `K` centroids)."
+              ]
+            },
+            {
+              "heading": "2. Overfitting vs Underfitting (Bias-Variance Tradeoff)",
+              "intro": "A model fails to generalize to unseen data in two opposite ways. Remember: `Bias` = error from overly simplistic assumptions; `Variance` = error from excessive sensitivity to small fluctuations in training data.",
+              "table": {
+                "headers": [
+                  "Condition",
+                  "Bias / Variance",
+                  "Train vs Test Error",
+                  "Proven Fixes"
+                ],
+                "rows": [
+                  [
+                    "Underfitting",
+                    "`High Bias`, Low Variance",
+                    "High train error & High test error",
+                    "Increase model complexity, add features, reduce regularization"
+                  ],
+                  [
+                    "Good Fit (Sweet Spot)",
+                    "Low Bias, Low Variance",
+                    "Low train error & Low test error",
+                    "Cross-validation (`k-fold`) confirms stability"
+                  ],
+                  [
+                    "Overfitting",
+                    "Low Bias, `High Variance`",
+                    "Very low train error, `HIGH test error`",
+                    "More data, `L1/L2` Regularization, `Dropout`, Pruning, Early Stopping"
+                  ]
+                ]
+              },
+              "bullets": [
+                "L1 (Lasso) vs L2 (Ridge): `L1` adds penalty `|w|` and drives unimportant weights to exact `0` (automatic feature selection); `L2` adds penalty `w^2` and shrinks weights smoothly near zero.",
+                "Dropout (Deep Learning): Randomly disables a fraction of neurons (e.g., `p = 0.5`) during each training step so the network cannot rely on fragile co-adapted paths."
+              ]
+            },
+            {
+              "heading": "3. Confusion Matrix & Banking Fraud Worked Example",
+              "intro": "For imbalanced classification (like rare banking fraud), `Accuracy` alone lies — a dummy model predicting `Legit` for everything can score `95%` accuracy while catching `0%` of fraud (`Accuracy Paradox`). Always compute `Precision`, `Recall`, and `F1-Score`!",
+              "code": "Worked Example — Bank Card Fraud Detection (1,000 Transactions):\n  Actual Fraud = 50 (5%),   Actual Legit = 950 (95%)\n  Confusion Matrix:  TP = 40,  FN = 10,  FP = 60,  TN = 890\n\n  Accuracy    = (TP + TN) / Total   = (40 + 890) / 1000 = 93.00%\n  Precision   = TP / (TP + FP)      = 40 / (40 + 60)    = 40.00%\n  Recall      = TP / (TP + FN)      = 40 / (40 + 10)    = 80.00%\n  Specificity = TN / (TN + FP)      = 890 / (890 + 60)  = 93.68%\n  F1-Score    = 2 * (P * R)/(P + R) = 2*(0.40*0.80)/1.20 = 53.33%\n\n  Accuracy Paradox Check:\n  A dumb model predicting 'LEGIT' for ALL 1,000 transactions gets:\n    Accuracy = 950 / 1000 = 95.00%  (beats our model's 93.00%!)\n    Recall   =   0 / 50   =  0.00%  (misses EVERY single fraud!)\n  Notice F1 (53.33%) < Arithmetic Mean ((40+80)/2 = 60.00%)\n  because the harmonic mean penalizes imbalance between P & R.",
+              "bullets": [
+                "When Recall Matters Most: Missing a positive case (`FN`) is catastrophic — fraud detection, cancer screening, malware detection.",
+                "When Precision Matters Most: False alarms (`FP`) are costly — spam filters (blocking an important bank OTP/job email), auto-freezing customer accounts."
+              ]
+            },
+            {
+              "heading": "4. Neural Networks, Transformers & LLMs Basics",
+              "intro": "Modern Generative AI (`GPT`, `Gemini`, `Claude`) runs on the `Transformer` architecture (2017, `Attention Is All You Need`), replacing slow sequential RNNs/LSTMs with parallel self-attention.",
+              "bullets": [
+                "Neural Net Core: Each neuron computes `y = activation(Sum(w_i * x_i) + b)`. Common activations: `ReLU` (`max(0, x)` — avoids vanishing gradient), `Sigmoid` (binary output), `Softmax` (multi-class probabilities summing to 1).",
+                "Backpropagation: Trains weights using the calculus chain rule to compute gradients of the loss function, updated via `Gradient Descent` (`SGD`, `Adam`).",
+                "Tokens & Embeddings: LLMs split text into subword `tokens` (roughly `~3/4` of an English word each) and map each token to a dense numeric vector (`embedding`) capturing semantic meaning.",
+                "Self-Attention Mechanism: Lets every token weigh its relevance to ALL other tokens in the context window simultaneously (e.g., resolving what `it` refers to in a long sentence).",
+                "Hallucination & RAG: LLMs predict next-token probabilities and can fabricate confident falsehoods (`hallucinations`). `RAG` (Retrieval-Augmented Generation) grounds answers in verified external documents before generating."
+              ]
+            },
+            {
+              "heading": "5. Big Data (5Vs, Hadoop vs Spark), Blockchain & IoT",
+              "intro": "Large-scale distributed systems power modern fintech analytics, immutable interbank ledgers, and connected sensors.",
+              "table": {
+                "headers": [
+                  "Dimension",
+                  "Apache Hadoop (HDFS + MapReduce)",
+                  "Apache Spark"
+                ],
+                "rows": [
+                  [
+                    "Processing Engine",
+                    "Disk-based batch (`MapReduce` writes intermediate steps to disk)",
+                    "`In-memory` (`RDD` / `DataFrame` — up to `100x` faster in RAM)"
+                  ],
+                  [
+                    "Workload Style",
+                    "Offline batch processing only",
+                    "Batch + Real-time Streaming + MLlib + SQL + Graph"
+                  ],
+                  [
+                    "Cost / Hardware",
+                    "Cheap commodity HDD clusters",
+                    "Needs more RAM (can fall back to disk if needed)"
+                  ],
+                  [
+                    "Storage Layer",
+                    "Native `HDFS` (default `128 MB` block, `3x` replication)",
+                    "Compute engine only (reads HDFS, S3, Kafka, DBs)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Big Data 5Vs: `Volume` (massive scale — TB/PB), `Velocity` (high ingestion speed), `Variety` (structured, semi-structured JSON/XML, unstructured video), `Veracity` (data quality/trust), `Value` (business insight).",
+                "Blockchain Structure: An append-only, distributed, immutable ledger where each block stores transactions summarized in a `Merkle Tree` root hash, timestamp, nonce, and the `Previous Block's SHA-256 Hash` (hash chaining).",
+                "PoW vs PoS Consensus: `Proof of Work (PoW)` (Bitcoin) requires miners to solve costly cryptographic puzzles — high energy use. `Proof of Stake (PoS)` (Ethereum post-Merge) selects validators proportional to staked coins — `>99%` lower energy.",
+                "Smart Contracts: Self-executing code stored on-chain (`Solidity` on Ethereum) that automatically enforces contract terms when conditions are met without intermediaries.",
+                "IoT Protocols - MQTT vs CoAP: `MQTT` uses lightweight `Publish/Subscribe` via a central broker over `TCP` (port `1883` / TLS `8883`, 3 QoS levels). `CoAP` is a REST-like (`GET/PUT/POST/DELETE`) protocol built for constrained devices over `UDP` (port `5683`)."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "Logistic Regression Trap: It is a `Classification` algorithm (predicts binary classes via Sigmoid), NOT a continuous Regression algorithm!",
+            "Overfitting Signature: Very high `training` accuracy + low `test` accuracy = `Overfitting` (`High Variance`, Low Bias).",
+            "Precision vs Recall: `Precision` denominator is predicted positives (`TP + FP`); `Recall` denominator is actual positives (`TP + FN`).",
+            "Accuracy Paradox: On `95%` legitimate bank data, predicting `Legit` always gives `95%` accuracy yet `0%` fraud recall — rely on `F1 / PR-AUC` instead!",
+            "Spark Storage Myth: `Apache Spark` is a compute engine, NOT a distributed file system (it commonly runs on top of `HDFS` or cloud object storage).",
+            "MQTT vs CoAP Transport: `MQTT` runs over `TCP` (Pub/Sub with broker); `CoAP` runs over `UDP` (REST-like request/response)."
+          ],
+          "quick_recap": [
+            "ML Split: `Supervised` (labeled: Class/Reg), `Unsupervised` (unlabeled: `K-Means, PCA`), `RL` (rewards/penalties).",
+            "Bias-Variance: `Underfit` = High Bias; `Overfit` = High Variance (fix: more data, `L1/L2`, `Dropout`, Cross-Val).",
+            "Fraud Example (TP=40, FN=10, FP=60, TN=890): Acc `93.00%`, Prec `40.00%`, Rec `80.00%`, Spec `93.68%`, F1 `53.33%`.",
+            "F1 Formula: `2 * P * R / (P + R)` — harmonic mean penalizes imbalance strictly below arithmetic mean.",
+            "Big Data 5Vs: `Volume, Velocity, Variety, Veracity, Value`; `Spark` = in-memory compute vs `MapReduce` = disk batch.",
+            "Blockchain Core: Hash chaining (`prev_hash`) + `Merkle Tree` + Consensus (`PoW` vs `PoS`) + `Smart Contracts`.",
+            "IoT Duo: `MQTT` = Pub/Sub over `TCP` (`1883`); `CoAP` = REST-like over `UDP` (`5683`)."
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": 8,
+      "title_en": "Banking ICT, Payment Systems & BB Guidelines",
+      "title_bn": "ব্যাংকিং আইসিটি, পেমেন্ট সিস্টেম ও বাংলাদেশ ব্যাংক গাইডলাইন",
+      "short_label": "Banking ICT & BB",
+      "chapters": [
+        {
+          "id": "bank_cbs_channels",
+          "number": 1,
+          "subject_id": 8,
+          "read_minutes": 11,
+          "priority": "Tier 1 — Must-Master (BB ICT & Viva Core)",
+          "title_en": "Core Banking Systems (CBS), ATM/POS, EMV Cards & Digital Banking",
+          "title_bn": "কোর ব্যাংকিং সিস্টেম (CBS), ATM/POS, EMV ও ডিজিটাল চ্যানেল",
+          "summary": "Master centralized Core Banking System (CBS) architecture, self-service banking channels (ATM, CDM, CRM, POS, mobile/web apps), EMV chip cryptography vs magnetic stripe cloning, ISO 8583 financial messaging (MTI, Bitmap, Data Elements), 3D Secure and tokenization, and Bangladesh Bank e-KYC onboarding workflows.",
+          "intuition": {
+            "title": "Real-World Analogy: One Master Ledger, Many Service Counters",
+            "text": "Imagine a bank before CBS: every branch kept its own separate paper ledger, so a customer who opened an account in Motijheel could not withdraw money in Sylhet. A Core Banking System (`CBS`) replaces those isolated branch books with one giant, real-time master ledger inside the central Data Center. Every branch teller desk, `ATM`, `CRM`, `POS` terminal, and mobile banking app is simply a smart counter connected to that single ledger through a secure translator called the Payment Switch (`ISO 8583`). When you swipe or tap an `EMV` chip card, the chip acts like a tiny locked calculator that signs each purchase with a one-time secret stamp (`ARQC`) — unlike an old magnetic stripe card, which just repeats the same static printed signature that any skimmer can photocopy."
+          },
+          "sections": [
+            {
+              "heading": "1. Centralized CBS Architecture & Major Platforms in Bangladesh",
+              "intro": "A Core Banking System (`CBS`) is a centralized back-end platform that maintains customer accounts, deposits, loans, interest calculation, General Ledger (`GL`) postings, and real-time balance updates across all branches — enabling the classic motto of `Anywhere, Anytime Banking` (`CORE` = Centralized Online Real-time Exchange).",
+              "code": "Centralized CBS Multi-Tier Architecture:\n\n  [ Delivery Channels ]\n   Branch Teller | ATM / CDM / CRM | POS | Internet & Mobile App | Agent\n         |              |             |              |\n         +--------------+------+------+--------------+\n                               |\n                               v   (TLS / VPN / HSM-Encrypted Links)\n  [ Middleware, API Gateway & Payment Switch ]\n   - Translates channel messages into ISO 8583 / REST APIs\n   - Routes ATM/POS card requests, verifies PIN via HSM\n   - Enforces rate limits, MFA, and fraud rules\n                               |\n                               v\n  [ Core Banking Engine (Application Servers) ]\n   - Customer Info File (CIF), Deposits, Loans, Trade Finance\n   - Interest/Fee Engine, End-of-Day (EOD) & Start-of-Day (SOD) Batch\n   - Maker-Checker workflow & RBAC enforcement\n                               |\n                               v\n  [ Centralized Database & General Ledger (GL) ]\n   - ACID-compliant primary RDBMS at DC (+ replicated DRS)\n   - Single source of truth for real-time balances & Double-Entry GL",
+              "bullets": [
+                "Real-Time ACID Updates: Every deposit or transfer updates the customer balance and `GL` inside an atomic database transaction — preventing double-spending across channels.",
+                "EOD and BOD Processing: `EOD` (End-of-Day) calculates daily interest accrual, fees, standing instructions, and trial balances; `BOD` (Beginning-of-Day) opens the next business date.",
+                "CIF vs Account: One `CIF` (Customer Information File) stores unique customer KYC identity once, linking multiple savings, FDR, loan, or card accounts underneath.",
+                "Global CBS Used in BD: `Temenos T24` (Transact), `Oracle FLEXCUBE`, and `Infosys Finacle` are widely deployed across leading commercial and state-owned banks in Bangladesh.",
+                "Local CBS Platforms: `Flora Bank`, `Ababil` (Islamic banking core by Millennium), and `BankUltimus` (Leads Corporation) are prominent locally developed CBS solutions used in BD."
+              ]
+            },
+            {
+              "heading": "2. Self-Service & Digital Delivery Channel Comparison",
+              "intro": "Banks combine physical self-service terminals with online channels to cut branch queues and serve customers 24×7. Examiners love testing the exact functional difference between `ATM`, `CDM`, and `CRM` (Cash Recycler Machine).",
+              "table": {
+                "headers": [
+                  "Channel",
+                  "Primary Function",
+                  "Cash Handling",
+                  "Key Hardware / Protocol"
+                ],
+                "rows": [
+                  [
+                    "ATM (Automated Teller Machine)",
+                    "Cash withdrawal, balance inquiry, mini-statement, PIN change",
+                    "Dispenses only (separate cassette replenishment needed)",
+                    "Card reader, EPP (Encrypted PIN Pad), HSM link, ISO 8583"
+                  ],
+                  [
+                    "CDM (Cash Deposit Machine)",
+                    "Instant cash deposit into own or third-party bank account",
+                    "Accepts and validates notes only (cannot dispense)",
+                    "Optical note validator, counterfeit check, deposit cassette"
+                  ],
+                  [
+                    "CRM (Cash Recycler Machine)",
+                    "Both cash withdrawal AND real-time cash deposit",
+                    "Recycles deposited notes back for withdrawals (saves trips)",
+                    "Bi-directional note sorter, recycler cassettes, ISO 8583"
+                  ],
+                  [
+                    "POS (Point of Sale)",
+                    "Merchant retail payment for goods and services",
+                    "Cashless digital debit/credit settlement",
+                    "EMV chip/NFC contactless reader, receipt printer, ISO 8583"
+                  ],
+                  [
+                    "Internet & Mobile Banking",
+                    "Fund transfer, bill pay, FDR/DPS, card controls, statements",
+                    "Cashless (bank app / web browser portal)",
+                    "HTTPS/TLS, REST API Gateway, OAuth/JWT, 2FA/OTP/Biometric"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. EMV Chip vs Magnetic Stripe, 3D Secure & Tokenization",
+              "intro": "Magnetic stripe cards store fixed account data in plain readable tracks — making them easy targets for `skimming` (copying card data with a hidden reader) and `cloning`. `EMV` (Europay, Mastercard, Visa) chip cards solved this by putting a tamper-resistant microprocessor inside the card.",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Magnetic Stripe Card",
+                  "EMV Chip Card (Contact / Contactless)"
+                ],
+                "rows": [
+                  [
+                    "Data Stored",
+                    "Static track data (PAN, expiry, service code)",
+                    "Encrypted microprocessor with secret symmetric keys"
+                  ],
+                  [
+                    "Per-Transaction Proof",
+                    "None — identical data sent every single time",
+                    "Dynamic ARQC cryptogram unique to each transaction"
+                  ],
+                  [
+                    "Cloning / Skimming Risk",
+                    "Very High — easily copied with cheap skimmers",
+                    "Extremely Low — secret key never leaves the chip"
+                  ],
+                  [
+                    "Offline Verification",
+                    "Not securely possible",
+                    "Supported via SDA, DDA, or CDA authentication"
+                  ],
+                  [
+                    "Card-Not-Present (Online)",
+                    "Vulnerable if PAN/CVV leaked",
+                    "Needs 3D Secure (OTP/2FA) or Network Tokenization"
+                  ]
+                ]
+              },
+              "bullets": [
+                "ARQC and ARPC Flow: Card chip generates `ARQC` (Authorization Request Cryptogram) using secret key + amount + counter; issuer bank verifies and returns `ARPC` (Authorization Response Cryptogram).",
+                "3D Secure (3DS / 3DS2): Adds an issuer authentication step (e.g., `OTP`, app push, or biometric 2FA) for online Card-Not-Present (`CNP`) purchases across `Merchant`, `Acquirer`, and `Issuer` domains.",
+                "Payment Tokenization: Replaces the real 16-digit `PAN` (Primary Account Number) with a surrogate `Token` stored in merchant systems or mobile wallets — making stolen tokens useless elsewhere.",
+                "HSM (Hardware Security Module): Dedicated tamper-resistant cryptographic appliance that stores master keys and verifies card `PIN` blocks and `ARQC` cryptograms securely (never in plain software RAM)."
+              ]
+            },
+            {
+              "heading": "4. ISO 8583 Financial Transaction Messaging Standard",
+              "intro": "`ISO 8583` is the universal binary/text message standard spoken between `ATM`/`POS` terminals, payment switches (like `NPSB`), card networks (Visa/Mastercard), and the bank's CBS. Every `ISO 8583` message has exactly three core parts: `MTI`, `Bitmap`, and `Data Elements`.",
+              "code": "ISO 8583 Message Anatomy:\n\n  +---------+------------------+----------------------------------+\n  |   MTI   |      Bitmap      |       Data Elements (DE)         |\n  | 4 digits| 64 or 128 bits   | Variable fields indicated by 1s  |\n  +---------+------------------+----------------------------------+\n\n  MTI = d1 d2 d3 d4  (Example: 0 2 0 0)\n   d1 (Version)  : 0 = 1987, 1 = 1993, 2 = 2003\n   d2 (Class)    : 1 = Authorization, 2 = Financial, 4 = Reversal,\n                   8 = Network Management (echo/sign-on)\n   d3 (Function) : 0 = Request, 1 = Request Response,\n                   2 = Advice,  3 = Advice Response\n   d4 (Origin)   : 0 = Acquirer, 1 = Acquirer Repeat, 2 = Issuer",
+              "table": {
+                "headers": [
+                  "Common MTI / DE",
+                  "Meaning in Card / ATM Processing",
+                  "Typical Example"
+                ],
+                "rows": [
+                  [
+                    "MTI 0100 / 0110",
+                    "Authorization Request / Response (no immediate settlement)",
+                    "Hotel/fuel card pre-authorization or balance hold"
+                  ],
+                  [
+                    "MTI 0200 / 0210",
+                    "Financial Transaction Request / Response (immediate debit)",
+                    "ATM cash withdrawal or POS retail purchase"
+                  ],
+                  [
+                    "MTI 0400 / 0420",
+                    "Reversal Request / Advice (undo incomplete debit)",
+                    "ATM timed out or failed to dispense cash"
+                  ],
+                  [
+                    "MTI 0800 / 0810",
+                    "Network Management Request / Response",
+                    "Switch heartbeat echo test, key exchange, sign-on"
+                  ],
+                  [
+                    "Bitmap (Primary / Secondary)",
+                    "64-bit mask flags DE 1–64; if bit 1 = 1, 2nd bitmap flags DE 65–128",
+                    "Compactly skips unused fields to save bandwidth"
+                  ],
+                  [
+                    "Key Data Elements (DE)",
+                    "DE 2 = PAN, DE 3 = Processing Code, DE 4 = Amount, DE 11 = STAN, DE 39 = Response Code",
+                    "DE 39 = '00' means Approved; '51' Insufficient Funds"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "5. Electronic KYC (e-KYC) & Digital Channel Security",
+              "intro": "Issued in January 2020 (BFIU Circular No. 25), the Bangladesh Bank `e-KYC` Guideline revolutionized digital account onboarding by replacing thick paper forms with instant `NID`-based electronic identity verification.",
+              "bullets": [
+                "Simplified e-KYC: Used for low-risk accounts with transaction/balance caps; requires `NID` OCR capture, customer live photo/selfie match, and automated verification against the Election Commission (`EC`) NID server.",
+                "Regular e-KYC: Used for full-featured bank accounts without simplified caps; collects full KYC profile, source of funds, nominee details, and stronger verification including biometric fingerprint or live face-liveness checks.",
+                "Liveness Detection: AI anti-spoofing step (blink, head turn, 3D depth) ensures a real living person is in front of the camera — blocking printed photos or replayed videos.",
+                "OCR & EC NID API: Optical Character Recognition extracts `NID` number and DOB from the card; the bank matches data and biometric hash directly with the `EC` database via secure API.",
+                "Channel Security Controls: `MFA` (something you know + have + are), device binding, session timeout, `SIM`-swap alerts, encrypted API payloads, and real-time velocity/anomaly monitoring protect digital banking apps."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "CDM vs CRM Trap: A `CDM` only ACCEPTS cash deposits; only a `CRM` (Cash Recycler Machine) both accepts deposits AND re-dispenses those notes as withdrawals.",
+            "EMV Does Not Stop Online Fraud: An `EMV` chip only prevents card cloning during card-present (`ATM`/`POS`) transactions; online (`CNP`) purchases still need `3D Secure` (`OTP`/2FA) or `tokenization`.",
+            "MTI 0100 vs 0200 Trap: `0100` is an Authorization Request (reserves/holds funds), whereas `0200` is a Financial Transaction Request (actually posts debit/credit). `0400`/`0420` is Reversal, `0800` is Network Echo.",
+            "Bitmap Bit 1 Rule: If Bit 1 of the Primary 64-bit `ISO 8583` Bitmap is `1`, a Secondary 64-bit Bitmap is present (extending fields to `DE 128`). Bit 1 does NOT hold card data!",
+            "DE 39 Response Code: In `ISO 8583`, `DE 39 = 00` means Approved; `DE 11` is `STAN` (System Trace Audit Number) used to match requests with responses and reversals.",
+            "Regular vs Simplified e-KYC: Simplified `e-KYC` is capped for low-risk accounts; full unrestricted bank accounts require Regular `e-KYC` with full CDD (Customer Due Diligence)."
+          ],
+          "quick_recap": [
+            "CBS Core Goal: Centralized database + single `GL` enabling `Anywhere, Anytime Banking`; BD platforms include `T24`, `FLEXCUBE`, `Finacle`, `Flora Bank`, `Ababil`, and `BankUltimus`.",
+            "EMV Defense: Replaces static magnetic stripe data with a dynamic per-transaction `ARQC` cryptogram verified via `HSM`.",
+            "ISO 8583 Trio: Every message = 4-digit `MTI` + `64/128-bit Bitmap` + `Data Elements` (`DE 2` PAN, `DE 4` Amount, `DE 11` STAN, `DE 39` Response Code).",
+            "Online Card Safety: `3D Secure` adds issuer 2FA for `CNP` transactions; `Tokenization` swaps real `PAN` for a harmless surrogate token.",
+            "e-KYC (Jan 2020): BFIU/BB framework combining `NID OCR`, liveness/biometric selfie or fingerprint, and direct `EC NID` server matching (`Simplified` vs `Regular`)."
+          ]
+        },
+        {
+          "id": "bank_payment_systems",
+          "number": 2,
+          "subject_id": 8,
+          "read_minutes": 12,
+          "priority": "Tier 1 — Must-Master (BB ICT & Viva Core)",
+          "title_en": "Bangladesh Bank Payment Systems: BEFTN, RTGS, NPSB, BACPS, Bangla QR & SWIFT",
+          "title_bn": "বাংলাদেশ ব্যাংক পেমেন্ট সিস্টেম (BEFTN, RTGS, NPSB, BACPS, Bangla QR, SWIFT)",
+          "summary": "Compare every national clearing and settlement rail operated or overseen by Bangladesh Bank — BACPS, BEFTN, BD-RTGS, NPSB, Bangla QR, Binimoy (IDTP), MFS, and SWIFT — alongside ecosystem architecture, SWIFT BIC/MT/ISO 20022 (MX) formats, and practical transaction-routing scenarios.",
+          "intuition": {
+            "title": "Real-World Analogy: Bangladesh's Financial Highway Network",
+            "text": "Think of Bangladesh Bank as the national traffic control hub connecting every bank's money roads. Paper cheques travel along `BACPS` (scanned and cleared digitally without carrying physical trucks of paper). Monthly bulk salaries travel like a scheduled cargo train on `BEFTN` (batched, cheap, net-settled). Urgent multimillion-Taka treasury transfers take an armored expressway called `BD-RTGS` (one-by-one, instant, irreversible, gross settlement). Everyday card swipes, ATM cash, and 24×7 app transfers zip through `NPSB`, while small shopkeepers accept any bank or MFS app using one unified `Bangla QR` sticker. And when money crosses borders, banks send encrypted instructions over `SWIFT` — which is strictly the postal telegraph network, NOT the truck that carries the cash!"
+          },
+          "sections": [
+            {
+              "heading": "1. Bangladesh Bank Payment Ecosystem Architecture",
+              "intro": "Notice how Bangladesh Bank sits at the clearing and settlement center: commercial banks maintain settlement accounts at the central bank so final net or gross positions are settled directly in central bank money (zero counterparty credit risk).",
+              "code": "Bangladesh Bank Central Clearing & Settlement Ecosystem:\n\n   [Commercial Banks]   [Islamic & Specialized Banks]   [Govt / Customs]\n            |                         |                        |\n            +-------------------------+------------------------+\n                                      |\n                                      v\n        +===========================================================+\n        |        BANGLADESH BANK PAYMENT SYSTEMS DEPARTMENT         |\n        |                                                           |\n        |  1. BACH (Automated Clearing House)                       |\n        |     |-- BACPS  (MICR Cheque Imaging & Truncation)         |\n        |     |-- BEFTN  (Bulk Electronic Credit/Debit, Net)        |\n        |                                                           |\n        |  2. BD-RTGS    (Real-Time Gross, High-Value & Multi-Curr) |\n        |  3. NPSB       (National Switch: ATM / POS / IBFT 24x7)   |\n        |  4. Binimoy    (IDTP: Bank <-> MFS <-> PSP Interop)       |\n        |  5. Bangla QR  (Unified Interoperable Merchant QR Std)    |\n        +===========================================================+\n                         |                           |\n                         v                           v\n              [MFS: bKash/Nagad/Rocket/Upay]    [SWIFT Network]\n               (Wallet-based retail rails)      (Cross-border messaging;\n                                                 settled via Nostro/Vostro)"
+            },
+            {
+              "heading": "2. Master Comparison Table: All Payment Rails in Bangladesh",
+              "intro": "Memorize launch years, settlement style (`Net` vs `Gross`), transaction type, and minimum thresholds — these exact columns generate the highest number of BB AD (ICT) MCQs and viva questions.",
+              "table": {
+                "headers": [
+                  "System / Rail",
+                  "Launch & Parent",
+                  "Settlement Mode",
+                  "Key Use Case & Standard Rules"
+                ],
+                "rows": [
+                  [
+                    "BACPS",
+                    "Oct 2010 (under BACH)",
+                    "Deferred Net Settlement (batch sessions)",
+                    "Paper MICR cheque, pay order & demand draft via CIT (Cheque Imaging & Truncation); Regular & High-Value sessions"
+                  ],
+                  [
+                    "BEFTN",
+                    "Feb 2011 (under BACH)",
+                    "Deferred Net Settlement (batch credits/debits)",
+                    "Bulk salary, pension, dividends, utility auto-debit; paperless, low/no fee, not instant (session-based)"
+                  ],
+                  [
+                    "BD-RTGS",
+                    "Oct 2015 (BB direct)",
+                    "Real-Time Gross Settlement (1-by-1, irrevocable)",
+                    "Urgent high-value transfers; min BDT 1,00,000 (1 lakh) for normal BDT customer txn; govt/tax & FCY exempt"
+                  ],
+                  [
+                    "NPSB",
+                    "Dec 2012 (BB switch)",
+                    "Real-time switch authorization; periodic net settlement",
+                    "Interbank ATM, POS, and 24x7 IBFT (Internet Banking Fund Transfer) across member banks"
+                  ],
+                  [
+                    "Bangla QR",
+                    "Jan 2023 (interoperable launch)",
+                    "Uses underlying bank/MFS/card rails",
+                    "EMVCo-based unified national merchant QR; customer scans once from any member bank or MFS app"
+                  ],
+                  [
+                    "Binimoy (IDTP)",
+                    "Nov 2022 (Govt / BB)",
+                    "Real-time interoperable digital platform",
+                    "Connects Bank <-> MFS <-> PSP using virtual IDs (alias-based Direct Pay / Request to Pay)"
+                  ],
+                  [
+                    "MFS (bKash, Nagad, Rocket, Upay)",
+                    "2011 onward (BB licensed)",
+                    "Real-time wallet ledger; trust-cum-settlement bank A/C",
+                    "Branchless mobile wallets: cash-in/out via agents, P2P, merchant pay, utility & remittance disbursement"
+                  ],
+                  [
+                    "SWIFT",
+                    "1973 global (Belgian co-op)",
+                    "Messaging ONLY (NO fund settlement!)",
+                    "Encrypted cross-border payment & LC instructions; actual cash settles via Nostro/Vostro correspondent accounts"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. Key Operational Concepts: CIT, Gross vs Net & Nostro/Vostro",
+              "intro": "Examiners routinely ask you to explain the mechanism behind each payment rail in 2–3 crisp sentences during written and viva tests.",
+              "bullets": [
+                "BACH Twin Pillars: `BACH` (Bangladesh Automated Clearing House) houses TWO systems: `BACPS` (cheques) and `BEFTN` (electronic batch EFT) — never confuse BACH as only cheques!",
+                "MICR & CIT in BACPS: `MICR` (Magnetic Ink Character Recognition) encodes cheque number, routing number, and account info; `CIT` sends front/rear digital images electronically instead of physical paper.",
+                "DNS vs RTGS: `DNS` (Deferred Net Settlement) offsets mutual bank debts at session end to save liquidity; `RTGS` settles each transaction individually and irrevocably immediately (eliminating settlement risk).",
+                "Multi-Currency BD-RTGS: Beyond `BDT`, `BD-RTGS` also supports domestic foreign currency clearing (such as `USD`, `EUR`, `GBP`, `JPY`, `CAD`, `CNY`).",
+                "Nostro vs Vostro (Cross-Border): `Nostro` = \"our money held at your bank\" (e.g., Sonali Bank's USD account at a US bank); `Vostro` = \"your money held at our bank\" (same account from the foreign bank's view).",
+                "SWIFT Messaging Role: `SWIFT` (Society for Worldwide Interbank Financial Telecommunication) never moves physical cash or holds accounts — it only carries standardized authenticated financial messages."
+              ]
+            },
+            {
+              "heading": "4. SWIFT BIC Format & Legacy MT vs ISO 20022 (MX)",
+              "intro": "Every bank connected to `SWIFT` has a unique `BIC` (Business Identifier Code, also called SWIFT Code) of either `8` characters (head office) or `11` characters (specific branch). Global banks are also migrating from rigid `MT` text messages to rich XML-based `ISO 20022` (`MX`) messages.",
+              "code": "SWIFT BIC Structure Example: BBHOBDDHXXX (11 characters)\n\n  [ B B H O ] [ B D ] [ D H ] [ X X X ]\n    4 chars   2 chars 2 chars  3 chars\n    Bank Code Country Location Branch Code (optional)\n\n  - BBHO : Institution / Bank Code (Bangladesh Bank Head Office)\n  - BD   : Country Code (ISO 3166-1 alpha-2 = Bangladesh)\n  - DH   : Location Code (Dhaka)\n  - XXX  : Branch Code ('XXX' = Primary / Head Office;\n           omitting branch code gives the 8-char BIC8: BBHOBDDH)",
+              "table": {
+                "headers": [
+                  "Message Feature",
+                  "Legacy SWIFT MT (FIN)",
+                  "ISO 20022 MX (CBPR+)"
+                ],
+                "rows": [
+                  [
+                    "Data Format",
+                    "Fixed, unstructured plain-text tags (:20:, :59:)",
+                    "Structured, self-describing XML schema"
+                  ],
+                  [
+                    "Single Customer Transfer",
+                    "MT103",
+                    "pacs.008 (FI to FI Customer Credit Transfer)"
+                  ],
+                  [
+                    "Bank-to-Bank Transfer",
+                    "MT202 / MT202 COV",
+                    "pacs.009 (FI Credit Transfer)"
+                  ],
+                  [
+                    "Data Richness & AML",
+                    "Truncated names/addresses; high false-positive alerts",
+                    "Rich structured address, purpose & LEI codes; better AML/STP"
+                  ],
+                  [
+                    "Global Interop",
+                    "Legacy financial text standard (phasing out for CBPR+)",
+                    "Modern global standard unifying RTGS & cross-border rails"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "5. Worked Scenario Guide: Which Payment Rail Should You Pick?",
+              "intro": "Applied BB AD (ICT) questions often give you a real banking transaction and ask you to pick the single best rail and justify why.",
+              "table": {
+                "headers": [
+                  "Banking Scenario",
+                  "Best Payment Rail",
+                  "Reason / Exam Justification"
+                ],
+                "rows": [
+                  [
+                    "Urgent BDT 5 crore interbank treasury transfer",
+                    "BD-RTGS",
+                    "Exceeds BDT 1 lakh minimum; needs instant irrevocable gross settlement"
+                  ],
+                  [
+                    "Company paying monthly salaries to 2,000 staff across banks",
+                    "BEFTN",
+                    "Low-cost bulk batch electronic credit; instant real-time not required"
+                  ],
+                  [
+                    "Customer deposits a BDT 50,000 paper cheque from another bank",
+                    "BACPS (BACH)",
+                    "Paper instrument cleared digitally via MICR + CIT imaging"
+                  ],
+                  [
+                    "Customer pays BDT 4,500 at 11:30 PM via bank app to another bank",
+                    "NPSB (IBFT)",
+                    "24x7 real-time interbank retail transfer below RTGS minimum"
+                  ],
+                  [
+                    "Tea shop accepts payment from any bank or MFS mobile app",
+                    "Bangla QR",
+                    "Single unified interoperable merchant QR eliminates multiple stickers"
+                  ],
+                  [
+                    "Paying USD 100,000 to settle an overseas export/import LC",
+                    "SWIFT (MT103 / pacs.008 / MT700)",
+                    "Standard authenticated cross-border message + Nostro/Vostro settlement"
+                  ],
+                  [
+                    "Paying BDT 12,000 customs duty / govt tax via RTGS",
+                    "BD-RTGS (Exempt)",
+                    "Govt/tax/customs payments have NO BDT 1 lakh minimum floor"
+                  ]
+                ]
+              }
+            }
+          ],
+          "exam_traps": [
+            "SWIFT Does Not Settle Money: `SWIFT` is strictly a secure messaging network (`MT`/`MX`), NOT a clearinghouse or cash transfer rail. Actual funds settle through `Nostro`/`Vostro` correspondent accounts.",
+            "RTGS Minimum Threshold Trap: Standard customer `BDT` transfers via `BD-RTGS` require at least `BDT 1,00,000` (1 lakh), but government/tax/customs payments and foreign currency transfers are exempt from this floor.",
+            "BACH Equals BACPS Plus BEFTN: `BACH` is NOT just cheque clearing — it is the umbrella platform containing both `BACPS` (cheques) and `BEFTN` (bulk electronic credits/debits).",
+            "BEFTN vs NPSB Speed Trap: `BEFTN` is session-based deferred net batch processing (cheaper, great for payroll), NOT 24×7 instant like `NPSB` IBFT.",
+            "BIC Length Trap: A valid `SWIFT BIC` is ALWAYS `8` or `11` characters (`4 Bank + 2 Country + 2 Location [+ 3 Branch]`) — never 9 or 10 characters!",
+            "MT103 vs pacs.008 Mapping: Under `ISO 20022`, `pacs.008` replaces `MT103` (customer credit transfer), while `pacs.009` replaces `MT202` (bank-to-bank transfer). `MT700` is for issuing a Letter of Credit (`LC`)."
+          ],
+          "quick_recap": [
+            "Key Launch Years: `BACPS` Oct 2010, `BEFTN` Feb 2011, `NPSB` Dec 2012, `BD-RTGS` Oct 2015, `Binimoy` Nov 2022, `Bangla QR` Jan 2023.",
+            "Gross vs Net: `BD-RTGS` settles 1-by-1 immediately & irrevocably (`>= BDT 1 lakh` normal txn); `BACPS` & `BEFTN` use Deferred Net Settlement (`DNS`).",
+            "BACH Structure: Houses `BACPS` (`MICR` + `CIT` cheque imaging) and `BEFTN` (paperless batch salaries/dividends/debits).",
+            "SWIFT Anatomy: `BBBB CC LL [bbb]` (`8` or `11` chars, e.g., `BBHOBDDHXXX`); messaging only, settled via `Nostro`/`Vostro` accounts.",
+            "ISO 20022 Migration: Moves cross-border & RTGS messaging from rigid text `MT` (`MT103`/`MT202`) to structured XML `MX` (`pacs.008`/`pacs.009`)."
+          ]
+        },
+        {
+          "id": "bank_bb_ict_guideline",
+          "number": 3,
+          "subject_id": 8,
+          "read_minutes": 11,
+          "priority": "Tier 1 — Must-Master (BB ICT & Viva Core)",
+          "title_en": "Bangladesh Bank ICT Security Guideline (v4.0), PCI-DSS, ISO 27001 & IS Audit",
+          "title_bn": "বাংলাদেশ ব্যাংক ICT সিকিউরিটি গাইডলাইন (v4.0), PCI-DSS ও ISO 27001",
+          "summary": "Understand Bangladesh Bank Guideline on ICT Security v4.0 (May 2023) governance hierarchy, mandatory controls (SOC/SIEM, VAPT, Maker-Checker, PAM, DLP), global compliance standards (PCI-DSS, ISO/IEC 27001, SWIFT CSP, COBIT, NIST CSF), and Information Systems (IS) Audit fundamentals.",
+          "intuition": {
+            "title": "Real-World Analogy: Why the Referee Never Plays on the Same Team",
+            "text": "Imagine letting the branch manager who approves loans also audit his own vault — mistakes and fraud would stay hidden forever! That single principle explains almost every rule inside Bangladesh Bank's `ICT Security Guideline v4.0`. The `CIO` (IT Operations) builds and runs the bank's systems (playing offense), while the independent `CISO` (Information Security) monitors, challenges, and polices them (acting as the referee) — reporting directly to risk governance rather than to the `CIO`. Inside daily banking, `Maker-Checker` forces two pairs of eyes on every critical action, `SIEM`/`SOC` acts like a 24×7 CCTV control room for digital logs, and `IS Audit` independently verifies that every lock, log, and backup actually works."
+          },
+          "sections": [
+            {
+              "heading": "1. BB ICT Security Guideline v4.0 (May 2023) Governance Hierarchy",
+              "intro": "Published in `May 2023` (following earlier versions in 2005, 2010, and 2015), `Guideline on ICT Security for Banks and NBFIs, Version 4.0` sets the mandatory baseline for cyber resilience, governance, risk management, digital banking, cloud, and outsourcing across Bangladesh's financial sector.",
+              "code": "BB ICT Security Guideline v4.0 Governance & Independence Model:\n\n                 [ Board of Directors ]\n                           |\n                           v\n       [ Board Risk Management Committee (BRMC) ]\n         - Ultimate oversight of ICT & cyber risk\n                           |\n            +--------------+--------------+\n            |                             |\n            v                             v\n  [ IT Steering Committee ]     [ IT Security Committee ]\n   - Aligns IT with business     - Approves security policies\n   - Approves IT budget/projects - Tracks VAPT, SOC & incidents\n            |                             |\n            v                             v\n  [ CIO / Head of IT ]          [ Independent CISO ]\n   - Builds & runs CBS/Infra     - Security monitoring, SOC, GRC\n   - Operations & Availability   - Reports separately from CIO!\n            |                             |\n   (Delivery & Ops Team)         (NO admin control over prod ops)",
+              "bullets": [
+                "Independent CISO Rule: The `CISO` (Chief Information Security Officer) must NOT report to the `CIO`/Head of IT Operations — separation prevents conflict of interest between uptime pressure and security controls.",
+                "Board-Level Accountability: The Board of Directors (via `BRMC`) bears ultimate accountability for approving ICT security policies, risk appetite, and cyber resilience funding.",
+                "What v4.0 Expanded: Compared to v3.0 (2015), `v4.0` (May 2023) adds stronger mandates for `SOC`/`SIEM`, `VAPT`, `API`/mobile app security, `CIRT`, threat intelligence, cloud governance, and emerging tech risk.",
+                "Broad Applicability: Covers scheduled banks, NBFIs, `MFS` providers, `PSPs` (Payment Service Providers), and `PSOs` (Payment System Operators) regulated by Bangladesh Bank."
+              ]
+            },
+            {
+              "heading": "2. Mandatory Technical & Operational Controls (v4.0)",
+              "intro": "Memorize what each acronym does and whether it is a `Preventive`, `Detective`, or `Corrective` control — a favorite written-exam matrix.",
+              "table": {
+                "headers": [
+                  "Control / Acronym",
+                  "Core Function in a Bank",
+                  "Control Type"
+                ],
+                "rows": [
+                  [
+                    "SOC & SIEM (24x7)",
+                    "Security Operations Center aggregates CBS, firewall, AD & SWIFT logs in SIEM for real-time correlation & alerting",
+                    "Detective / Responsive"
+                  ],
+                  [
+                    "VAPT & Source Code Review",
+                    "Vulnerability Assessment scans known flaws; Penetration Testing simulates real attacks; SAST/DAST checks app code before go-live",
+                    "Detective / Preventive"
+                  ],
+                  [
+                    "Maker-Checker (Dual Control)",
+                    "Four-Eyes Principle: one user initiates a transaction/config (Maker), a different authorized user approves it (Checker)",
+                    "Preventive"
+                  ],
+                  [
+                    "PAM (Privileged Access Mgmt)",
+                    "Vaults admin/root credentials, grants just-in-time access, and records full screen/keystroke sessions",
+                    "Preventive + Detective"
+                  ],
+                  [
+                    "DLP (Data Loss Prevention)",
+                    "Detects and blocks unauthorized export of sensitive customer PII, NID, or card data via email/USB/web",
+                    "Preventive + Detective"
+                  ],
+                  [
+                    "EDR / XDR & Patch Mgmt",
+                    "Monitors endpoints for ransomware/anomalies; systematic OS/DB/middleware patching closes known CVEs",
+                    "Preventive + Detective"
+                  ],
+                  [
+                    "Immutable Backups (3-2-1)",
+                    "Offline/air-gapped WORM backups prevent ransomware from encrypting recovery copies",
+                    "Corrective"
+                  ],
+                  [
+                    "CIRT & Threat Intel",
+                    "Computer Incident Response Team leads containment, eradication, forensics, and regulatory breach reporting",
+                    "Corrective / Responsive"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. Global Security & Governance Standards Comparison",
+              "intro": "Bangladesh Bank aligns local banking regulation with international standards. Know the exact scope of each framework in one glance.",
+              "table": {
+                "headers": [
+                  "Standard / Framework",
+                  "Primary Scope & Purpose",
+                  "Must-Know Exam Rule"
+                ],
+                "rows": [
+                  [
+                    "PCI-DSS",
+                    "Payment Card Industry Data Security Standard for entities storing, processing, or transmitting cardholder data",
+                    "NEVER store Sensitive Auth Data (SAD): CVV/CVC, PIN block, or full magnetic stripe track data after authorization!"
+                  ],
+                  [
+                    "ISO/IEC 27001",
+                    "International standard for building and certifying an ISMS (Information Security Management System)",
+                    "Built on PDCA cycle (Plan-Do-Check-Act); risk-based Annex A controls"
+                  ],
+                  [
+                    "SWIFT CSP",
+                    "Customer Security Programme launched post-2016 Bangladesh Bank cyber heist to harden local SWIFT endpoints",
+                    "Mandatory annual self-attestation covering network isolation, MFA, PAM & anomaly monitoring"
+                  ],
+                  [
+                    "COBIT",
+                    "ISACA framework for enterprise IT governance, risk, and business-IT alignment",
+                    "Bridges executive goals with IT controls & maturity measurement"
+                  ],
+                  [
+                    "NIST CSF",
+                    "Cybersecurity Framework organizing defenses into lifecycle functions",
+                    "Core functions: Identify, Protect, Detect, Respond, Recover (plus Govern in CSF 2.0)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. Information Systems (IS) Audit Fundamentals",
+              "intro": "An `IS Audit` independently evaluates whether a bank's IT systems protect assets, maintain data integrity, achieve business goals efficiently, and comply with Bangladesh Bank directives.",
+              "bullets": [
+                "Three Layers of Assurance: `Internal Audit` (bank's own 3rd line of defense), `External Audit` (independent certified auditors, e.g., CISA firms), and `BB Inspection` (Bangladesh Bank regulatory supervision).",
+                "Preventive Controls: Stop incidents before they happen — e.g., firewalls, encryption, `MFA`, `RBAC`, `Maker-Checker`, `SoD` (Segregation of Duties).",
+                "Detective Controls: Catch incidents that slip through — e.g., `IDS`, `SIEM` alerts, audit log review, reconciliation reports, CCTV.",
+                "Corrective Controls: Restore normal operations after an incident — e.g., `immutable backups`, disaster recovery failover, patch rollback, `CIRT` eradication.",
+                "Immutable Audit Trails: Logs must record `Who`, `What`, `When`, `Where`, and `Before/After` values in tamper-evident append-only storage so even a `DBA` cannot erase their own tracks.",
+                "Segregation of Duties (SoD): Separates conflicting roles (e.g., Developer vs Production Deployer, Maker vs Checker, `CIO` vs `CISO`) to stop single-person fraud."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "CISO Reporting Trap: Under BB ICT Security Guideline `v4.0`, the `CISO` must remain INDEPENDENT of the `CIO`/IT Operations — having the CISO report under the CIO creates a classic conflict of interest.",
+            "PCI-DSS CVV Rule: You may store a masked or encrypted `PAN` when strictly required, but `PCI-DSS` strictly FORBIDS storing `SAD` (`CVV`/`CVC`, `PIN` block, full track data) AFTER authorization — even if encrypted!",
+            "VA vs PT Trap: `VA` (Vulnerability Assessment) discovers and ranks known weaknesses (broad scan); `PT` (Penetration Testing) actively attempts to exploit them (deep simulated attack).",
+            "SWIFT CSP Origin: `SWIFT CSP` (Customer Security Programme) was launched directly in response to the `2016 Bangladesh Bank` cyber heist to secure banks' local SWIFT environments (not the core SWIFT network).",
+            "ISO 27001 vs COBIT vs PCI-DSS: `ISO 27001` certifies an `ISMS` (uses `PDCA`), `COBIT` governs overall enterprise IT-business alignment, and `PCI-DSS` specifically protects payment cardholder data.",
+            "Control Classification Trap: An `IDS` and `SIEM` are `Detective` controls (they alert, do not stop), while an `IPS`, firewall, and `Maker-Checker` are `Preventive` controls."
+          ],
+          "quick_recap": [
+            "BB ICT Guideline v4.0 (May 2023): Board/`BRMC` -> IT Steering & IT Security Committees -> separate `CIO` and independent `CISO`.",
+            "Must-Know Controls: 24×7 `SOC`/`SIEM`, `VAPT` + code review, `Maker-Checker`, `PAM`, `DLP`, `EDR`, `CIRT`, and immutable `3-2-1` backups.",
+            "PCI-DSS Golden Rule: Never store `SAD` (`CVV`, `PIN`, full track data) post-authorization, even encrypted.",
+            "Core Standards: `ISO 27001` (`ISMS`/`PDCA`), `SWIFT CSP` (post-2016 heist), `COBIT` (IT governance), `NIST CSF` (Identify-Protect-Detect-Respond-Recover).",
+            "IS Audit Trio: Internal Audit, External Audit, and BB Inspection checking `Preventive`, `Detective`, and `Corrective` controls + `SoD` + immutable audit trails."
+          ]
+        },
+        {
+          "id": "bank_dc_dr_bcp",
+          "number": 4,
+          "subject_id": 8,
+          "read_minutes": 10,
+          "priority": "High Importance (Written & Viva Favorite)",
+          "title_en": "Data Center (DC/DRS), Business Continuity (BCP), RPO/RTO & FinTech",
+          "title_bn": "ডেটা সেন্টার (DC/DRS), বিজনেস কন্টিনিউটি (BCP), RPO/RTO ও FinTech",
+          "summary": "Master banking resilience architecture — Primary DC, Near-DR and Far-DR geographic separation, Hot/Warm/Cold sites, RPO vs RTO vs WRT/MTD timelines, MTBF/MTTR availability math, synchronous vs asynchronous replication, BCP/DRP lifecycle, Bangladesh Bank Cloud Computing Guideline (2023), Open Banking APIs, and Digital Banks.",
+          "intuition": {
+            "title": "Real-World Analogy: The Backup Branch Across the River",
+            "text": "If a flood, earthquake, or fire hits a bank's main Data Center (`DC`) in Dhaka, customers cannot stop withdrawing cash or clearing salaries for days. So banks build a Disaster Recovery Site (`DRS`) in a different hazard zone (like Chattogram or Bogura) on separate power grids and fiber routes. When trouble strikes, two clocks define survival: `RPO` looks BACKWARD in time (\"How many minutes of recent ledger entries can we afford to lose?\"), while `RTO` looks FORWARD in time (\"How fast must ATMs and CBS come back online?\"). Zero-data-loss banking demands synchronous replication (writing to both DC and Near-DR together), while long-distance protection uses asynchronous replication to avoid slowing down every teller click."
+          },
+          "sections": [
+            {
+              "heading": "1. Primary DC, Near-DR, Far-DR & Geographic Separation",
+              "intro": "A single physical building can never guarantee bank uptime. Bangladesh Bank mandates multi-site resilience using distinct hazard zones, independent power substations, and diverse telecom/ISP fiber paths.",
+              "bullets": [
+                "Primary Data Center (DC): Hosts live production `CBS`, payment switches, `HSMs`, and databases with redundant power (`UPS` + generators), precision cooling, and fire suppression (e.g., `FM-200`/Novec gas — NOT water!).",
+                "Near-DR (Local/Metro DRS): Placed tens of kilometers away in the same metro region; short fiber latency allows `synchronous replication` (`RPO ≈ 0`) against single-building failures.",
+                "Far-DR (Remote DRS): Placed hundreds of kilometers away in a separate seismic and flood zone (e.g., Dhaka DC with Far-DR outside Dhaka division) to survive regional disasters using `asynchronous replication`.",
+                "Dual Utility Redundancy: Independent power feeders, backup diesel generators, and physically separate `ISP`/fiber routes prevent one severed road cable or substation trip from taking down both `DC` and `DRS`.",
+                "Uptime Tier Basics: Tier I (`99.671%`) to Tier IV (`99.995%`, fault-tolerant with `2N+1` fully redundant active paths and zero single point of failure)."
+              ]
+            },
+            {
+              "heading": "2. Hot Site vs Warm Site vs Cold Site Comparison",
+              "intro": "Banks choose recovery site tiers based on system criticality (`CBS` and `RTGS` demand Hot Sites; low-priority archives can tolerate Cold Sites).",
+              "table": {
+                "headers": [
+                  "Recovery Site",
+                  "Hardware & Power",
+                  "Data Sync Status",
+                  "Typical RTO",
+                  "Cost & Best Banking Use"
+                ],
+                "rows": [
+                  [
+                    "Hot Site",
+                    "Fully powered, running mirror of production DC",
+                    "Real-time / near real-time replication",
+                    "Seconds to minutes",
+                    "Highest cost; mission-critical CBS, ATM switch, RTGS"
+                  ],
+                  [
+                    "Warm Site",
+                    "Racks, power & network ready; servers partially staged",
+                    "Periodic backups (hourly/daily restore needed)",
+                    "Hours to ~1 day",
+                    "Moderate cost; internal MIS, HR, non-urgent reporting"
+                  ],
+                  [
+                    "Cold Site",
+                    "Empty room with power/cooling shell only",
+                    "No live data; hardware & tapes shipped after event",
+                    "Days to weeks",
+                    "Lowest cost; archival systems & non-critical back-office"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "3. RPO vs RTO vs WRT/MTD Timeline & Availability Math",
+              "intro": "The single most tested diagram in banking IT exams separates `RPO` (backward-looking data loss) from `RTO` (forward-looking system downtime). Master the timeline and the `MTBF`/`MTTR` formula below.",
+              "code": "Disaster Recovery Timeline (Memorize Direction!):\n\n  Last Good Backup        DISASTER!        Systems Back     User Verification\n   / Sync Point           (t = 0)             Online         & Full Work\n        |                    |                  |                 |\n        +--------------------+------------------+-----------------+\n        | <---   RPO   --->  | <---  RTO  --->  | <---  WRT  ---> |\n        |  Max Tolerable     |  Max Tolerable   | Work Recovery   |\n        |    Data Loss       |    Downtime      | Time (testing,  |\n        |  (looks BACKWARD)  | (looks FORWARD)  | re-syncing)     |\n        +--------------------+------------------+-----------------+\n                             | <---------  MTD / MAO  ----------> |\n                              MTD = RTO + WRT (Max Tolerable Downtime)\n\n  High-Availability Formulas:\n    Availability  = MTBF / (MTBF + MTTR)\n    MTBF          = Mean Time Between Failures (uptime before crash)\n    MTTR          = Mean Time To Repair (downtime to restore)\n\n  Worked Numerical:\n    Suppose a banking switch has MTBF = 499 hours and MTTR = 1 hour.\n    Availability = 499 / (499 + 1) = 499 / 500 = 0.998 = 99.8%\n    (Expected annual downtime = 0.002 x 8,760 hrs = 17.52 hours/year)",
+              "table": {
+                "headers": [
+                  "Availability SLA",
+                  "Nickname",
+                  "Max Downtime / Year",
+                  "Banking Context"
+                ],
+                "rows": [
+                  [
+                    "99.9%",
+                    "Three Nines",
+                    "525.6 min (~8.76 hrs)",
+                    "Internal portal / reporting server"
+                  ],
+                  [
+                    "99.95%",
+                    "Three-and-a-half Nines",
+                    "262.8 min (~4.38 hrs)",
+                    "Branch support systems"
+                  ],
+                  [
+                    "99.99%",
+                    "Four Nines",
+                    "52.56 min",
+                    "Enterprise CBS & digital banking target"
+                  ],
+                  [
+                    "99.999%",
+                    "Five Nines",
+                    "5.26 min (5.256 min)",
+                    "Critical payment switch / Tier IV core"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "4. Replication & High-Availability Failover Modes",
+              "intro": "How data travels from `DC` to `DRS` dictates whether your `RPO` is zero or a few minutes — and how fast live traffic shifts during an outage.",
+              "table": {
+                "headers": [
+                  "Mechanism",
+                  "How It Works",
+                  "RPO & Latency Trade-Off"
+                ],
+                "rows": [
+                  [
+                    "Synchronous Replication",
+                    "Write commits ONLY after BOTH Primary DC and DR confirm receipt",
+                    "RPO approx 0; higher write latency, distance-limited (Near-DR)"
+                  ],
+                  [
+                    "Asynchronous Replication",
+                    "Primary DC commits immediately; DR receives updates slightly later",
+                    "RPO > 0 (secs to mins); low latency, works at long distance (Far-DR)"
+                  ],
+                  [
+                    "Active-Active Clustering",
+                    "Both DC and DR process live production traffic simultaneously (load-balanced)",
+                    "Near-zero RTO; highest cost and conflict-resolution complexity"
+                  ],
+                  [
+                    "Active-Passive Failover",
+                    "Primary DC serves all live traffic; DR stays standby until failover triggers",
+                    "Low-to-moderate RTO; simpler operations, standard banking DR setup"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "5. BCP/DRP Drills, BB Cloud Guideline (2023) & FinTech",
+              "intro": "Modern banking ICT goes beyond owning backup servers — Bangladesh Bank mandates tested recovery plans, controlled cloud adoption, and next-gen digital banking frameworks.",
+              "bullets": [
+                "BCP vs DRP Scope: `BCP` (Business Continuity Plan) keeps the whole bank functioning (staff, call centers, alternate branches); `DRP` (Disaster Recovery Plan) specifically restores IT infrastructure and apps.",
+                "BIA & Periodic DR Drills: `BIA` (Business Impact Analysis) identifies critical processes and sets `RPO`/`RTO`; banks must run scheduled failover/failback DR drills (live run from `DRS`) rather than paper-only checks.",
+                "BB Cloud Guideline (Mar 2023): Issued via `BRPD Circular No. 05 (16 March 2023)` — governs data classification, data residency/sovereignty, right-to-audit, encryption, SLA, and exit strategy (avoiding vendor lock-in).",
+                "Open Banking APIs: Secure standardized `REST`/`OAuth 2.0` APIs allow licensed third-party FinTech apps to integrate account data or payment initiation with explicit customer consent.",
+                "Digital Bank Fundamentals: Branchless, app-first banks licensed separately by central banks; deliver onboarding (`e-KYC`), lending, savings, and payments digitally with lower overhead and AI-assisted credit scoring.",
+                "Blockchain / DLT Use Cases: Offers immutable distributed ledgers explored for trade finance (`LC` document fraud reduction), cross-border settlement, and tamper-evident audit logs."
+              ]
+            }
+          ],
+          "exam_traps": [
+            "RPO vs RTO Direction Trap: `RPO` measures max tolerable DATA LOSS (looks backward before the crash), while `RTO` measures max tolerable DOWNTIME (looks forward after the crash). `MTD = RTO + WRT`.",
+            "Synchronous vs Far-DR Trap: `Synchronous` replication guarantees `RPO ≈ 0` but cannot run smoothly across huge distances due to fiber round-trip latency — use `Asynchronous` replication for Far-DR.",
+            "Five Nines Downtime Trap: `99.999%` availability allows only `5.26 minutes` (`5.256 min`) of downtime per YEAR — NOT 5.26 hours!",
+            "BCP vs DRP Trap: `DRP` is strictly the IT/tech subset inside the broader `BCP` (which covers people, branches, communication, and business processes).",
+            "Hot vs Warm vs Cold Trap: Only a `Hot Site` runs live hardware with real-time replicated data; a `Warm Site` needs backup restoration, and a `Cold Site` lacks servers/live data.",
+            "Water Sprinkler Trap: Bank server rooms use clean-agent gas suppression (like `FM-200`/Novec 1230), NOT water sprinklers that destroy electrical racks."
+          ],
+          "quick_recap": [
+            "Site Separation: Primary `DC`, `Near-DR` (synchronous, low latency), and `Far-DR` (asynchronous, separate seismic/flood zone, independent power & ISP).",
+            "Site Tiers: `Hot` (live mirror, mins RTO) > `Warm` (staged racks + restore, hours) > `Cold` (empty room shell, days/weeks).",
+            "Core Math: `Availability = MTBF / (MTBF + MTTR)`; `99.9%` = `525.6 min/yr`, `99.99%` = `52.56 min/yr`, `99.999%` = `5.26 min/yr`.",
+            "DR Timeline: `RPO` (backward data loss) | Crash | `RTO` (forward downtime) + `WRT` = `MTD`.",
+            "Modern Rules: `BCP/DRP` verified by periodic failover/failback drills; `BB Cloud Guideline` (`Mar 2023`, BRPD 05) stresses data residency, auditability & exit plans; `Open Banking` uses consent-based APIs; `Digital Banks` are branchless app-first."
+          ]
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -7118,11 +8934,28 @@ window.BB_ICT_READING_DATA = {
     {
       "subject_id": 7,
       "title": "Software Engineering & Web",
-      "status": "coming_soon"
+      "status": "available",
+      "chapters": 5
     },
     {
       "subject_id": 8,
       "title": "Banking ICT & BB Guidelines",
+      "status": "available",
+      "chapters": 4
+    },
+    {
+      "subject_id": 9,
+      "title": "Mathematics & Analytical Ability",
+      "status": "coming_soon"
+    },
+    {
+      "subject_id": 10,
+      "title": "English & Bangla Language",
+      "status": "coming_soon"
+    },
+    {
+      "subject_id": 11,
+      "title": "General Knowledge & Banking Economy",
       "status": "coming_soon"
     }
   ]
