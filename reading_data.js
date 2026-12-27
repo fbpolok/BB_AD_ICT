@@ -819,85 +819,709 @@ window.BB_ICT_READING_DATA = {
           "id": "prog_pointers_arrays",
           "number": 2,
           "subject_id": 1,
-          "read_minutes": 10,
-          "priority": "Tier 1 — Must-Master",
+          "read_minutes": 35,
+          "priority": "Tier 1 — Must-Master (BD Govt IT Core)",
           "title_en": "Pointers, Arrays, Strings & Dynamic Memory (malloc/calloc/new)",
           "title_bn": "পয়েন্টার, অ্যারে, স্ট্রিং ও ডাইনামিক মেমরি অ্যালোকেশন",
-          "summary": "Conquer the #1 scoring topic in Bangladesh Bank AD (ICT) C/C++ questions — pointer arithmetic, pass-by-reference traces, 2D array addressing, and Heap memory management.",
+          "summary": "This high-yield chapter delivers exam-proof mastery over pointers, pointer arithmetic, multi-dimensional arrays, C-strings, dynamic memory allocation (malloc/calloc/new), pointer bugs, structures with padding, unions, and endianness. Because Bangladesh Bank AD (ICT), Combined Bank IT (AP/AME/SO-IT/Officer-IT), BPSC Assistant Programmer, and Power/Gas/BCC exams (DU CSE, BUET, MIST & BIBM patterns) routinely dedicate 5 to 10 direct MCQs and written output-tracing questions to these exact concepts, mastering this chapter secures top-tier technical marks.",
           "intuition": {
-            "title": "Simple Real-World Analogy: House Address vs House Contents",
-            "text": "Imagine a street of numbered houses. A normal variable `int x = 50;` is a house holding `50` Taka inside, located at street address `0x1000`. The `&` (address-of) operator asks: 'What is the house number of `x`?' (`&x = 0x1000`). A pointer `int *p = &x;` is simply a sticky note where you write down that address `0x1000`. The `*` (dereference / value-at) operator says: 'Walk to the address written on the sticky note and open the door!' So `*p` reads `50`, and `*p = 99;` directly changes the money inside house `x` to `99`."
+            "title": "Simple Real-World Analogy: The House Address & Ledger Map",
+            "text": "Imagine Bangladesh's postal directory mapped onto RAM. Every variable is a house with a numeric street address (e.g., `0x1000`), and its stored value is the resident inside. A pointer is simply a slip of paper holding someone else's house address — no matter whether that house is a tiny 1-byte mailbox (`char`), a 4-byte room (`int`), or an 8-byte vault (`double`), the address slip itself is always the same fixed size (`4` bytes on 32-bit, `8` bytes on 64-bit). An array is a row of identical apartments sitting strictly side by side, so knowing apartment `0`'s address lets you reach apartment `i` instantly by jumping `i * size`. A C-string is a row of letter boxes terminated by a sentinel padlock (`'\\0'`), while Dynamic Memory (`malloc`/`calloc`/`new`) is renting extra warehouse plots from the Heap manager at runtime — plots you must personally return with `free`/`delete` so the city never runs out of land."
           },
           "sections": [
             {
-              "heading": "1. Pointer Arithmetic, Double Pointers (**pp) & Pass-by-Reference",
+              "heading": "1. Pointer Fundamentals: Addresses, Dereferencing & Pointer Sizes",
+              "intro": "A pointer is a variable whose value is the memory address of another variable (or function). Two unary operators drive almost every pointer question: `&` (Address-of) retrieves the RAM address of an object, and `*` (Dereference / Indirection) accesses the value stored at that address.",
+              "code": "int x = 42;          // suppose x sits at address 0x1000\nint *p = &x;         // p holds 0x1000 (suppose p sits at 0x2000)\n\nprintf(\"%d\\n\", x);   // 42     (value of x)\nprintf(\"%p\\n\", &x);  // 0x1000 (address of x)\nprintf(\"%p\\n\", p);   // 0x1000 (value stored inside p)\nprintf(\"%d\\n\", *p);  // 42     (value at address 0x1000)\nprintf(\"%p\\n\", &p);  // 0x2000 (address of pointer p itself)\n\n*p = 99;             // modifies x indirectly through p -> x is now 99",
               "bullets": [
-                "Pointer Arithmetic Formula: Adding `k` to pointer `p` advances the address by `k × sizeof(*p)` bytes — NOT `k` bytes! If `int *p = 1000` (4-byte `int`), then `p + 1 = 1004` and `p + 3 = 1012`. For `char *c = 1000` (1-byte `char`), `c + 1 = 1001`.",
-                "Pointer Subtraction: If `p1` (`1012`) and `p2` (`1000`) point into the same `int` array, `p1 - p2 = (1012 - 1000) / 4 = 3` elements (not bytes!). Adding two pointers (`p1 + p2`) is illegal.",
-                "Double Pointer (`int **pp`): Holds the address of another pointer (`pp = &p`). One dereference `*pp` gives `p` (address of `x`); two dereferences `**pp` gives the value of `x`!",
-                "Array-Pointer Equivalence: For `int arr[5]`, the name `arr` decays to `&arr[0]`. Therefore `arr[i]`, `*(arr + i)`, `*(i + arr)`, and even `i[arr]` ALL refer to the exact same element!"
+                "Declaration Trap: In `int* a, b;`, the `*` binds only to `a` — so `a` is an `int *`, while `b` is a plain `int`! Always write `int *a, *b;` to declare two pointers.",
+                "Pointer Size Rule: Every data pointer has the SAME size on a given architecture regardless of target type — `4` bytes on 32-bit systems, `8` bytes on 64-bit systems (because it stores a memory address, not the data!).",
+                "Why Type Still Matters: Even though `sizeof(char*) == sizeof(double*)`, the compiler needs the pointed-to type to know how many bytes to read on `*p` and how far to jump on `p + 1`.",
+                "Wild Pointer: An uninitialized local pointer (`int *p;`) holds a random garbage address. Dereferencing it causes Undefined Behavior or a crash.",
+                "NULL vs nullptr: Always initialize safe empty pointers to `NULL` in C (typically `((void*)0)` or `0`) or `nullptr` in C++11+ (strongly typed `std::nullptr_t`, avoids integer overload ambiguity)."
               ],
-              "code": "// Worked Trace: Pass-by-Value vs Pass-by-Reference (BB AD ICT Classic!)\n#include <stdio.h>\nvoid fun(int a, int *b) {\n    a = a + 10;      // Modifies local copy ONLY\n    *b = *b + 10;    // Follows pointer -> directly updates caller's variable!\n}\nint main() {\n    int x = 5, y = 5;\n    fun(x, &y);\n    printf(\"%d %d\\n\", x, y);   // OUTPUT: 5 15\n    return 0;\n}\n\n// Double Pointer Quick Trace:\n// int val = 20, *p = &val, **pp = &p;\n// **pp = **pp + 7;  -> val becomes 27!"
-            },
-            {
-              "heading": "2. 2D Array Row-Major Addressing & Strings (char *s vs char s[])",
-              "intro": "C, C++, and Java store 2D arrays in Row-Major order (row by row in contiguous RAM). Memorize the formula below — it is a direct numerical MCQ favorite!",
-              "code": "For 2D Array A[Rows][Cols] (0-based indexing):\n  Row-Major Address of A[i][j]    = Base + [ (i * Cols) + j ] * Element_Size\n  Column-Major Address of A[i][j] = Base + [ (j * Rows) + i ] * Element_Size\n\nWORKED EXAMPLE:\n  int A[4][5];   Base Address = 1000,  sizeof(int) = 4 bytes.\n  Find Row-Major address of A[2][3]:\n    Address = 1000 + [ (2 * 5) + 3 ] * 4\n            = 1000 + [ 10 + 3 ] * 4\n            = 1000 + 52 = 1052",
-              "bullets": [
-                "Null Terminator (`'\\0'`): Every C-string ends with `'\\0'` (ASCII `0`). So `\"BANK\"` uses 5 bytes (`'B','A','N','K','\\0'`). `strlen(\"BANK\")` is `4`, while `sizeof(\"BANK\")` is `5`!",
-                "`char *s = \"BD\";` vs `char s[] = \"BD\";`: `char *s` points to a READ-ONLY string literal in the Text/Rodata segment — doing `s[0] = 'X'` triggers Undefined Behavior / Segmentation Fault! In contrast, `char s[]` copies `\"BD\\0\"` into a writable Stack array — `s[0] = 'X'` is completely valid!",
-                "String Comparison Trap: `strcmp(s1, s2)` returns `0` when strings are EQUAL (negative if `s1 < s2`, positive if `s1 > s2`). Never use `s1 == s2` for C-strings — that compares pointer addresses!"
-              ]
-            },
-            {
-              "heading": "3. Dynamic Memory Allocation: malloc, calloc, realloc, free vs new/delete",
               "table": {
                 "headers": [
-                  "Allocator",
-                  "Language / Area",
-                  "Initial Memory Value",
-                  "Example Syntax",
-                  "Must Free With"
+                  "Expression / Type",
+                  "Meaning",
+                  "32-bit Size",
+                  "64-bit Size"
                 ],
                 "rows": [
                   [
-                    "malloc(bytes)",
-                    "C (Heap)",
-                    "Garbage (uninitialized, faster)",
-                    "int *p = (int*)malloc(5 * sizeof(int));",
-                    "free(p);"
+                    "char *cp",
+                    "Pointer to 1-byte char",
+                    "4 bytes",
+                    "8 bytes"
                   ],
                   [
-                    "calloc(n, size)",
-                    "C (Heap)",
-                    "Zero-initialized (all bits 0)",
-                    "int *p = (int*)calloc(5, sizeof(int));",
-                    "free(p);"
+                    "int *ip",
+                    "Pointer to 4-byte int",
+                    "4 bytes",
+                    "8 bytes"
                   ],
                   [
-                    "realloc(p, bytes)",
-                    "C (Heap)",
-                    "Keeps old data; extra space is garbage",
-                    "p = (int*)realloc(p, 10 * sizeof(int));",
-                    "free(p);"
+                    "double *dp",
+                    "Pointer to 8-byte double",
+                    "4 bytes",
+                    "8 bytes"
                   ],
                   [
-                    "new / new[]",
-                    "C++ (Heap)",
-                    "Calls Constructor! Throws bad_alloc",
-                    "int *p = new int[5];",
-                    "delete p; / delete[] p;"
+                    "void *vp",
+                    "Generic untyped address pointer",
+                    "4 bytes",
+                    "8 bytes"
+                  ],
+                  [
+                    "int **pp",
+                    "Pointer to an int* pointer",
+                    "4 bytes",
+                    "8 bytes"
+                  ],
+                  [
+                    "*(&x) and &(*p)",
+                    "Inverse operations cancel out",
+                    "Value of x",
+                    "Address in p"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "2. Pointer Arithmetic, Increment Precedence & Comparison Traps",
+              "intro": "Adding `k` to a pointer never adds `k` raw bytes — it scales by `sizeof(*p)`. That single scaling rule explains array traversal, pointer subtraction, and nearly half of all BUET/DU CSE pointer MCQs.",
+              "code": "// Assume 4-byte int, base address of a[0] = 1000\nint a[4] = {10, 20, 30, 40};\nint *p = a;             // p = 1000 (*p = 10)\n\nint v1 = *p++;          // *(p++): returns 10, then p becomes 1004 (a[1])\nint v2 = (*p)++;        // returns 20, then a[1] becomes 21 (p stays 1004)\nint v3 = *++p;          // *(++p): p becomes 1008 (a[2]), then returns 30\nint v4 = ++*p;          // ++(*p): a[2] becomes 31, returns 31 (p stays 1008)\n// Result: v1=10, v2=20, v3=30, v4=31; a = {10, 21, 31, 40}",
+              "table": {
+                "headers": [
+                  "Expression",
+                  "Parsed As (Precedence)",
+                  "Changes Pointer p?",
+                  "Changes Value *p?",
+                  "Value Returned"
+                ],
+                "rows": [
+                  [
+                    "*p++",
+                    "*(p++) (postfix > unary)",
+                    "Yes (p = p + 1)",
+                    "No",
+                    "Old *p"
+                  ],
+                  [
+                    "(*p)++",
+                    "(*p)++ (parens first)",
+                    "No",
+                    "Yes (*p = *p + 1)",
+                    "Old *p"
+                  ],
+                  [
+                    "*++p",
+                    "*(++p) (R-to-L unary)",
+                    "Yes (p = p + 1)",
+                    "No",
+                    "New *p"
+                  ],
+                  [
+                    "++*p",
+                    "++(*p) (R-to-L unary)",
+                    "No",
+                    "Yes (*p = *p + 1)",
+                    "New *p"
+                  ],
+                  [
+                    "*p + 1",
+                    "(*p) + 1 (unary > +)",
+                    "No",
+                    "No",
+                    "Old *p plus 1"
+                  ],
+                  [
+                    "*(p + 1)",
+                    "*(p + 1)",
+                    "No",
+                    "No",
+                    "Next element"
                   ]
                 ]
               },
               "bullets": [
-                "Dangling Pointer: A pointer still holding the address of memory that was already freed (`free(p);`) or went out of scope. Fix: always set `p = NULL;` (or `nullptr` in C++) right after freeing!",
-                "Memory Leak: Losing all pointers to dynamically allocated Heap memory without calling `free()` / `delete` — RAM stays stuck allocated until the process terminates.",
-                "Wild Pointer vs Null Pointer: A Wild Pointer is an uninitialized pointer (`int *p;`) pointing to a random garbage address (dangerous!). A Null Pointer (`int *p = NULL;`) explicitly points nowhere (`0`) and can be checked safely before use."
+                "Scaling Formula: `p + k` computes `address(p) + k * sizeof(*p)`. If `double *d = 2000;`, then `d + 3 = 2000 + 3 * 8 = 2024` (NOT `2003`).",
+                "Pointer Subtraction: `q - p` (for pointers into the SAME array) equals `(addr(q) - addr(p)) / sizeof(*p)` — it returns the count of ELEMENTS, not bytes!",
+                "Illegal Operations: You CANNOT add two pointers (`p + q`), multiply (`p * 2`), divide (`p / 2`), apply bitwise operators, or subtract pointers of different types.",
+                "One-Past-the-End Rule: Pointing to `&a[n]` (one past the last element) is legal for comparison (`p < a + n`), but dereferencing `*(a + n)` is Undefined Behavior.",
+                "Valid Comparisons: `==`, `!=`, `<`, `<=`, `>`, `>=` are meaningful between pointers into the same array (or comparing any pointer to `NULL`/`nullptr`)."
               ]
             },
             {
-              "heading": "4. Struct (Sum + Padding) vs Union (Largest Member)",
+              "heading": "3. Double Pointers, Void Pointers & Const-Pointer Combinations",
+              "intro": "Multi-level indirection (`int **pp`), generic pointers (`void *`), and `const` placement are favorite BIBM/DU CSE theory-and-trace topics. For `const` declarations, always read from RIGHT to LEFT starting from the variable name.",
+              "code": "int x = 10, y = 20;\nint *p = &x;         // p holds &x\nint **pp = &p;       // pp holds &p (pointer to pointer to int)\n\n**pp = 50;           // follows pp -> p -> x, sets x = 50\n*pp = &y;            // follows pp -> p, redirects p to point to y!\nprintf(\"%d %d %d\\n\", x, y, *p);  // 50 20 20\n\n// void* generic pointer usage:\nint n = 7;\nvoid *vp = &n;                   // OK: any object pointer -> void*\n// printf(\"%d\", *vp);            // ERROR: cannot dereference void* directly\nprintf(\"%d\\n\", *(int *)vp);      // OK: cast to int* first -> 7",
+              "table": {
+                "headers": [
+                  "Declaration",
+                  "Read Right-to-Left As",
+                  "Change *p (Data)?",
+                  "Change p (Address)?",
+                  "Classic Use Case"
+                ],
+                "rows": [
+                  [
+                    "const int *p",
+                    "Pointer to const int",
+                    "No (compile error)",
+                    "Yes",
+                    "Read-only array/string param"
+                  ],
+                  [
+                    "int const *p",
+                    "Same as const int *p",
+                    "No (compile error)",
+                    "Yes",
+                    "East-const style (identical)"
+                  ],
+                  [
+                    "int *const p",
+                    "Const pointer to int",
+                    "Yes",
+                    "No (compile error)",
+                    "Fixed hardware register ptr"
+                  ],
+                  [
+                    "const int *const p",
+                    "Const ptr to const int",
+                    "No (compile error)",
+                    "No (compile error)",
+                    "Fixed read-only table base"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Double Pointer Uses: Updating a caller's pointer inside a function, building dynamic 2D arrays (`int **mat`), and receiving CLI args (`char **argv`, same as `char *argv[]`).",
+                "Void Pointer Cast Rule: In C, `void *` converts implicitly to/from any object pointer (so `malloc` needs no cast in C). In C++, assigning `void *` to `int *` requires an explicit cast.",
+                "Void Pointer Arithmetic: Standard ISO C forbids `vp++` or `vp + 1` because `void` has no size (GCC allows it as a 1-byte non-standard extension — avoid relying on it in exams!).",
+                "Null Conversion Note: `const int *p` promises not to modify data THROUGH `p`, even if the underlying variable `x` itself is non-const and modifiable directly."
+              ]
+            },
+            {
+              "heading": "4. Pass-by-Value vs Pass-by-Reference (Pointers & C++ References)",
+              "intro": "Bangladesh Bank AD (ICT) 2025 famously asked a direct `fun(&x)` output-tracing question — proving why parameter passing is a must-master skill. C strictly supports ONLY pass-by-value; you simulate pass-by-reference by passing a pointer (a copy of the address). C++ adds native reference parameters (`&`).",
+              "code": "// [Classic BB AD ICT Pattern] Updating caller variable via pointer\nint fun(int *ptr) {\n    *ptr = 30;            // modifies caller's x directly through its address\n    return *ptr;\n}\nint main(void) {\n    int x = 20;\n    x = fun(&x);          // x becomes 30\n    printf(\"%d\\n\", x);    // OUTPUT: 30\n}\n\n// [Trap] Swapping/re-pointing a caller's pointer needs int **!\nvoid badReset(int *p)   { p = NULL; }   // ONLY clears local copy of p!\nvoid goodReset(int **p) { *p = NULL; }  // clears caller's actual pointer!",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Pointer (int *p)",
+                  "C++ Reference (int &r)"
+                ],
+                "rows": [
+                  [
+                    "Language Support",
+                    "C and C++",
+                    "C++ only (not in C)"
+                  ],
+                  [
+                    "Must Initialize at Declaration?",
+                    "No (though uninitialized is wild)",
+                    "Yes (compile error otherwise)"
+                  ],
+                  [
+                    "Can Be NULL / Empty?",
+                    "Yes (NULL or nullptr)",
+                    "No (must alias a valid object)"
+                  ],
+                  [
+                    "Can Be Re-seated Later?",
+                    "Yes (p = &other;)",
+                    "No (permanently bound to initial object)"
+                  ],
+                  [
+                    "Syntax to Access / Modify",
+                    "Needs *p and ->",
+                    "Direct name r and . (cleaner)"
+                  ],
+                  [
+                    "Own Memory Address / Arith.",
+                    "Yes (supports p++, &p != p)",
+                    "Alias (&r == &x; no ref arithmetic)"
+                  ],
+                  [
+                    "Multi-level Indirection",
+                    "Allowed (int **pp)",
+                    "No reference-to-reference (int && is rvalue)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Pass-by-Value Reality: Writing `void inc(int x) { x++; }` copies the caller's value into a separate stack frame — the caller's variable NEVER changes.",
+                "Pointer Return Pitfall: In `void bad(int *p) { int local = 5; p = &local; }`, assigning to `p` only changes the local parameter copy; the caller's pointer stays untouched.",
+                "C++ Reference Swap: `void swap(int &a, int &b)` mutates the caller's variables directly without needing `&x, &y` at the call site or `*a, *b` inside the body.",
+                "Const Reference Optimization: In C++, pass large objects as `const MyStruct &s` to avoid expensive full-struct copying while preventing accidental modification."
+              ]
+            },
+            {
+              "heading": "5. 1D Arrays, Array-Pointer Decay & Subscript Equivalences",
+              "intro": "An array stores elements in strictly contiguous RAM. In almost every expression, an array name `a` decays to a pointer to its first element (`&a[0]`), of type `T *`. Knowing the exact THREE exceptions where array decay does NOT happen wins instant exam marks.",
+              "code": "int a[5] = {10, 20, 30, 40, 50};\nint *p = a;                     // a decays to &a[0] (type int*)\n\n// Subscript equivalence (commutativity trap!):\n// a[2] == *(a + 2) == *(2 + a) == 2[a] == 30\nprintf(\"%d %d\\n\", a[2], 2[a]);  // 30 30\n\n// sizeof(array) vs sizeof(pointer) on 64-bit:\nprintf(\"%zu %zu\\n\", sizeof(a), sizeof(p));  // 20 8  (5*4 vs ptr size)\n\n// &a + 1 jumps the ENTIRE array (5 * 4 = 20 bytes), NOT 4 bytes!\nint *last = (int *)(&a + 1) - 1;            // points to a[4]\nprintf(\"%d\\n\", *last);                       // 50",
+              "bullets": [
+                "Array-to-Pointer Decay Exceptions: An array name `a` does NOT decay in exactly 3 situations — `sizeof(a)`, unary `&a`, and when initializing a string literal array (`char s[] = \"BB\";`).",
+                "Commutative Subscript Trick: Because `a[i]` is strictly defined as `*(a + i)`, writing `2[a]` evaluates to `*(2 + a)` = `a[2]` and compiles cleanly with zero warnings in C/C++!",
+                "Address Type Difference: `a` and `&a` print the SAME numeric address, yet their types differ — `a` is `int *` (`a + 1` jumps `4` bytes), while `&a` is `int (*)[5]` (`&a + 1` jumps `20` bytes).",
+                "Function Parameter Decay: Declaring `void f(int a[10])` or `void f(int a[])` is IDENTICAL to `void f(int *a)`. Inside `f()`, `sizeof(a)` returns pointer size (`4`/`8`), NOT `40`!",
+                "Non-Modifiable Lvalue: An array name is NOT a pointer variable, so `a++`, `a--`, or `a = b;` are all compile-time errors!"
+              ],
+              "table": {
+                "headers": [
+                  "Expression (int a[5] at 1000)",
+                  "Resulting Type",
+                  "Address / Value",
+                  "Step on + 1"
+                ],
+                "rows": [
+                  [
+                    "a",
+                    "int * (decayed)",
+                    "1000",
+                    "1004 (+4 bytes)"
+                  ],
+                  [
+                    "&a[0]",
+                    "int *",
+                    "1000",
+                    "1004 (+4 bytes)"
+                  ],
+                  [
+                    "&a",
+                    "int (*)[5]",
+                    "1000",
+                    "1020 (+20 bytes)"
+                  ],
+                  [
+                    "*a",
+                    "int",
+                    "10 (value of a[0])",
+                    "11 (value + 1)"
+                  ],
+                  [
+                    "sizeof(a)",
+                    "size_t",
+                    "20 (5 * 4 bytes)",
+                    "N/A (compile-time)"
+                  ],
+                  [
+                    "sizeof(p) (where int *p = a)",
+                    "size_t",
+                    "4 (32-bit) / 8 (64-bit)",
+                    "N/A (compile-time)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "6. 2D Arrays, Row-Major vs Column-Major Address Formulas & Array of Pointers",
+              "intro": "A 2D array `A[R][C]` is logically a grid but physically a single flat 1D block in RAM. C, C++, Java, and Python store 2D arrays in Row-Major order; Fortran and MATLAB use Column-Major order. Expect at least one direct numerical address calculation in almost every BPSC AP or Combined Bank IT paper!",
+              "code": "// Worked Numerical 1 (0-based): int A[4][5], Base = 1000, w = 4 bytes\n// Find address of A[2][3]:\n// Row-Major   = 1000 + (2 * 5 + 3) * 4 = 1000 + 13 * 4 = 1052\n// Col-Major   = 1000 + (3 * 4 + 2) * 4 = 1000 + 14 * 4 = 1056\n\n// Worked Numerical 2 (1-based): short B[1..10][1..8], Base = 2000, w = 2\n// Rows = 10-1+1 = 10, Cols = 8-1+1 = 8.  Find address of B[4][6]:\n// Row-Major   = 2000 + ((4-1)*8 + (6-1)) * 2 = 2000 + 29*2 = 2058\n// Col-Major   = 2000 + ((6-1)*10 + (4-1)) * 2 = 2000 + 53*2 = 2106\n\n// Pointer equivalence for int A[3][4]:\n// A[i][j] == *(A[i] + j) == *(*(A + i) + j) == (&A[0][0])[i*4 + j]",
+              "table": {
+                "headers": [
+                  "Declaration / Concept",
+                  "Exact Meaning",
+                  "sizeof (64-bit)",
+                  "Key Exam Distinction"
+                ],
+                "rows": [
+                  [
+                    "int (*p)[4]",
+                    "Pointer to an array of 4 ints",
+                    "8 bytes (1 ptr)",
+                    "p + 1 jumps 16 bytes (1 full row)"
+                  ],
+                  [
+                    "int *p[4]",
+                    "Array of 4 int* pointers",
+                    "32 bytes (4 ptrs)",
+                    "[] binds tighter than *; jagged rows OK"
+                  ],
+                  [
+                    "Row-Major Formula",
+                    "B + ((i-lr)*C + (j-lc)) * w",
+                    "General",
+                    "Used by C/C++, Java, Python"
+                  ],
+                  [
+                    "Col-Major Formula",
+                    "B + ((j-lc)*R + (i-lr)) * w",
+                    "General",
+                    "Used by Fortran, MATLAB, R"
+                  ],
+                  [
+                    "void f(int a[][4])",
+                    "Valid 2D array param",
+                    "8B inside f()",
+                    "Column size 4 is MANDATORY"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Count Rows & Cols Carefully: For arbitrary bounds `[lr..ur][lc..uc]`, always compute `R = ur - lr + 1` and `C = uc - lc + 1` (never forget the `+ 1`!).",
+                "Row-Major Uses C, Col-Major Uses R: Memory shortcut — Row-Major multiplies `(i - lr)` by total COLUMNS `C`; Column-Major multiplies `(j - lc)` by total ROWS `R`.",
+                "Subscript Precedence Rule: `[]` binds tighter than `*`, so `int *p[4]` parses as `int *(p[4])` (array of pointers), whereas parentheses force `int (*p)[4]` (pointer to array).",
+                "Why Column Size Is Required: In `void f(int a[][4])`, the compiler can omit the row count `R`, but MUST know `C = 4` to compute row stride `i * 4 * sizeof(int)` for `a[i][j]`.",
+                "Pointer-to-Row Stepping: For `int a[3][4]`, `a` has type `int (*)[4]` (NOT `int **`!). Assigning `int **pp = a;` is a type error!"
+              ]
+            },
+            {
+              "heading": "7. C-Strings: Null Terminator, char[] vs char* & Read-Only Memory",
+              "intro": "C has no built-in string keyword — a C-string is simply a 1D `char` array ending with the null terminator byte `'\\0'` (ASCII value `0`, NOT the digit `'0'` whose ASCII is `48`!). Confusing `'A'` vs `\"A\"` or modifying a string literal causes instant exam errors and runtime crashes.",
+              "code": "char s1[] = \"BANK\";           // stack array: {'B','A','N','K','\\0'} -> 5 bytes\nchar *s2  = \"BANK\";           // ptr to read-only literal in .rodata segment\n\ns1[0] = 'T';                  // OK -> s1 becomes \"TANK\"\n// s2[0] = 'T';               // SEGMENTATION FAULT! (string literal is RO)\n\nprintf(\"%zu %zu\\n\", sizeof(s1), strlen(s1));  // 5 4  (includes '\\0' vs excludes)\nprintf(\"%zu %zu\\n\", sizeof(s2), strlen(s2));  // 8 4  (64-bit ptr vs chars)\n\n// Missing '\\0' pitfall:\nchar bad[3] = {'B', 'B', '!'};  // NOT a valid C-string! strlen(bad) is UB!",
+              "table": {
+                "headers": [
+                  "Comparison",
+                  "char s[] = \"BANK\"",
+                  "char *s = \"BANK\""
+                ],
+                "rows": [
+                  [
+                    "Memory Segment",
+                    "Stack (local copy of literal)",
+                    "Pointer on stack; literal in .rodata"
+                  ],
+                  [
+                    "Mutable Characters?",
+                    "Yes (s[0] = 'T' is safe)",
+                    "No (modifying causes Segfault / UB)"
+                  ],
+                  [
+                    "Can Reassign s = \"IT\"?",
+                    "No (array name is non-modifiable)",
+                    "Yes (re-points s to another literal)"
+                  ],
+                  [
+                    "sizeof(s) on 64-bit",
+                    "5 bytes (chars + '\\0')",
+                    "8 bytes (size of char* pointer)"
+                  ],
+                  [
+                    "strlen(s)",
+                    "4 (counts chars before '\\0')",
+                    "4 (counts chars before '\\0')"
+                  ],
+                  [
+                    "Best Safe C++ Declaration",
+                    "char s[] = \"BANK\";",
+                    "const char *s = \"BANK\";"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Character vs String Literal: `'A'` is a single character (`sizeof('A')` = `4` in C, `1` in C++), while `\"A\"` is a string literal `{'A', '\\0'}` (`sizeof(\"A\")` = `2` in both C and C++).",
+                "ASCII Null Trap: `'\\0'` has integer value `0`, `' '` (space) is `32`, `'0'` (digit zero) is `48`, `'A'` is `65`, and `'a'` is `97` (`'a' - 'A' = 32`).",
+                "Scanf & Whitespace: `scanf(\"%s\", s)` stops at the first whitespace and has NO bounds check (risk of buffer overflow). Prefer `fgets(s, sizeof(s), stdin)` for multi-word lines.",
+                "Always Reserve +1 Byte: A 10-character C-string requires a buffer of at least `11` bytes to store the mandatory trailing `'\\0'`."
+              ]
+            },
+            {
+              "heading": "8. Essential <string.h> & C++ std::string Functions + Pitfalls",
+              "intro": "Every BD Govt IT paper tests standard `<string.h>` library semantics — especially `strcmp` sign rules, `memcpy` vs `memmove` overlap safety, `strncpy` missing null-terminator traps, and why `gets()` was completely removed in C11.",
+              "table": {
+                "headers": [
+                  "Function",
+                  "Purpose / Return Value",
+                  "Time",
+                  "Exam Trap / Pitfall"
+                ],
+                "rows": [
+                  [
+                    "strlen(s)",
+                    "Length excluding '\\0' (size_t)",
+                    "O(n)",
+                    "Unsigned! strlen(a)-strlen(b) never < 0"
+                  ],
+                  [
+                    "strcpy(dst, src)",
+                    "Copies src + '\\0' into dst",
+                    "O(n)",
+                    "No bounds check -> buffer overflow risk"
+                  ],
+                  [
+                    "strncpy(dst, src, n)",
+                    "Copies at most n bytes",
+                    "O(n)",
+                    "Does NOT append '\\0' if len(src) >= n"
+                  ],
+                  [
+                    "strcat(dst, src)",
+                    "Appends src to end of dst",
+                    "O(n+m)",
+                    "dst must hold len(dst)+len(src)+1 bytes"
+                  ],
+                  [
+                    "strcmp(s1, s2)",
+                    "<0 if s1<s2, 0 if equal, >0 if s1>s2",
+                    "O(min)",
+                    "Returns 0 for EQUAL (if(!strcmp(a,b)))"
+                  ],
+                  [
+                    "strchr(s, ch)",
+                    "Ptr to first ch in s (or NULL)",
+                    "O(n)",
+                    "Searches including trailing '\\0'"
+                  ],
+                  [
+                    "strstr(hay, ndl)",
+                    "Ptr to first substring (or NULL)",
+                    "O(nm)",
+                    "Returns hay if ndl is \"\""
+                  ],
+                  [
+                    "memcpy(d, s, n)",
+                    "Fast raw copy of n bytes",
+                    "O(n)",
+                    "UB if source and dest regions OVERLAP"
+                  ],
+                  [
+                    "memmove(d, s, n)",
+                    "Safe raw copy of n bytes",
+                    "O(n)",
+                    "Handles OVERLAPPING buffers correctly"
+                  ],
+                  [
+                    "memset(p, val, n)",
+                    "Fills n BYTES with (unsigned char)val",
+                    "O(n)",
+                    "Use only for 0 or -1 on int arrays!"
+                  ]
+                ]
+              },
+              "bullets": [
+                "strcmp Equality Trap: Beginners write `if (strcmp(a, b))` expecting true on match — WRONG! `strcmp` returns `0` (false) when strings match, so write `if (strcmp(a, b) == 0)`.",
+                "Exact strcmp Difference: On ASCII mismatch, `strcmp(\"Bank\", \"Band\")` returns `'k' - 'd' = 107 - 100 = 7` (positive), because comparison uses unsigned char values.",
+                "Why gets() Is Banned: `gets(buf)` never checks buffer size, enabling classic stack buffer overflow attacks; it was officially removed from the C11 standard — use `fgets()` instead.",
+                "memset Integer Trap: `memset(arr, 1, sizeof(arr))` sets every BYTE to `0x01`, turning each 4-byte `int` into `0x01010101` (`16843009`), NOT `1`! Only `0` and `-1` (`0xFF`) work reliably.",
+                "C++ std::string Advantage: Automatically manages heap memory, supports `==`, `+`, `.size()` in `O(1)`, `.substr()`, `.find()`, and `.c_str()` for C interoperability."
+              ]
+            },
+            {
+              "heading": "9. Dynamic Memory Allocation in C: malloc, calloc, realloc & free",
+              "intro": "Stack arrays require compile-time (or scoped VLA) sizes and vanish when a function returns. Dynamic memory functions from `<stdlib.h>` allocate persistent blocks on the Heap at runtime — returning `NULL` if allocation fails. Always check for `NULL` and always call `free()` once done.",
+              "code": "#include <stdlib.h>\nint *a = (int *)malloc(5 * sizeof(int));   // 20 bytes, GARBAGE values\nint *b = (int *)calloc(5, sizeof(int));    // 20 bytes, ALL ZERO-INITIALIZED\n\nif (a == NULL || b == NULL) return 1;      // always check allocation failure\n\n// Expand b from 5 ints to 10 ints safely (use temp ptr to prevent leak!):\nint *tmp = (int *)realloc(b, 10 * sizeof(int));\nif (tmp != NULL) b = tmp;                  // old bytes kept; new 5 are garbage\n\nfree(a); a = NULL;                         // nullify to prevent dangling ptr!\nfree(b); b = NULL;",
+              "table": {
+                "headers": [
+                  "Function",
+                  "Signature / Args",
+                  "Initial Contents",
+                  "Key Behavior / Exam Note"
+                ],
+                "rows": [
+                  [
+                    "malloc",
+                    "void *malloc(size_t bytes)",
+                    "Garbage (uninitialized)",
+                    "1 arg (total bytes); faster than calloc"
+                  ],
+                  [
+                    "calloc",
+                    "void *calloc(size_t n, size_t sz)",
+                    "All bits zero (0)",
+                    "2 args (count, elem size); overflow-safe"
+                  ],
+                  [
+                    "realloc",
+                    "void *realloc(void *ptr, size_t new_b)",
+                    "Old kept; extra garbage",
+                    "May grow in-place OR move+copy+free old"
+                  ],
+                  [
+                    "free",
+                    "void free(void *ptr)",
+                    "Releases heap block",
+                    "Does NOT set ptr = NULL; free(NULL) safe"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Realloc Edge Cases: `realloc(NULL, n)` behaves identically to `malloc(n)`. Never write `p = realloc(p, n);` directly — if it returns `NULL`, you lose the original `p` (instant memory leak!).",
+                "Zero-Byte Allocation: Calling `malloc(0)` is implementation-defined — it may return either `NULL` or a unique non-dereferenceable pointer safe to pass to `free()`.",
+                "Free Does Not Nullify: After `free(p)`, `p` still holds the old heap address (now a dangling pointer). Setting `p = NULL;` right afterward prevents accidental reuse or double free.",
+                "Heap vs Stack Speed: Stack allocation just moves the stack pointer (`O(1)`, automatic cleanup); Heap allocation searches a free-list allocator (slower, manual cleanup, much larger size)."
+              ]
+            },
+            {
+              "heading": "10. Dynamic Memory in C++: new, delete, new[] & delete[]",
+              "intro": "C++ replaces raw byte-oriented `malloc`/`free` with type-safe operators `new` and `delete`. The single most tested exam fact: `new` allocates memory AND calls the constructor; `delete` calls the destructor AND frees memory. Never mix `malloc` with `delete` or `new[]` with plain `delete`!",
+              "code": "// Single object & array allocation in C++:\nint *p = new int(42);          // allocates 1 int initialized to 42\nint *arr = new int[5]{1, 2};   // {1, 2, 0, 0, 0}\ndelete p;                      // matches new\ndelete[] arr;                  // MUST use delete[] to match new[]!\n\n// Dynamic 2D Matrix (R rows x C cols):\nint R = 3, C = 4;\nint **mat = new int*[R];\nfor (int i = 0; i < R; i++) mat[i] = new int[C]();\n// Clean up in REVERSE order:\nfor (int i = 0; i < R; i++) delete[] mat[i];\ndelete[] mat;",
+              "table": {
+                "headers": [
+                  "Feature",
+                  "malloc() / free() (C & C++)",
+                  "new / delete (C++ Only)"
+                ],
+                "rows": [
+                  [
+                    "Kind",
+                    "Standard library functions",
+                    "Built-in language operators"
+                  ],
+                  [
+                    "Header Required",
+                    "<stdlib.h> / <cstdlib>",
+                    "None needed"
+                  ],
+                  [
+                    "Constructors / Destructors",
+                    "NOT called (raw bytes only)",
+                    "Called automatically!"
+                  ],
+                  [
+                    "Size Specification",
+                    "Manual (n * sizeof(T))",
+                    "Auto-computed by compiler"
+                  ],
+                  [
+                    "Return Type / Cast",
+                    "void* (cast needed in C++)",
+                    "Exact T* (type-safe, no cast)"
+                  ],
+                  [
+                    "On Allocation Failure",
+                    "Returns NULL",
+                    "Throws std::bad_alloc exception"
+                  ],
+                  [
+                    "Resize Support",
+                    "Yes (realloc())",
+                    "No built-in renew (use std::vector)"
+                  ],
+                  [
+                    "Can Be Overloaded?",
+                    "No",
+                    "Yes (operator new / delete)"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Mismatched Deallocation: Pairing `new[]` with `delete` (instead of `delete[]`) causes Undefined Behavior and leaks/skips destructors on class arrays.",
+                "Nothrow Variant: Writing `new(std::nothrow) int[n]` suppresses the `std::bad_alloc` exception and returns `nullptr` on failure (similar to `malloc`).",
+                "Safe Delete on Null: Calling `delete nullptr;` or `delete[] nullptr;` is guaranteed safe and does nothing — just like `free(NULL)` in C.",
+                "Prefer std::vector: In modern C++, `std::vector<int>` manages dynamic resizing, bounds-checked `.at()`, and automatic destructor cleanup with zero leak risk."
+              ]
+            },
+            {
+              "heading": "11. Pointer Bugs: Dangling, Wild, Null Dereference, Memory Leak & Double Free",
+              "intro": "Pointers give C/C++ raw speed and direct hardware access — and create the five classic memory bugs tested in every BCS/Bank IT security and programming MCQ.",
+              "code": "// Classic Dangling Pointer Bug: returning address of a local stack variable!\nint *badFunc(void) {\n    int local = 100;      // lives on badFunc's stack frame\n    return &local;        // BUG! stack frame is destroyed upon return!\n}\n// Fix: allocate on heap (malloc/new), pass an output buffer, or use static.\n\n// Modern C++ RAII Smart Pointers (<memory>):\n// std::unique_ptr<int> u = std::make_unique<int>(10); // exclusive owner\n// std::shared_ptr<int> s = std::make_shared<int>(20); // ref-counted shared\n// std::weak_ptr<int>   w = s;  // non-owning observer (breaks cycles!)",
+              "table": {
+                "headers": [
+                  "Bug Name",
+                  "Root Cause",
+                  "Typical Symptom",
+                  "Standard Fix"
+                ],
+                "rows": [
+                  [
+                    "Wild Pointer",
+                    "Declared without initialization",
+                    "Random corruption / crash",
+                    "Init to NULL / nullptr"
+                  ],
+                  [
+                    "Dangling Pointer",
+                    "Points to freed/out-of-scope RAM",
+                    "Stale data / use-after-free",
+                    "Set p = NULL; never return &local"
+                  ],
+                  [
+                    "NULL Dereference",
+                    "Accessing *p when p == NULL",
+                    "Segmentation Fault (SIGSEGV)",
+                    "Check if (p != NULL) first"
+                  ],
+                  [
+                    "Memory Leak",
+                    "Heap lost without free/delete",
+                    "RAM usage grows until OOM",
+                    "Pair every alloc with free/delete"
+                  ],
+                  [
+                    "Double Free",
+                    "Calling free(p) twice on same ptr",
+                    "Heap corruption / abort",
+                    "Set p = NULL after first free"
+                  ],
+                  [
+                    "Buffer Overflow",
+                    "Writing past allocated array end",
+                    "Stack smash / exploit CVE",
+                    "Use fgets, snprintf, std::vector"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Use-After-Free Security Risk: Dereferencing a dangling pointer is a severe security vulnerability — attackers can overwrite the recycled heap slot with malicious payloads.",
+                "Memory Leak Example: Writing `int *p = malloc(40); p = NULL;` without calling `free(p)` permanently orphans those 40 bytes until the process exits.",
+                "RAII Principle: Resource Acquisition Is Initialization ties heap lifetime to a stack object's scope — when the smart pointer exits scope, its destructor frees memory automatically.",
+                "Smart Pointer Comparison: `unique_ptr` has zero overhead (cannot be copied, only moved); `shared_ptr` uses an atomic reference count; `weak_ptr` prevents circular-reference leaks."
+              ]
+            },
+            {
+              "heading": "12. Structures (struct), Bit-Fields, Memory Alignment & Padding",
+              "intro": "A `struct` groups heterogeneous fields under one name, laid out sequentially in memory. CPUs read aligned addresses fastest, so the compiler inserts invisible padding bytes between fields and at the tail — a huge favorite for DU CSE/BUET `sizeof(struct)` questions!",
+              "code": "// Verified via Python ctypes (standard 32/64-bit alignment: char=1, int=4, double=8)\nstruct Bad  { char a; int b; char c; };\n// Layout: [a:0][pad:1-3][b:4-7][c:8][pad:9-11]  -> sizeof = 12 bytes!\n\nstruct Good { int b; char a; char c; };\n// Layout: [b:0-3][a:4][c:5][pad:6-7]           -> sizeof = 8 bytes! (33% saved)\n\nstruct DBad  { char c; double d; int i; };      // 1+7pad+8+4+4pad = 24 bytes\nstruct DGood { double d; int i; char c; };      // 8+4+1+3pad      = 16 bytes\n\n// Bit-field struct (packs flags inside 1 unsigned int unit = 4 bytes):\nstruct Flags { unsigned active:1; unsigned role:3; unsigned branch:10; };",
+              "table": {
+                "headers": [
+                  "Struct Definition",
+                  "Field Offsets (bytes)",
+                  "Alignment",
+                  "Verified sizeof"
+                ],
+                "rows": [
+                  [
+                    "struct { char a; int b; char c; }",
+                    "a:0, b:4, c:8 (+3 tail)",
+                    "4 bytes",
+                    "12 bytes"
+                  ],
+                  [
+                    "struct { int b; char a; char c; }",
+                    "b:0, a:4, c:5 (+2 tail)",
+                    "4 bytes",
+                    "8 bytes"
+                  ],
+                  [
+                    "#pragma pack(1) { char a; int b; char c; }",
+                    "a:0, b:1, c:5 (no pad)",
+                    "1 byte",
+                    "6 bytes"
+                  ],
+                  [
+                    "struct { char c; double d; int i; }",
+                    "c:0, d:8, i:16 (+4 tail)",
+                    "8 bytes",
+                    "24 bytes"
+                  ],
+                  [
+                    "struct { double d; int i; char c; }",
+                    "d:0, i:8, c:12 (+3 tail)",
+                    "8 bytes",
+                    "16 bytes"
+                  ],
+                  [
+                    "struct { uint:1; uint:3; uint:10; }",
+                    "Packed in 14 bits",
+                    "4 bytes",
+                    "4 bytes"
+                  ]
+                ]
+              },
+              "bullets": [
+                "Two Alignment Rules: Every member starts at an offset divisible by its own alignment (typically `sizeof(member)`). Total `sizeof(struct)` is padded up to a multiple of the LARGEST member alignment.",
+                "Member Reordering Trick: Always declare struct members from LARGEST alignment to SMALLEST (`double` -> `int` -> `short` -> `char`) to minimize wasted padding bytes!",
+                "Dot vs Arrow Operator: Use `s.x` for a struct variable, and `p->x` (equivalent to `(*p).x`) for a struct pointer. Note `.` and `->` have higher precedence than `*`.",
+                "Self-Referential Struct: A struct cannot contain itself directly (`struct Node next;` is infinite size!), but it CAN contain a pointer to itself (`struct Node *next;`) — the basis of linked lists and trees.",
+                "Bit-Field Restriction: You CANNOT take the address (`&f.active`) or create arrays of bit-fields because they do not start on byte boundaries. In C, empty structs are disallowed; in C++, `sizeof(empty) == 1`."
+              ]
+            },
+            {
+              "heading": "13. Unions, Nested Structs, Enums & Endianness (Little vs Big Endian)",
+              "intro": "Unlike a `struct` where every member gets separate storage, all members of a `union` overlap at offset `0`. Unions make checking CPU Endianness (byte order) a classic 5-line BUET/BPSC exam question!",
+              "code": "// Endianness Check using Union (verified for 0x01020304):\nunion Check {\n    unsigned int val;\n    unsigned char byte[4];\n} u;\nu.val = 0x01020304;\n\n// Little Endian (x86/x64, most ARM): LSB stored at LOWEST address\n// byte[0]=0x04, byte[1]=0x03, byte[2]=0x02, byte[3]=0x01  -> prints 4\n\n// Big Endian (Network byte order / TCP/IP): MSB stored at LOWEST address\n// byte[0]=0x01, byte[1]=0x02, byte[2]=0x03, byte[3]=0x04  -> prints 1\n\n// Union padding rule:\nunion U { int x; char buf[5]; }; // raw max=5, align=4 -> sizeof(U) = 8!\n\n// Enum auto-numbering:\nenum Status { OK, WARN = 5, ERR, CRIT = 2 }; // OK=0, WARN=5, ERR=6, CRIT=2",
               "table": {
                 "headers": [
                   "Feature",
@@ -906,142 +1530,818 @@ window.BB_ICT_READING_DATA = {
                 ],
                 "rows": [
                   [
-                    "Memory Size",
-                    "Sum of all member sizes + alignment padding",
-                    "Size of the LARGEST member (+ alignment)"
+                    "Memory Allocation",
+                    "Separate slot for every member",
+                    "Single shared slot (all at offset 0)"
                   ],
                   [
-                    "Storage Model",
-                    "Each member gets its own separate memory",
-                    "All members SHARE the exact same memory block"
+                    "sizeof Rule",
+                    "Sum of fields + alignment padding",
+                    "Largest member padded to max align"
                   ],
                   [
-                    "Active Values",
-                    "All members store valid values simultaneously",
-                    "Only ONE member holds a valid value at a time"
+                    "Active Members at Once",
+                    "All members valid simultaneously",
+                    "Only the last-written member is valid"
                   ],
                   [
-                    "Best Use Case",
-                    "Records like Account { int id; double bal; }",
-                    "Memory-saving mutually exclusive fields / packets"
+                    "Primary Use Case",
+                    "Records (Employee, Node, Date)",
+                    "Memory saving, tagged variants, byte view"
+                  ],
+                  [
+                    "Example { int i; char c[5]; }",
+                    "4 + 5 + 3 tail = 12 bytes",
+                    "max(4,5)=5 rounded to 4 = 8 bytes"
                   ]
                 ]
               },
-              "code": "// Memory Padding & Alignment Example (4-byte alignment):\nstruct Record {\n    char a;     // 1 byte (offset 0) + 3 bytes padding (offsets 1..3)\n    int  b;     // 4 bytes (offsets 4..7)\n    char c;     // 1 byte (offset 8) + 3 bytes tail padding (offsets 9..11)\n};              // sizeof(struct Record) = 12 bytes (NOT 6!)\n\nunion Packet {\n    char   flag;   // 1 byte\n    int    code;   // 4 bytes\n    double amount; // 8 bytes\n};                 // sizeof(union Packet) = 8 bytes (largest member)"
+              "bullets": [
+                "Little Endian vs Big Endian: Little Endian puts the Least Significant Byte first (`x86/x64` Intel/AMD CPUs); Big Endian puts the Most Significant Byte first (network protocols like TCP/IP — converted via `htonl`/`ntohl`).",
+                "Union Alignment Trap: `union U { int x; char buf[5]; };` is NOT `5` bytes — its alignment is `4` (from `int`), so total size rounds up to `8` bytes!",
+                "Nested Struct Access: Given `struct Emp { int id; struct Date dob; } e;`, access nested fields via `e.dob.year` (or `ep->dob.year` through pointer `ep`).",
+                "Enum Rules: Unspecified `enum` enumerators start at `0` and increment by `1` from the previous constant. Duplicate integer values are legal; enumerators are compile-time `int` constants.",
+                "typedef Shortcut: `typedef struct Node Node;` lets you write `Node *head;` instead of repeating `struct Node *head;` everywhere in C."
+              ]
+            },
+            {
+              "heading": "14. BD Govt IT Exam Output-Tracing Drill (10 Classic Pointer/Array/Struct Patterns)",
+              "intro": "Every snippet below mirrors a real recurring pattern from Bangladesh Bank AD (ICT), Combined Bank IT, BPSC Assistant Programmer, and DU CSE/BUET exams. Cover the OUTPUT line and trace each step carefully on paper first!",
+              "code": "// [Pattern 1] Pass-by-Reference (BB AD ICT 2025 style)\nint fun(int *p) { *p += 5; return *p * 2; }\nint x = 10; int r = fun(&x);\nprintf(\"%d %d\", x, r);\n// Trace: *p=10+5=15 modifies caller's x; returns 15*2=30.\n// OUTPUT: 15 30\n\n// [Pattern 2] Increment Precedence (separate statements — no UB!)\nint a[4] = {5, 10, 15, 20}, *p = a;\nint r1 = *p++, r2 = (*p)++, r3 = *++p, r4 = ++*p;\nprintf(\"%d %d %d %d\", r1, r2, r3, r4);\n// Trace: r1=5(p->a[1]); r2=10(a[1]=11); r3=15(p->a[2]); r4=16(a[2]=16).\n// OUTPUT: 5 10 15 16\n\n// [Pattern 3] Pointer Subtraction (Elements vs Bytes)\nint arr[6] = {0}; int *p3 = &arr[1], *q3 = &arr[5];\nprintf(\"%td %td\", q3 - p3, (char*)q3 - (char*)p3);\n// Trace: int* diff = 4 elements; char* diff = 4 * 4 = 16 bytes.\n// OUTPUT: 4 16\n\n// [Pattern 4] Commutative i[a] and &a + 1\nint a4[5] = {10, 20, 30, 40, 50};\nint *endp = (int *)(&a4 + 1);\nprintf(\"%d %d\", 2[a4], *(endp - 1));\n// Trace: 2[a4] == a4[2] = 30; &a4+1 jumps past a4[4], so *(endp-1) = 50.\n// OUTPUT: 30 50\n\n// [Pattern 5] 2D Address Numerical (double M[3][5], Base=4000, w=8)\n// Find M[2][1]:\n// Row-Major = 4000 + (2 * 5 + 1) * 8 = 4000 + 88 = 4088\n// Col-Major = 4000 + (1 * 3 + 2) * 8 = 4000 + 40 = 4040",
+              "bullets": [
+                "Pattern 6 (sizeof vs strlen + offset): `char s[] = \"BANKIT\"; printf(\"%zu %zu %s\", sizeof(s), strlen(s), s + 2);` -> `sizeof` includes `'\\0'` (`7`), `strlen` excludes it (`6`), `s + 2` starts at index 2 (`\"NKIT\"`). OUTPUT: `7 6 NKIT`.",
+                "Pattern 7 (strcmp & memmove overlap): `strcmp(\"Bank\", \"Band\")` returns `'k' - 'd' = 7` (> 0). On `char b[] = \"ABCDEF\";`, `memmove(b + 2, b, 4);` safely shifts `\"ABCD\"` right even with overlap -> `\"ABABCD\"`. OUTPUT: `7 ABABCD`.",
+                "Pattern 8 (Double Pointer Redirection): `int x=10, y=20, *p=&x, **pp=&p; **pp += 5; *pp = &y; **pp *= 2; printf(\"%d %d %d\", x, y, *p);` -> `x` becomes `15`, then `p` repoints to `y`, then `y` becomes `40`. OUTPUT: `15 40 40`.",
+                "Pattern 9 (Struct Padding vs Union Size): `struct S { char c; int i; short s; };` has layout `c(0)+3pad+i(4..7)+s(8..9)+2pad = 12` bytes. `union U { int i; char c[5]; };` has `max(4,5)=5` padded to align `4` -> `8` bytes. OUTPUT: `12 8`.",
+                "Pattern 10 (calloc & Safe Free): `int *p = calloc(4, sizeof(int)); p[0] = 7; printf(\"%d %d\", p[0], p[2]); free(p); p = NULL;` -> `calloc` zero-initializes all 4 ints, so `p[2]` is `0`. Setting `p = NULL` prevents a dangling pointer. OUTPUT: `7 0`."
+              ]
             }
           ],
           "exam_traps": [
-            "`strlen(\"Hello\")` returns `5` (excludes `'\\0'`), whereas `sizeof(\"Hello\")` returns `6` (includes `'\\0'`). For `char *p = \"Hello\";`, `sizeof(p)` returns the pointer size (`4` or `8`), NOT `6`!",
-            "`strcmp(\"abc\", \"abc\")` returns `0` — which evaluates to FALSE in `if (strcmp(a, b))`! Always test `strcmp(a, b) == 0` for string equality.",
-            "Never mix allocators: pair `malloc`/`calloc`/`realloc` with `free()`, `new` with `delete`, and `new[]` with `delete[]`.",
-            "Reordering `struct` members from largest to smallest (e.g., `int`, `char`, `char`) reduces padding (`8` bytes instead of `12` bytes)!"
+            "Pointer Declaration Trap: In `int* a, b;`, only `a` is a pointer — `b` is a plain `int`. Always write `int *a, *b;`.",
+            "Pointer Size Trap: `sizeof(char*) == sizeof(int*) == sizeof(double*)` (`4` bytes on 32-bit, `8` bytes on 64-bit) — pointer size depends on CPU architecture, NOT pointed-to type.",
+            "Pointer Arithmetic Trap: `q - p` returns the number of ELEMENTS, not bytes — divide raw byte difference by `sizeof(*p)`.",
+            "Array Decay Exception: `sizeof(a)` returns full array bytes ONLY in the declaring scope; once passed to `void f(int a[10])`, it decays to `int *` and `sizeof(a)` returns pointer size!",
+            "Read-Only String Trap: Modifying `char *s = \"BB\"; s[0] = 'X';` causes a Segmentation Fault (string literal sits in read-only `.rodata`), whereas `char s[] = \"BB\";` copies to writable stack memory.",
+            "strcmp Zero Trap: `strcmp(a, b)` returns `0` when strings are EQUAL — never write `if (strcmp(a, b))` to test equality; write `if (strcmp(a, b) == 0)`.",
+            "memset Non-Zero Trap: `memset(arr, 1, sizeof(arr))` fills each BYTE with `0x01`, producing `0x01010101` (`16843009`) per 4-byte `int`, NOT `1`!",
+            "Mismatch Dealloc Trap: Always pair `malloc`/`calloc`/`realloc` with `free`, `new` with `delete`, and `new[]` with `delete[]` — mixing them is Undefined Behavior.",
+            "Local Address Trap: Returning `&localVar` from a function creates a dangling pointer because its stack frame is popped on return; and `free(p)` never sets `p = NULL` automatically!"
           ],
           "quick_recap": [
-            "Pointer math: `p + k` jumps by `k × sizeof(*p)` bytes; `arr[i]` is identical to `*(arr + i)`.",
-            "2D Row-Major Address: `Base + [(i × Cols) + j] × Element_Size` (0-based).",
-            "`malloc` = garbage; `calloc` = zeroed; `new` = calls constructor. Free and nullify (`free(p); p = NULL;`) to avoid leaks and dangling pointers.",
-            "`struct` = separate memory (sum + padding); `union` = shared memory (largest member size)."
+            "Core Operators: `&` gets address, `*` dereferences; `*(&x) == x`; pointer size is fixed (`4B` 32-bit, `8B` 64-bit) regardless of target type.",
+            "Precedence Map: `*p++` advances ptr (returns old `*p`), `(*p)++` increments value, `*++p` advances first, `++*p` increments value first.",
+            "Const Rule (Right-to-Left): `const int *p` locks data; `int *const p` locks address; `const int *const p` locks both.",
+            "Array Identities: `a[i] == *(a+i) == i[a]`; `a + 1` steps one element, `&a + 1` steps the ENTIRE array; `int (*p)[4]` = ptr to row vs `int *p[4]` = array of ptrs.",
+            "2D Address Formulas: Row-Major = `B + ((i-lr)*C + (j-lc))*w` (C/C++); Col-Major = `B + ((j-lc)*R + (i-lr))*w` (Fortran/MATLAB).",
+            "C-Strings: End with `'\\0'` (ASCII `0`); `'A'` is char (`4B` C / `1B` C++), `\"A\"` is `2B`; `memmove` handles overlap while `memcpy` does not.",
+            "Heap Allocation: `malloc` = garbage (1 arg), `calloc` = zeroed (2 args), `realloc` = resize (use temp ptr!); C++ `new`/`delete` call constructors/destructors and throw `std::bad_alloc`.",
+            "Memory Bugs: Wild (uninitialized), Dangling (freed/local), Leak (lost heap), Double Free (twice freed); prevent in C++ with RAII (`unique_ptr`, `shared_ptr`, `std::vector`).",
+            "Struct, Union & Endianness: Align fields largest-to-smallest to cut padding; `union` shares offset `0` padded to max align; `0x01020304` starts with `0x04` (Little) or `0x01` (Big)."
           ]
         },
         {
           "id": "prog_functions_recursion",
           "number": 3,
           "subject_id": 1,
-          "read_minutes": 8,
-          "priority": "Tier 1 — Must-Master",
-          "title_en": "Functions, Recursion, Scope & Code Output Tracing",
+          "read_minutes": 35,
+          "priority": "Tier 1 — Must-Master (BD Govt IT Core)",
+          "title_en": "Functions, Recursion, Scope, Preprocessor & Code Output Tracing",
           "title_bn": "ফাংশন, রিকার্শন, স্কোপ ও কোড আউটপুট ট্রেসিং",
-          "summary": "Understand how the Call Stack executes function and recursive calls, and learn to dry-run the exact C/C++ output traps that appear repeatedly in Bangladesh Bank exams.",
+          "summary": "This high-yield chapter delivers exam-proof mastery over C/C++ functions, call-stack activation records, scoping and static lifetime traps, recursion trace trees, tail recursion, preprocessor macros, function pointers, C++ overloading/references, variadic arguments, and sequence-point undefined behavior. Because Bangladesh Bank AD (ICT), Combined Bank IT (AP/AME/SO-IT/Officer-IT), BPSC Assistant Programmer, and Power/Gas/BCC exams (DU CSE, BUET, MIST & BIBM patterns) routinely pack 5 to 8 MCQs and written output-tracing questions from these exact mechanics, mastering Chapter 3 turns trick questions into guaranteed full marks.",
           "intuition": {
-            "title": "Simple Real-World Analogy: Stack of Dinner Plates",
-            "text": "Every time a function is called, the CPU places a fresh plate — called a Stack Frame (holding parameters, local variables, and the return address) — on top of the Call Stack. If that function calls another function, or calls itself (Recursion), another plate goes on top! Only the topmost plate can finish and be lifted off (LIFO: Last-In, First-Out). Without a Base Case to stop adding plates, the pile hits the ceiling and crashes — that is literally a Stack Overflow!"
+            "title": "Simple Real-World Analogy: The Stacked Desk Trays & Stamp Machine",
+            "text": "Think of a C/C++ program as a busy Bangladesh Bank branch office. Whenever a senior officer delegates a task to a function, they place a fresh desk tray (Stack Frame / Activation Record) ON TOP of their current tray holding only the task papers (parameters), scratchpad (local variables), and a sticky note saying which line to resume after finishing (return address). Recursion is simply the same officer calling a junior desk to solve a slightly smaller copy of the exact same file until it reaches the simplest one-page case (Base Case); trays pile up during the winding phase and get cleared strictly LIFO during the unwinding phase. A `static` local variable is like a permanent wall counter shared by every tray of that desk — it is initialized ONCE and never wiped when a tray is removed! Meanwhile, the `#define` Preprocessor is a blind rubber stamp machine: it stamps raw text onto the paper BEFORE anyone checks spelling, math grouping, or types — which is why forgetting parentheses around a stamp ruins the whole formula."
           },
           "sections": [
             {
-              "heading": "1. How the Call Stack & Recursion Work",
+              "heading": "1. Function Anatomy: Declaration, Prototype, Definition & Return Mechanics",
+              "intro": "A function splits a large program into reusable, testable modules with a strict contract: its name, parameter types, and return type. BD Govt IT exams frequently test the subtle differences between a declaration/prototype and a definition, formal vs actual parameters, and C vs C++ empty parameter lists.",
+              "code": "// 1. Function Prototype (Declaration) — ends with semicolon; NO body\nint add(int, int);               // parameter names optional in prototype\n// Note: Allocates NO code memory; only promises the compiler the signature.\n\n// 2. Function Definition — provides the actual executable body\nint add(int a, int b) {          // a, b are FORMAL parameters (copies)\n    return a + b;                // returns computed int value by copy\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    int sum = add(x, y);         // x, y are ACTUAL arguments\n    printf(\"%d\", sum);           // prints 30\n    return 0;                    // 0 signals successful termination to OS\n}",
               "bullets": [
-                "Stack Frame (Activation Record): Each active call pushes a frame onto the Call Stack containing (1) function arguments, (2) local variables, and (3) the return address (where execution resumes after `return`).",
-                "Two Mandatory Parts of Recursion: (1) Base Case — stops recursion so the stack unwinds; (2) Recursive Step — calls the function with a strictly smaller input moving toward the base case.",
-                "Recursion vs Iteration: Recursion uses `O(depth)` extra Call Stack space and function-call overhead, but simplifies trees, graphs, DFS, and divide-and-conquer. Iteration runs in `O(1)` stack space and avoids Stack Overflow.",
-                "Tail Recursion: When the recursive call is the VERY LAST operation in the function (e.g., `return gcd(b, a % b);`). Optimizing compilers convert tail recursion into a fast loop using `O(1)` stack space (Tail Call Optimization)."
-              ]
+                "Declaration vs Definition: A prototype (`int f(int);`) informs the compiler of return type and parameter types so calls can be type-checked BEFORE the body appears; the definition provides the body and allocates machine code in the Text segment.",
+                "Implicit int Trap (Legacy C89): Before C99, calling an undeclared function caused C89 to assume it returned `int`. C99, C11, C23, and ALL versions of C++ reject calling a function without a prior declaration/prototype.",
+                "Empty Parameter List Trap: In C (prior to C23), `void f()` means an UNSPECIFIED number of parameters, whereas `void f(void)` strictly means ZERO parameters. In C++ (and C23), both `void f()` and `void f(void)` mean zero parameters.",
+                "Formal vs Actual Parameters: Formal parameters live in the callee's signature (`int a, int b`), while actual arguments are the expressions passed at the call site (`add(x + 1, 20)`).",
+                "Pass-by-Value Isolation: C supports ONLY pass-by-value natively — the callee receives independent COPIES of arguments. Modifying a parameter inside `swap(a, b)` does NOT change caller variables; to mutate caller data in C, pass a pointer (pass-by-address).",
+                "Return Type Mechanics: A `void` function may use bare `return;` to exit early, never `return value;`. A non-`void` function MUST return a value on every reachable path (falling off the end in C++ is Undefined Behavior!).",
+                "Returning Local Address Trap: Never return a pointer to a non-static local variable (`int x = 5; return &x;`). Once the function returns, its stack frame is popped, leaving a dangling pointer! Returning a `static` local or heap (`malloc`) pointer is valid.",
+                "Single Return Value Rule: C/C++ functions return at most ONE value directly. To send back multiple values, use output pointer parameters (`void divmod(int a, int b, int *q, int *r)`), return a `struct`, or in C++ return a `std::pair`/`std::tuple`."
+              ],
+              "table": {
+                "headers": [
+                  "Concept",
+                  "Prototype / Declaration",
+                  "Function Definition",
+                  "Exam Note"
+                ],
+                "rows": [
+                  [
+                    "Contains body { }?",
+                    "No (ends with ;)",
+                    "Yes (executable code)",
+                    "Multiple identical prototypes allowed; only 1 definition"
+                  ],
+                  [
+                    "Parameter names",
+                    "Optional (types required)",
+                    "Required (used in body)",
+                    "int foo(int, double); is valid prototype"
+                  ],
+                  [
+                    "Stage that checks mismatch",
+                    "Compiler (arg count/type)",
+                    "Linker (missing body)",
+                    "Prototype without body gives undefined reference"
+                  ],
+                  [
+                    "Default return (C89 vs C99+)",
+                    "C89 assumed int; C99+ error",
+                    "Explicit return type required",
+                    "C++ always requires explicit return type"
+                  ]
+                ]
+              }
             },
             {
-              "heading": "2. Exam Code Trap #1: static Local Variable Across Calls",
-              "intro": "A `static` local variable lives in the Data/BSS segment (NOT on the Stack). It is initialized ONLY ONCE on the first call and remembers its updated value in every future call!",
-              "code": "#include <stdio.h>\nint counter() {\n    static int count = 0;   // Initialized ONCE -> persists across calls!\n    int normal = 0;         // Reset to 0 on EVERY call\n    count++;\n    normal++;\n    return count + normal;\n}\nint main() {\n    for (int i = 0; i < 3; i++)\n        printf(\"%d \", counter());\n    return 0;\n}\n\nSTEP-BY-STEP TRACE:\n  Call 1: count: 0 -> 1,  normal: 0 -> 1   => returns 1 + 1 = 2\n  Call 2: count: 1 -> 2,  normal: 0 -> 1   => returns 2 + 1 = 3\n  Call 3: count: 2 -> 3,  normal: 0 -> 1   => returns 3 + 1 = 4\n\nFINAL OUTPUT: 2 3 4"
+              "heading": "2. The Call Stack & Activation Records (Stack Frames)",
+              "intro": "Every time a function is invoked, the runtime allocates a fresh Activation Record (also called a Stack Frame) on the process Call Stack. On x86/x86-64 architectures, the Call Stack typically grows DOWNWARD from high memory addresses toward low memory addresses — straight toward the Heap.",
+              "code": "Call Stack Growth When main() -> outer(5) -> inner(4) Executes:\n\n  HIGH MEMORY ADDRESS (e.g., 0x7FFF_F000)\n  +----------------------------------------+\n  |  Frame 1: main()                       |\n  |  - Local variables of main()           |\n  |  - Saved BP / Return Addr (to _start)  |\n  +----------------------------------------+\n  |  Frame 2: outer(int n = 5)             |\n  |  - Parameters: n = 5                   |\n  |  - Return Address -> inside main()     |\n  |  - Saved Frame Pointer (caller's BP)   |\n  |  - Local variables of outer()          |\n  +----------------------------------------+\n  |  Frame 3: inner(int k = 4)  <-- TOP    |\n  |  - Parameters: k = 4                   |\n  |  - Return Address -> inside outer()    |\n  |  - Saved Frame Pointer (outer's BP)    |\n  |  - Local variables / temp regs         |\n  +----------------------------------------+\n  |            |  Stack grows DOWN         |\n  |            v                           |\n  LOW MEMORY ADDRESS (Heap grows UP ^)\n\n  LIFO Order: inner() returns FIRST -> pops Frame 3 -> resumes outer().",
+              "bullets": [
+                "Stack Frame Contents: Each activation record stores (1) incoming arguments/parameters (or passed via CPU registers on x86-64 SysV ABI), (2) return address (next instruction PC in caller), (3) saved frame/base pointer (FP/BP/RBP), (4) local non-static variables, and (5) saved callee-saved registers / temporaries.",
+                "LIFO Discipline: Because the most recently called function always returns first, the Call Stack strictly obeys Last-In, First-Out (LIFO). That is why recursion maps naturally onto an explicit Stack data structure.",
+                "Recursion Space Complexity: Every active (not-yet-returned) recursive call consumes one stack frame of `O(1)` size (ignoring huge local arrays). Thus stack space equals `O(max recursion depth)` — NOT necessarily `O(total number of calls)`!",
+                "Depth vs Total Calls Trap: For naive `fib(5)`, total calls = `15`, yet maximum stack depth is only `5` recursive frames (`fib(5)->fib(4)->fib(3)->fib(2)->fib(1)`), giving `O(n)` space despite `O(2^n)` time!",
+                "Stack Overflow Cause: Missing base case (infinite recursion), excessively deep recursion (`n = 10^6` on a typical 1 MB to 8 MB default OS stack), or declaring a giant local array inside a function (`int a[10000000];`) crashes with Stack Overflow / Segmentation Fault.",
+                "Stack vs Static Storage: Non-static local variables live inside the stack frame and vanish when the frame pops. `static` locals and globals live in Data/BSS segments, so they are NOT duplicated inside each recursive frame."
+              ],
+              "table": {
+                "headers": [
+                  "Stack Frame Component",
+                  "Purpose",
+                  "Who Sets It / Restores It"
+                ],
+                "rows": [
+                  [
+                    "Actual Arguments / Params",
+                    "Passes input values to callee",
+                    "Caller places in registers or pushes to stack"
+                  ],
+                  [
+                    "Return Address (Saved PC/IP)",
+                    "Marks exact line to resume in caller",
+                    "CPU call instruction pushes; ret instruction pops"
+                  ],
+                  [
+                    "Saved Frame Pointer (BP/FP)",
+                    "Restores caller's frame anchor",
+                    "Callee prologue saves; epilogue restores"
+                  ],
+                  [
+                    "Local Variables (auto)",
+                    "Stores function-private state",
+                    "Callee subtracts from SP; freed on return"
+                  ],
+                  [
+                    "Return Value",
+                    "Sends result back to caller",
+                    "Callee writes to register (e.g., EAX/RAX) or hidden ptr"
+                  ]
+                ]
+              }
             },
             {
-              "heading": "3. Exam Code Trap #2: Print-Before vs Print-After Recursion",
-              "intro": "Never guess recursive output — trace it top-to-bottom! Code BEFORE the recursive call runs on the way DOWN (pushing frames); code AFTER runs on the way UP (popping frames).",
-              "code": "void fun(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n);   // (A) Runs BEFORE recursive call (descending)\n    fun(n - 1);\n    printf(\"%d \", n);   // (B) Runs AFTER recursive call (unwinding)\n}\n\nTRACE FOR fun(3):\n  fun(3): prints 3  -> calls fun(2)\n    fun(2): prints 2  -> calls fun(1)\n      fun(1): prints 1  -> calls fun(0)\n        fun(0): base case hit -> returns\n      fun(1) resumes: prints 1  -> returns\n    fun(2) resumes: prints 2  -> returns\n  fun(3) resumes: prints 3  -> returns\n\nFINAL OUTPUT: 3 2 1 1 2 3\n  * Only line (A) present -> \"3 2 1\"\n  * Only line (B) present -> \"1 2 3\"  (reversed!)"
+              "heading": "3. Scope, Shadowing, Block Visibility & Storage Retention in Functions",
+              "intro": "Scope answers 'WHERE can this identifier be seen?' (a compile-time property), while Lifetime answers 'HOW LONG does its memory exist?' (a runtime property). Mixing these two up — or ignoring variable shadowing across global, file-static, parameter, and inner-block scopes — causes classic exam tracing mistakes.",
+              "code": "#include <stdio.h>\n\nint x = 100;             // Global scope, external linkage, program lifetime\nstatic int secret = 7;   // File scope, INTERNAL linkage (this .c file only)\n\nvoid demo(void) {\n    static int s = 1;    // Block scope, PROGRAM lifetime; initialized ONCE!\n    int x = 20;          // Local x SHADOWS global x (100)\n    {\n        int x = 5;       // Inner block x SHADOWS local x (20)\n        s += x;          // Call 1: s = 1+5 = 6 | Call 2: s = 6+5 = 11\n        printf(\"%d \", x);\n    }\n    printf(\"%d %d | \", x, s); // sees local x (20), NOT inner x (5)!\n}\n\nint main(void) {\n    demo();              // prints: 5 20 6 |\n    demo();              // prints: 5 20 11 |\n    printf(\"%d\", x);     // prints: 100 (global x untouched!)\n    return 0;\n}\n// EXACT OUTPUT: 5 20 6 | 5 20 11 | 100",
+              "bullets": [
+                "Four Scope Kinds in C: Block scope (inside `{}` including function params), Function scope (ONLY `goto` labels!), Function-prototype scope (names inside prototype `int f(int a)`), and File scope (globals declared outside all functions).",
+                "Lexical Shadowing Rule: When an inner scope declares a variable with the same name as an outer scope, the inner declaration hides (shadows) the outer one until the inner block closes. In C++, the unary scope-resolution operator `::x` accesses global `x` even when shadowed!",
+                "Static Local Retention: A `static` local variable is initialized ONCE (before execution enters the block / at compile time in Data/BSS, defaulting to `0` if uninitialized) — NEVER re-initialized on subsequent calls — and keeps its value until program termination.",
+                "Constant Initializer Rule in C: In C (unlike C++), a `static` local variable must be initialized with a compile-time constant expression (`static int s = x;` where `x` is non-const is a COMPILE ERROR in C, though legal in C++!).",
+                "File-Static Meaning: Placing `static` on a global variable or function restricts its linkage to INTERNAL (visible only inside the current `.c` translation unit), preventing naming collisions across files.",
+                "Uninitialized Default Values: Uninitialized globals and `static` variables (Data/BSS) are guaranteed zero-initialized (`0` / `NULL`). Uninitialized `auto` local variables on the Stack contain unpredictable GARBAGE values."
+              ],
+              "table": {
+                "headers": [
+                  "Declaration Place & Class",
+                  "Scope (Visibility)",
+                  "Lifetime",
+                  "RAM Segment",
+                  "Default Init"
+                ],
+                "rows": [
+                  [
+                    "Local auto (default)",
+                    "Block ({ })",
+                    "Until block/func exits",
+                    "Stack",
+                    "Garbage"
+                  ],
+                  [
+                    "Local static",
+                    "Block ({ })",
+                    "Entire program",
+                    "Data / BSS",
+                    "0 / NULL"
+                  ],
+                  [
+                    "Global (no static)",
+                    "File (+ extern elsewhere)",
+                    "Entire program",
+                    "Data / BSS",
+                    "0 / NULL"
+                  ],
+                  [
+                    "Global static / static func",
+                    "Current .c file only",
+                    "Entire program",
+                    "Data / BSS / Text",
+                    "0 / NULL"
+                  ],
+                  [
+                    "Local register",
+                    "Block ({ })",
+                    "Until block/func exits",
+                    "CPU Reg or Stack",
+                    "Garbage"
+                  ]
+                ]
+              }
             },
             {
-              "heading": "4. Exam Code Trap #3: #define Macro Text-Substitution Trap",
-              "intro": "Preprocessor macros (`#define`) perform blind copy-paste text replacement BEFORE the compiler even sees the code — they NEVER evaluate arguments first!",
-              "code": "#define SQUARE(x) x * x\n#define SAFE_SQ(x) ((x) * (x))\n\nint a = SQUARE(2 + 3);    // Blind expansion: 2 + 3 * 2 + 3\n                          // Precedence (* before +): 2 + 6 + 3 = 11  (NOT 25!)\n\nint b = SAFE_SQ(2 + 3);   // Safe expansion: ((2 + 3) * (2 + 3)) = 25\n\n// Extra Trap: Side-effects inside macros!\nint k = 3;\nint c = SAFE_SQ(k++);     // Expands to ((k++) * (k++)) -> k increments TWICE!"
+              "heading": "4. Recursion Fundamentals: Base Case, Recursive Step & Trace Trees",
+              "intro": "Recursion solves a problem by reducing it to smaller identical subproblems until a trivial stopping condition is hit. Every valid recursive function has two mandatory parts: a Base Case (stops recursion) and a Recursive Step (strictly moves input closer to the base case). Questions frequently ask you to distinguish pre-order (winding) printing from post-order (unwinding) printing!",
+              "code": "void printDownUp(int n) {\n    if (n == 0) return;          // Base Case (terminates recursion)\n    printf(\"%d \", n);            // WINDING phase (runs going DOWN the stack)\n    printDownUp(n - 1);          // Recursive Step (shrinks n -> n-1)\n    printf(\"%d \", n);            // UNWINDING phase (runs coming UP the stack)\n}\n\nCall Trace Tree for printDownUp(3) — Total calls = 4 (incl. base n=0):\n\n  printDownUp(3) --> prints 3  [push]\n      |\n      v\n  printDownUp(2) --> prints 2  [push]\n      |\n      v\n  printDownUp(1) --> prints 1  [push]\n      |\n      v\n  printDownUp(0) --> returns immediately (Base Case)\n      |\n  resumes (1)    --> prints 1  [pop]\n  resumes (2)    --> prints 2  [pop]\n  resumes (3)    --> prints 3  [pop]\n\n  EXACT OUTPUT: 3 2 1 1 2 3",
+              "bullets": [
+                "Winding vs Unwinding Phase: Statements BEFORE the recursive call execute during Winding (top-down, as frames are pushed: `3 2 1`). Statements AFTER the recursive call execute during Unwinding (bottom-up, as frames pop: `1 2 3`).",
+                "Head vs Tail Placement: Placing `printf` before recursion gives descending order (`3 2 1`); placing it after recursion gives ascending order (`1 2 3`); placing it both before and after produces the symmetric mirror (`3 2 1 1 2 3`).",
+                "Direct vs Indirect Recursion: Direct recursion occurs when `f()` calls `f()` directly. Indirect (mutual) recursion occurs in a cycle such as `A()` calling `B()` and `B()` calling `A()` (requires a forward prototype for `B`!).",
+                "Linear vs Binary/Tree Recursion: Linear recursion makes at most ONE recursive call per activation (e.g., `fact(n)`, `gcd(a,b)`). Binary/Tree recursion makes TWO or more calls per activation (e.g., `fib(n)`, Tower of Hanoi, tree traversals).",
+                "Nested Recursion: A recursive call whose ARGUMENT is itself a recursive call, e.g., McCarthy 91 or Ackermann's function `A(m-1, A(m, n-1))` — grows extraordinarily fast (`A(1, 2) = 4`, `A(2, 2) = 7`).",
+                "Missing Base Case Penalty: If the base case is omitted or unreachable (e.g., calling `fact(-1)` when base case checks only `n == 0`), the call stack grows endlessly until a runtime Stack Overflow crash."
+              ],
+              "table": {
+                "headers": [
+                  "Recursion Type",
+                  "Calls per Frame",
+                  "Classic Example",
+                  "Typical Time / Stack"
+                ],
+                "rows": [
+                  [
+                    "Linear (Single)",
+                    "1",
+                    "fact(n), decToBin(n), gcd(a,b)",
+                    "O(n) or O(log n) time & stack"
+                  ],
+                  [
+                    "Tail Recursion",
+                    "1 (very last op)",
+                    "gcd(a,b), tailFact(n, acc)",
+                    "O(n) or O(log n) time; O(1) w/ TCO"
+                  ],
+                  [
+                    "Head Recursion",
+                    "1 (very first op)",
+                    "decToBin(n), reverse print",
+                    "Work done during unwinding"
+                  ],
+                  [
+                    "Binary / Tree",
+                    "2 or more",
+                    "naive fib(n), Tower of Hanoi",
+                    "O(2^n) time; O(n) stack depth"
+                  ],
+                  [
+                    "Indirect (Mutual)",
+                    "Cycle A -> B -> A",
+                    "isEven(n) <-> isOdd(n)",
+                    "O(n) time & stack"
+                  ],
+                  [
+                    "Nested",
+                    "Arg is recursive",
+                    "Ackermann(m, n), McCarthy 91",
+                    "Non-primitive recursive growth"
+                  ]
+                ]
+              }
             },
             {
-              "heading": "5. Macro vs Inline vs Normal Function + Function Pointers",
+              "heading": "5. Classic Exam Recursions: Factorial, Fibonacci, GCD, Power & Decimal-to-Binary",
+              "intro": "Five textbook recursive functions dominate Bangladesh Bank AD ICT, BPSC AP, and DU/BUET written and MCQ papers. Memorize not just their output, but also their exact recurrence relation, TOTAL call count, leaf count, and Big-O time/space complexity!",
+              "code": "// 1. Factorial: fact(5) = 120 | Total calls = n + 1 = 6 (n=5,4,3,2,1,0)\nint fact(int n) {\n    if (n == 0) return 1;\n    return n * fact(n - 1);\n}\n\n// 2. Naive Fibonacci: fib(5) = 5 | Total calls = 2*fib(6) - 1 = 15\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\n// 3. Euclid's GCD: gcd(48, 18) = 6 | 4 calls: (48,18)->(18,12)->(12,6)->(6,0)\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\n// 4. Binary Exponentiation: power(2, 10) = 1024 | 5 calls: n = 10,5,2,1,0\nlong long power(long long x, int n) {\n    if (n == 0) return 1;\n    long long half = power(x, n / 2);\n    return (n % 2 == 0) ? (half * half) : (x * half * half);\n}\n\n// 5. Decimal to Binary: decToBin(13) -> prints 1101 | 5 calls (incl. n=0)\nvoid decToBin(int n) {\n    if (n == 0) return;\n    decToBin(n / 2);\n    printf(\"%d\", n % 2);        // post-order prints MSB first!\n}",
+              "bullets": [
+                "Fibonacci Call Count Formula: For naive `fib(n)` with base `n <= 1`, EXACT total calls = `2 * fib(n + 1) - 1` and exact base-case leaf calls = `fib(n + 1)`. Check `n = 5`: `fib(5) = 5`, `fib(6) = 8`, total calls = `2*8 - 1 = 15` (5 calls to `fib(1)` + 3 calls to `fib(0)` + 7 internal calls)!",
+                "Fibonacci Complexity: Naive recursion takes `O(2^n)` (tight bound `O(1.618^n)` — golden ratio!) time due to overlapping subproblems, while stack space is only `O(n)`. Memoization/DP slashes time to `O(n)`.",
+                "Euclid GCD Speed: Trace `gcd(48, 18)` -> `gcd(18, 12)` -> `gcd(12, 6)` -> `gcd(6, 0)` -> returns `6` (4 calls, 3 modulo ops). Even if `a < b`, the first call swaps them automatically (`gcd(18, 48)` -> `gcd(48, 18)`). Time is `O(log min(a, b))`!",
+                "Fast Power vs Naive Power: Naive `x * power(x, n - 1)` takes `O(n)` calls. Binary exponentiation halves `n` every step (`n/2`), taking only `O(log n)` calls — `power(2, 10)` runs `10 -> 5 -> 2 -> 1 -> 0` (5 calls) returning `1 -> 2 -> 4 -> 32 -> 1024`. Trap: calling `power(x, n/2) * power(x, n/2)` twice ruins it back to `O(n)`!",
+                "Decimal-to-Binary Trace: For `decToBin(13)`: winding pushes frames `13, 6, 3, 1, 0`; unwinding prints `1%2=1`, `3%2=1`, `6%2=0`, `13%2=1` -> `1101` (MSB first!). Edge case: `decToBin(0)` prints nothing unless handled before calling.",
+                "Tower of Hanoi Formula: Moving `n` disks requires exactly `2^n - 1` moves (`n = 3` -> `7` moves, `n = 4` -> `15` moves). Recurrence: `T(n) = 2*T(n - 1) + 1`, time `O(2^n)`, stack space `O(n)`.",
+                "Sum of Digits Shortcut: `sumDigits(n) = (n == 0) ? 0 : (n % 10) + sumDigits(n / 10)` -> `sumDigits(4729) = 22` in `O(log10 n)` calls."
+              ],
+              "table": {
+                "headers": [
+                  "Algorithm (Input)",
+                  "Result",
+                  "Total Calls",
+                  "Time Complexity",
+                  "Stack Space"
+                ],
+                "rows": [
+                  [
+                    "fact(5) [base n==0]",
+                    "120",
+                    "6",
+                    "O(n)",
+                    "O(n)"
+                  ],
+                  [
+                    "fib(4) [naive, n<=1]",
+                    "3",
+                    "9",
+                    "O(2^n) / Theta(phi^n)",
+                    "O(n)"
+                  ],
+                  [
+                    "fib(5) [naive, n<=1]",
+                    "5",
+                    "15",
+                    "O(2^n) / Theta(phi^n)",
+                    "O(n)"
+                  ],
+                  [
+                    "fib(6) [naive, n<=1]",
+                    "8",
+                    "25",
+                    "O(2^n) / Theta(phi^n)",
+                    "O(n)"
+                  ],
+                  [
+                    "gcd(48, 18) [Euclid]",
+                    "6",
+                    "4",
+                    "O(log min(a, b))",
+                    "O(log min(a, b))"
+                  ],
+                  [
+                    "power(2, 10) [binary]",
+                    "1024",
+                    "5",
+                    "O(log n)",
+                    "O(log n)"
+                  ],
+                  [
+                    "decToBin(13) [base n==0]",
+                    "1101",
+                    "5",
+                    "O(log n)",
+                    "O(log n)"
+                  ],
+                  [
+                    "Hanoi(3) [moves]",
+                    "7 moves",
+                    "7 moves (15 calls w/ n=0)",
+                    "O(2^n)",
+                    "O(n)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "6. Tail Recursion, Recursion vs Iteration & Stack-Space Optimization",
+              "intro": "A function is Tail Recursive ONLY when the recursive call is literally the VERY LAST action before returning — with NO pending multiplication, addition, or printing left to execute after it returns. Compilers can convert tail recursion into a simple loop via Tail Call Optimization (TCO), shrinking stack space from `O(n)` to `O(1)`!",
+              "code": "// NON-TAIL recursive factorial: multiplication 'n * ...' waits on stack!\nint factNonTail(int n) {\n    if (n == 0) return 1;\n    return n * factNonTail(n - 1);   // NOT tail: '* n' runs AFTER return!\n}\n\n// TAIL recursive factorial: accumulator 'acc' carries partial result forward\nint factTail(int n, int acc) {\n    if (n == 0) return acc;\n    return factTail(n - 1, n * acc); // PURE tail call: nothing waits after!\n}\n// Call: factTail(5, 1) -> (4, 5) -> (3, 20) -> (2, 60) -> (1, 120) -> (0, 120)\n\n// What GCC -O2 generates conceptually (O(1) stack!):\nint factIter(int n) {\n    int acc = 1;\n    while (n > 0) { acc *= n; n--; }\n    return acc;\n}",
+              "bullets": [
+                "Spot the Non-Tail Trap: `return n * f(n - 1);`, `return 1 + f(n - 1);`, and `return f(n - 1) + f(n - 2);` are ALL NON-tail recursive because work remains after the recursive call returns!",
+                "Tail Call Optimization (TCO): When compiling with optimizations (`gcc -O2`), the compiler reuses the CURRENT stack frame instead of pushing a new one (turning the tail call into a jump), cutting auxiliary space to `O(1)` and eliminating Stack Overflow risk.",
+                "Language Guarantee Note: C/C++ compilers MAY perform TCO as an optimization (not strictly mandated by the standard), whereas Scheme/functional languages mandate it. Python intentionally does NOT perform TCO.",
+                "Can Every Recursion Be Iterative: Yes! Any recursive algorithm can be rewritten iteratively using loops and (for tree/branching problems like DFS or Quicksort) an explicit programmer-managed stack on the Heap.",
+                "When Recursion Wins: Trees (inorder/preorder/postorder), graphs (DFS), Divide & Conquer (Merge Sort, Quick Sort), Backtracking (N-Queens, Sudoku), and parser grammars are drastically cleaner and less error-prone recursively."
+              ],
+              "table": {
+                "headers": [
+                  "Dimension",
+                  "Recursion",
+                  "Iteration (Loop)"
+                ],
+                "rows": [
+                  [
+                    "Termination condition",
+                    "Base case (if omitted -> Stack Overflow)",
+                    "Loop condition (if always true -> infinite loop)"
+                  ],
+                  [
+                    "Memory / Stack overhead",
+                    "O(depth) stack frames (O(1) only w/ TCO)",
+                    "O(1) constant auxiliary space"
+                  ],
+                  [
+                    "Execution speed",
+                    "Slower (call/return frame overhead)",
+                    "Faster (simple branch/jump instruction)"
+                  ],
+                  [
+                    "Code readability",
+                    "Very high for trees, graphs, backtracking",
+                    "Very high for linear scans & DP tables"
+                  ],
+                  [
+                    "Crash failure mode",
+                    "Stack Overflow (Segmentation Fault)",
+                    "Hangs forever (CPU timeout / TLE)"
+                  ],
+                  [
+                    "Data structure used",
+                    "Implicit Call Stack (OS-managed)",
+                    "No stack (unless explicitly allocated)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "7. Static Local Variables Inside Recursive Functions (High-Yield BUET/DU Trap!)",
+              "intro": "If you remember only ONE exam trick from this entire chapter, remember this: a `static` local variable inside a recursive function has ONLY ONE shared memory location in Data/BSS across ALL recursive frames — it is NOT copied onto each stack frame like `n`! During winding it mutates in place; during unwinding every frame reads its FINAL mutated value.",
+              "code": "// [TRAP A] Classic DU CSE / BUET / GATE Question: Added AFTER recursive call\nint fun(int n) {\n    static int x = 0;            // ONE shared box across ALL frames!\n    if (n > 0) {\n        x++;\n        return fun(n - 1) + x;   // 'x' is read during UNWINDING (final x = 5!)\n    }\n    return 0;\n}\n// 1st call fun(5):\n//   Winding: x becomes 1 -> 2 -> 3 -> 4 -> 5; base fun(0) returns 0.\n//   Unwinding: EVERY frame adds current x = 5!\n//   Result: 0 + 5 + 5 + 5 + 5 + 5 = 25   (NOT 1+2+3+4+5 = 15!)\n// 2nd call fun(5) in same run:\n//   x starts at 5, increments to 10 -> returns 10 + 10 + 10 + 10 + 10 = 50!\n\n// [TRAP B] Print BEFORE and AFTER recursive call\nvoid trace(int n) {\n    static int c = 0;\n    if (n <= 0) return;\n    c++;\n    printf(\"%d \", c);            // Winding: 1 2 3\n    trace(n - 1);\n    printf(\"%d \", c);            // Unwinding: 3 3 3\n}\n// trace(3) OUTPUT: 1 2 3 3 3 3\n\n// [TRAP C] Static counter modifying parameter BEFORE recursing\nint f(int n) {\n    static int i = 1;\n    if (n >= 5) return n;\n    n = n + i;\n    i++;\n    return f(n);\n}\n// f(1): (n=1,i=1)->n=2,i=2 -> (n=2,i=2)->n=4,i=3 -> (n=4,i=3)->n=7,i=4 -> returns 7!",
+              "bullets": [
+                "Why Trap A Returns 25: Because `fun(n - 1) + x` cannot add `x` until `fun(n - 1)` returns, by the time unwinding begins `x` has already reached `5` in its single shared static slot. Thus all 5 waiting frames read `5`, giving `5 * 5 = 25`!",
+                "If x Were Automatic (Non-Static): Changing `static int x = 0;` to `int x = 0;` gives each frame its own fresh `x = 1`, so `fun(5)` would return `1+1+1+1+1 = 5`. Compare static (`25`) vs global (`25`) vs local auto (`5`)!",
+                "Second-Call Persistence Trap: Calling `fun(5)` twice inside `main()` does NOT print `25 25`. Because `static int x` is NOT reset to `0`, the second call increments `x` from `5` to `10` and returns `50`!",
+                "Trap C Mental Rule: When the static variable is updated and consumed BEFORE the recursive call (as in `n = n + i; i++; return f(n);`), trace step-by-step forward as a simple table of `(n, i)` pairs — here `(1,1) -> (2,2) -> (4,3) -> (7,4)` -> returns `7`."
+              ],
+              "table": {
+                "headers": [
+                  "Variable Kind in fun(5)",
+                  "1st Call Return",
+                  "2nd Call Return",
+                  "Memory Location"
+                ],
+                "rows": [
+                  [
+                    "static int x = 0; (shared)",
+                    "25",
+                    "50",
+                    "BSS/Data (1 copy total)"
+                  ],
+                  [
+                    "global int x = 0; (shared)",
+                    "25",
+                    "50",
+                    "BSS/Data (1 copy total)"
+                  ],
+                  [
+                    "local int x = 0; (auto)",
+                    "5",
+                    "5",
+                    "Stack (5 separate copies)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "8. C Preprocessor Directives & #define Macro Pitfalls",
+              "intro": "The C Preprocessor (`gcc -E`) runs BEFORE compilation and performs pure textual substitution on lines starting with `#` (no trailing semicolon!). Almost every BD Govt IT C exam includes at least one `#define` macro expansion trap — solving them accurately is easy if you ALWAYS expand text literally without adding imaginary parentheses.",
+              "code": "#include <stdio.h>              // System header dirs first\n#include \"my_utils.h\"           // Current project dir first, then system dirs\n\n// [Pitfall 1] Missing parentheses around parameter\n#define SQ(x) x*x\n// SQ(2+3)  -->  2+3*2+3  =  2 + 6 + 3  =  11   (NOT 25!)\n\n#define CUBE(x) x*x*x\n// CUBE(1+2) --> 1+2*1+2*1+2 = 1 + 2 + 2 + 2 = 7 (NOT 27!)\n\n// [Pitfall 2] Missing OUTER parentheses around whole macro body\n#define SQ_HALF(x) (x)*(x)\n// 100 / SQ_HALF(5) --> 100 / (5)*(5) = 20 * 5 = 100   (NOT 4!)\n\n// [SAFE arithmetic macro] Parenthesize BOTH every param AND whole body\n#define SQ_SAFE(x) ((x)*(x))\n// SQ_SAFE(2+3)      --> ((2+3)*(2+3)) = 25\n// 100 / SQ_SAFE(5)  --> 100 / ((5)*(5)) = 4\n\n// [Pitfall 3] Double Evaluation side-effect trap\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\nint x = 3, y = 5;\nint m = MAX(x++, y++);\n// Expands to: ((x++) > (y++) ? (x++) : (y++))\n// Cond: 3 > 5 (FALSE); now x=4, y=6.\n// False branch evaluates y++ -> returns 6; now y=7!\n// Result: m = 6, x = 4, y = 7   (y incremented TWICE!)\n\n// [Pitfall 4] Multi-statement macro & do { ... } while (0) idiom\n#define SWAP_INT(a, b) do { int _t = (a); (a) = (b); (b) = _t; } while (0)\n\n// [Special operators] Stringizing (#) and Token Pasting (##)\n#define STR(s) #s               // STR(BB_IT) -> \"BB_IT\"\n#define CAT(a, b) a##b          // CAT(var, 1) -> var1",
+              "bullets": [
+                "No Semicolon Trap: Writing `#define MAX 100;` substitutes `100;` everywhere — causing syntax errors inside `int a[MAX];` (`int a[100;];`) or `if (x < MAX)`!",
+                "String Literal Rule: Macros are NOT expanded inside quoted strings (`\"SQ(5)\"` stays literal `\"SQ(5)\"`). Use the stringizing operator `#` if you need macro text converted to a string literal.",
+                "Multi-Statement Safe Guard: Wrapping multi-statement macros inside `do { ... } while (0)` (NO trailing semicolon!) makes `if (cond) SWAP_INT(x, y); else ...` safe — otherwise a plain `{ ... };` breaks the `else` attachment!",
+                "Include Guards: Prevent double-inclusion compile errors using either standard `#ifndef HEADER_H` / `#define HEADER_H` / `#endif` or the widely supported `#pragma once`.",
+                "Conditional Compilation: `#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, and `#undef` control which code reaches the compiler (e.g., `#ifdef DEBUG` logging or OS-specific branches).",
+                "Predefined Standard Macros: Know `__FILE__` (source filename string), `__LINE__` (current line int), `__DATE__`, `__TIME__`, `__func__` (C99 function name identifier), and `__STDC__` (1 for standard C)."
+              ],
+              "table": {
+                "headers": [
+                  "Directive / Operator",
+                  "Purpose",
+                  "Classic Exam Trap"
+                ],
+                "rows": [
+                  [
+                    "#include <h> vs \"h\"",
+                    "Inserts header contents",
+                    "< > searches system dirs; \" \" searches local dir first"
+                  ],
+                  [
+                    "#define NAME val",
+                    "Object-like text macro",
+                    "Trailing semicolon breaks array sizes & conditions"
+                  ],
+                  [
+                    "#define F(x) ((x)*(x))",
+                    "Function-like macro",
+                    "Omit outer or inner parens -> wrong precedence!"
+                  ],
+                  [
+                    "#undef NAME",
+                    "Cancels previous macro",
+                    "Allows redefining NAME safely later in file"
+                  ],
+                  [
+                    "#x (Stringizing)",
+                    "Turns arg token into string",
+                    "Works only inside function-like macros"
+                  ],
+                  [
+                    "a##b (Token Pasting)",
+                    "Concatenates two tokens",
+                    "Builds identifiers like var1, func_int"
+                  ],
+                  [
+                    "#pragma once / #ifndef",
+                    "Header include guard",
+                    "Prevents duplicate struct/typedef errors"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "9. Macro vs Inline Function vs Normal Function (Comparison Table)",
+              "intro": "A favorite BIBM/BPSC/Bank IT theory question asks you to compare `#define` macros, `inline` functions, and regular functions across compilation phase, type checking, side effects, debugging, and speed. Memorize this table cold!",
               "table": {
                 "headers": [
                   "Feature",
-                  "Macro (#define)",
+                  "#define Macro",
                   "inline Function",
                   "Normal Function"
                 ],
                 "rows": [
                   [
-                    "Handled By",
-                    "Preprocessor (text copy-paste)",
-                    "Compiler (hint to embed body)",
-                    "Compiler + Linker (Stack call)"
+                    "Processed / Resolved By",
+                    "Preprocessor (before compile)",
+                    "Compiler (optimization hint)",
+                    "Compiler + Linker"
                   ],
                   [
                     "Type Checking",
-                    "NO (unsafe)",
-                    "YES (full type safety)",
-                    "YES (full type safety)"
+                    "None (blind text paste)",
+                    "Full strict type checking",
+                    "Full strict type checking"
                   ],
                   [
-                    "Call Overhead",
-                    "Zero",
-                    "Zero (if inlined)",
-                    "Stack push/pop overhead"
+                    "Argument Evaluation",
+                    "Textual; may eval 2+ times",
+                    "Evaluated strictly ONCE",
+                    "Evaluated strictly ONCE"
                   ],
                   [
-                    "Side-Effect Safe (`f(x++)`)",
-                    "NO (evaluates twice!)",
-                    "YES (evaluated once)",
-                    "YES (evaluated once)"
+                    "Side-Effect Safety (x++)",
+                    "Unsafe (MAX(x++, y++) bug)",
+                    "Safe (standard call semantics)",
+                    "Safe (standard call semantics)"
                   ],
                   [
-                    "Supports Recursion?",
-                    "No",
-                    "Typically ignored if recursive",
-                    "Yes"
+                    "Runtime Call Overhead",
+                    "Zero (expanded inline)",
+                    "Usually zero (if inlined)",
+                    "Stack frame push/pop cost"
+                  ],
+                  [
+                    "Code Size Impact",
+                    "Increases (code bloat)",
+                    "May increase if large/hot",
+                    "Smallest (1 copy in Text)"
+                  ],
+                  [
+                    "Debugging & Stack Trace",
+                    "Hard (gone after -E stage)",
+                    "Easier (symbol preserved)",
+                    "Easiest (clean breakpoints)"
+                  ],
+                  [
+                    "Recursion Allowed?",
+                    "No (macro cannot self-expand)",
+                    "Allowed (compiler skips inline)",
+                    "Yes (standard recursion)"
+                  ],
+                  [
+                    "Addressable (Func Ptr)?",
+                    "No (has no address in Text)",
+                    "Yes (compiler emits body)",
+                    "Yes (stored in Text segment)"
                   ]
                 ]
               },
               "bullets": [
-                "Function Pointer Syntax: `int (*fp)(int, int) = add;` declares `fp` as a pointer to a function taking two `int`s and returning an `int`. Invoke it with `fp(3, 4)` or `(*fp)(3, 4)`.",
-                "Parentheses Trap: `int *fp(int, int)` (NO parentheses around `*fp`) declares a regular function that returns an `int*` pointer — NOT a function pointer!",
-                "Why Function Pointers Matter: They power callbacks (such as C's `qsort()` comparator), event-driven hooks, and C++ virtual tables (`vtable`) under the hood.",
-                "Variable Shadowing: A local variable with the same name as a global variable hides (shadows) the global one inside that scope. In C++, use the scope resolution operator `::x` to access the global `x`."
+                "Inline Is Only a Hint: The `inline` keyword (C99 / C++) politely REQUESTS the compiler to substitute the function body at call sites; the compiler may IGNORE it for recursive functions, large bodies, or virtual calls.",
+                "Modern C++ Best Practice: Prefer `constexpr` / `const` constants over `#define PI 3.14`, and `inline` / template functions over `#define MAX(a, b)` — you get zero runtime overhead WITH full type safety and zero double-evaluation bugs!",
+                "Linkage Difference (C99 vs C++): In C++, an `inline` function may be defined in a header included by many `.cpp` files without One-Definition-Rule (ODR) linker errors. In C, `inline` works differently (`static inline` is typically used in C headers)."
+              ]
+            },
+            {
+              "heading": "10. Function Pointers, Callbacks & qsort/Dispatcher Patterns",
+              "intro": "Every compiled function resides at an address in the Text (Code) segment — so a pointer can store a function's entry address and invoke it dynamically! Exams LOVE testing the operator-precedence difference between `int (*fp)(int, int)` and `int *fp(int, int)`, plus jump-table dispatchers and `qsort()` comparators.",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\nint mul(int a, int b) { return a * b; }\n\n// Comparator callback for C library qsort (ascending order)\nint cmpAsc(const void *p, const void *q) {\n    int a = *(const int *)p;\n    int b = *(const int *)q;\n    return (a > b) - (a < b);    // overflow-safe! (avoids a - b int overflow)\n}\n\nint main(void) {\n    // 1. Single function pointer (parentheses around *fp are MANDATORY!)\n    int (*fp)(int, int) = add;   // '&add' and 'add' both work\n    printf(\"%d %d\\n\", fp(6, 4), (*fp)(6, 4));  // prints: 10 10\n\n    // 2. Array of function pointers (dispatch / jump table)\n    int (*ops[3])(int, int) = {add, sub, mul};\n    printf(\"%d %d %d\\n\", ops[0](10, 4), ops[1](10, 4), ops[2](10, 4));\n    // prints: 14 6 40\n\n    // 3. Callback passed to qsort\n    int arr[] = {30, 5, 20, 10};\n    qsort(arr, 4, sizeof(int), cmpAsc);\n    // arr is now: {5, 10, 20, 30}\n    return 0;\n}",
+              "bullets": [
+                "Critical Declaration Precedence: `()` binds tighter than `*`! So `int (*fp)(int, int);` is a POINTER to a function returning `int`, whereas `int *fp(int, int);` declares a FUNCTION returning an `int*` pointer!",
+                "Readable typedef Idiom: `typedef int (*BinOp)(int, int);` lets you write clean declarations like `BinOp ops[3] = {add, sub, mul};` and accept callbacks as `int compute(int x, int y, BinOp op)`.",
+                "Calling Convention: Both `fp(6, 4)` and `(*fp)(6, 4)` are completely valid and identical in C/C++; likewise both `fp = add;` and `fp = &add;` decay identically to the function's entry address.",
+                "No Pointer Arithmetic: Unlike data pointers, you cannot do `fp++`, `fp + 1`, or `sizeof(*fp)` on a function pointer — functions do not form contiguous indexable arrays in memory.",
+                "qsort Overflow Trap: Textbook comparators write `return *(int*)p - *(int*)q;`, which can OVERFLOW signed `int` for extreme values like `INT_MAX - (-1)`! Writing `(a > b) - (a < b)` returns `-1`, `0`, or `+1` safely.",
+                "What Is a Callback: A callback is a function pointer passed as an argument to another function (like `qsort`, `bsearch`, OS signal handlers, or GUI event hooks) so the receiver can invoke your custom logic later."
+              ],
+              "table": {
+                "headers": [
+                  "Declaration Syntax",
+                  "Exact Meaning (Right-Left Rule)"
+                ],
+                "rows": [
+                  [
+                    "int (*fp)(int, int);",
+                    "Pointer to a function taking (int, int) and returning int"
+                  ],
+                  [
+                    "int *fp(int, int);",
+                    "Function taking (int, int) and returning pointer to int"
+                  ],
+                  [
+                    "int (*ops[3])(int, int);",
+                    "Array of 3 pointers to functions (int, int) -> int"
+                  ],
+                  [
+                    "void (*signal(int, void (*)(int)))(int);",
+                    "Function returning a void(*)(int) pointer (classic C!)"
+                  ],
+                  [
+                    "void *(*pf)(void *);",
+                    "Pointer to function taking void* and returning void* (pthread)"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "11. C++ Function Features: Default Arguments, Overloading & Pass-by-Reference",
+              "intro": "C++ upgrades C functions with compile-time polymorphism (overloading via name mangling), trailing default arguments, true pass-by-reference, `constexpr` compile-time evaluation, and inline anonymous lambdas. Note carefully which features exist ONLY in C++ and fail to compile in pure C!",
+              "code": "#include <iostream>\nusing namespace std;\n\n// 1. Default arguments — MUST be trailing (right-to-left)!\nint total(int a, int b = 5, int c = 2) { return a + b + c; }\n// Valid:   total(10) -> 17 | total(10, 20) -> 32 | total(10, 20, 30) -> 60\n// INVALID: int bad(int a = 1, int b);  // COMPILE ERROR!\n\n// 2. Function Overloading — differs by parameter count, types, or order\nint area(int s)           { return s * s; }   // 1 int\nint area(int l, int w)    { return l * w; }   // 2 ints\n// INVALID overload: double area(int s);      // return type alone NOT allowed!\n\n// 3. Pass-by-Reference (modifies caller variable directly, no pointer syntax)\nvoid swapRef(int &x, int &y) {\n    int t = x; x = y; y = t;\n}\n\n// 4. constexpr (evaluates at compile time when given constant args)\nconstexpr int sq(int n) { return n * n; }\nint fixedArr[sq(4)];                          // size = 16 known at compile time!\n\n// 5. C++11 Lambda expression (anonymous inline function)\nauto addLambda = [](int a, int b) -> int { return a + b; };\n// addLambda(3, 7) -> 10",
+              "bullets": [
+                "Trailing Default Args Rule: Default parameter values MUST be supplied strictly from RIGHT to LEFT with NO gaps. Putting defaults in both prototype AND definition causes a compile error — put them ONLY in the declaration/prototype!",
+                "Overloading Resolution Rules: Two functions can share a name if they differ in parameter COUNT, TYPES, or ORDER (or `const` qualifier on member/ref/ptr params). Differing by RETURN TYPE ALONE is a compile-time error!",
+                "Name Mangling (Decorated Names): C++ achieves overloading by encoding parameter types into internal linker symbol names (e.g., `_Z4areai` vs `_Z4areaii`). Use `extern \"C\"` when calling C libraries from C++ to disable mangling.",
+                "Ambiguity Trap with Defaults & Casts: Defining both `void f(int x)` and `void f(int x, int y = 0)` compiles, but calling `f(5)` causes an AMBIGUOUS call error! Similarly, calling `void g(float)` vs `void g(double)` with `g(3)` is ambiguous.",
+                "Pass-by-Const-Reference: For large objects (`std::string`, `std::vector`), pass `const std::string &s` — zero copy overhead AND guaranteed not to mutate the caller's argument, unlike pass-by-value.",
+                "Lambda Capture Clause: In `[capture](params){ body }`, `[]` captures nothing, `[=]` captures locals by value, `[&]` captures locals by reference, and `[x, &y]` mixes both (note C++ lambdas are actually compiler-generated functor objects)."
+              ],
+              "table": {
+                "headers": [
+                  "Feature",
+                  "Pure C (C99/C11)",
+                  "C++ (C++11/17/20)"
+                ],
+                "rows": [
+                  [
+                    "Function overloading",
+                    "Not supported",
+                    "Supported (via name mangling)"
+                  ],
+                  [
+                    "Default arguments",
+                    "Not supported",
+                    "Supported (right-to-left only)"
+                  ],
+                  [
+                    "Pass-by-reference (int &r)",
+                    "Not supported (use ptr)",
+                    "Supported natively"
+                  ],
+                  [
+                    "constexpr functions",
+                    "Not supported",
+                    "Supported (compile-time eval)"
+                  ],
+                  [
+                    "Lambda expressions [](){}",
+                    "Not supported",
+                    "Supported (since C++11)"
+                  ],
+                  [
+                    "Overload by return type alone",
+                    "N/A",
+                    "Compile error in C++ too!"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "12. Variadic Functions, Command-Line Arguments (argc/argv) & main() Rules",
+              "intro": "Programs communicate with the OS shell through `main(int argc, char *argv[])` and accept variable numbers of arguments via `<stdarg.h>` (the engine behind `printf` and `scanf`). Check these exact rules — exams love asking what `argc`, `argv[0]`, and `argv[argc]` hold!",
+              "code": "#include <stdio.h>\n#include <stdarg.h>\n#include <stdlib.h>\n\n// Variadic function: must have at least ONE named parameter before '...'\nint sumAll(int count, ...) {\n    va_list args;\n    va_start(args, count);            // initialize cursor right after 'count'\n    int total = 0;\n    for (int i = 0; i < count; i++) {\n        total += va_arg(args, int);   // fetch next arg as int\n    }\n    va_end(args);                     // required cleanup before returning!\n    return total;\n}\n\n// Command invocation:  ./app 48 18\n// argc = 3 | argv[0] = \"./app\" | argv[1] = \"48\" | argv[2] = \"18\" | argv[3] = NULL\nint main(int argc, char *argv[]) {\n    printf(\"Count=%d Prog=%s Sum=%d\\n\", argc, argv[0], sumAll(3, 10, 20, 30));\n    if (argc == 3) {\n        printf(\"Args sum = %d\\n\", atoi(argv[1]) + atoi(argv[2])); // 48+18 = 66\n    }\n    return 0;                         // same exit status as exit(0)\n}",
+              "bullets": [
+                "argc & argv Guarantee: `argc` is always `>= 1` on hosted systems because `argv[0]` holds the program invocation name (or empty string if unavailable). Every `argv[i]` is a null-terminated `char*` string — numeric args must be converted using `atoi()` / `strtol()`.",
+                "Sentinel Guarantee: The C/C++ standard strictly guarantees `argv[argc] == NULL` (null pointer sentinel), so `for (int i = 0; argv[i] != NULL; i++)` is valid.",
+                "Signature Rules for main(): Standard hosted signatures are `int main(void)` and `int main(int argc, char *argv[])` (where `argv` decays to a pointer-to-pointer to `char`). `void main()` is NON-STANDARD (rejected by strict ISO C/C++ compilers, though old Turbo C accepted it!).",
+                "Implicit Return 0 from main(): Since C99 and C++, reaching the closing `}` of `main()` without a `return` statement implicitly behaves like `return 0;` (does NOT apply to other non-`void` functions!).",
+                "return 0 vs exit(0): Inside `main()`, both terminate normally, flush stdio buffers, and call `atexit()` handlers. Inside a helper function, `return` only exits that function whereas `exit(0)` terminates the ENTIRE process immediately (and in C++, `exit()` does NOT destroy local stack objects' destructors!).",
+                "Variadic Macro Rules: `<stdarg.h>` provides `va_list`, `va_start(ap, last_named)`, `va_arg(ap, type)`, and `va_end(ap)`. Default argument promotions apply to `...` arguments: `char`/`short` promote to `int`, and `float` promotes to `double` — so calling `va_arg(ap, float)` is Undefined Behavior!"
+              ],
+              "table": {
+                "headers": [
+                  "Shell Command",
+                  "argc",
+                  "argv[0]",
+                  "argv[1] / argv[2]",
+                  "argv[argc]"
+                ],
+                "rows": [
+                  [
+                    "./calc",
+                    "1",
+                    "\"./calc\"",
+                    "argv[1] is NULL",
+                    "NULL"
+                  ],
+                  [
+                    "./calc 48 18",
+                    "3",
+                    "\"./calc\"",
+                    "\"48\" / \"18\"",
+                    "NULL"
+                  ],
+                  [
+                    "./calc \"BB ICT\" 2026",
+                    "3",
+                    "\"./calc\"",
+                    "\"BB ICT\" / \"2026\"",
+                    "NULL"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "13. Evaluation Order, Sequence Points & Undefined Behavior in Function Calls",
+              "intro": "One of the biggest traps in Bangladesh IT exams comes from Turbo C / old textbook claims that `printf(\"%d %d\", i++, ++i)` has a 'fixed right-to-left output'. In reality, ISO C/C++ does NOT specify the order in which function arguments are evaluated — and modifying a variable twice without a sequence point between them is straight-up Undefined Behavior (UB)!",
+              "code": "int i = 5;\n\n// [UB] Unsequenced modifications inside one function call!\nprintf(\"%d %d\", i++, ++i);   // UNDEFINED BEHAVIOR (NOT guaranteed '6 6' or '5 7'!)\n                             // GCC, Clang, MSVC, Turbo C can all print different outputs!\n\n// [UNSPECIFIED] Distinct side effects (different vars) in one call:\nint a = 1;\nint f(void) { a += 10; return a; }\nint g(void) { a *= 2;  return a; }\nprintf(\"%d %d\", f(), g());   // UNSPECIFIED order: f() then g() -> '11 22'\n                             //                 OR g() then f() -> '12 2'\n\n// [WELL-DEFINED] Explicit sequence point via separate statements:\nint p = i++;                 // p = 5, i = 6 (semicolon is a sequence point)\nint q = ++i;                 // i = 7, q = 7\nprintf(\"%d %d\", p, q);       // GUARANTEED OUTPUT: 5 7",
+              "bullets": [
+                "Why Turbo C Myth Persists: Old 16-bit `cdecl` compilers happened to push function arguments right-to-left onto the stack, leading students to assume `printf` always evaluates right-to-left. In ISO C/C++, argument evaluation order is UNSPECIFIED (even though the compiler guarantees a sequence point right BEFORE entering the callee body).",
+                "Standard Sequence Points (C99): There IS a sequence point at: `;` (end of full expression), `&&`, `||`, `?:` (after condition), `,` (comma operator, NOT function argument commas!), and right before a function call enters (after all arguments are evaluated).",
+                "Comma Operator vs Arg Comma: `(a = 1, a + 2)` uses the comma OPERATOR (left-to-right, sequenced -> guaranteed `3`). `f(a++, a)` uses argument SEPARATOR commas (NOT sequenced -> UB!).",
+                "Three Behavior Classes: Unspecified means multiple valid choices without documentation required (e.g., `f() + g()` order). Implementation-Defined means the compiler picks ONE choice and documents it (e.g., `sizeof(int)` = 4, right-shift of negative int). Undefined Behavior (UB) means ANYTHING can happen — wrong output, crash, or optimizer deleting code!",
+                "Safe Exam Strategy: If an MCQ asks for the output of `printf(\"%d %d\", i++, ++i)` and 'Undefined Behavior / Compiler dependent' is an option, ALWAYS choose that option! Only if all options are numbers should you recognize the examiner's legacy right-to-left cdecl assumption."
+              ],
+              "table": {
+                "headers": [
+                  "Behavior Category",
+                  "Standard Guarantee",
+                  "Classic Example"
+                ],
+                "rows": [
+                  [
+                    "Unspecified Behavior",
+                    "Valid choices; need not be documented",
+                    "Order of f() and g() in f() + g() or printf(f(), g())"
+                  ],
+                  [
+                    "Implementation-Defined",
+                    "Single documented choice per compiler/CPU",
+                    "sizeof(long), signed char range, >> on negative int"
+                  ],
+                  [
+                    "Undefined Behavior (UB)",
+                    "NO guarantee; crash / garbage / nasal demons",
+                    "printf(i++, ++i), a[i] = i++, div by 0, NULL deref"
+                  ],
+                  [
+                    "Well-Defined Behavior",
+                    "Identical result across ALL ISO compilers",
+                    "p = i++; q = ++i; or (x && ++y) short-circuit"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "14. BD Govt IT Exam Output-Tracing Drill (10 Classic Function/Recursion/Macro Patterns)",
+              "intro": "Every single snippet below is programmatically verified and modeled directly after recurring Bangladesh Bank AD (ICT), Combined Bank IT, BPSC Assistant Programmer, and BUET/DU CSE exam questions. Hide the OUTPUT comments, trace each frame or macro expansion on paper first, and verify!",
+              "code": "// [Pattern 1] Static Local Variable Across 3 Separate Calls\nint counter(void) { static int s = 0; s += 3; return s; }\n// int a = counter(), b = counter(), c = counter();\n// Trace: s persists in Data/BSS -> 0+3=3, 3+3=6, 6+3=9.\n// OUTPUT (a, b, c): 3 6 9\n\n// [Pattern 2] Winding + Unwinding Recursion Trace\nvoid printDownUp(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n); printDownUp(n - 1); printf(\"%d \", n);\n}\n// printDownUp(3): winding prints 3 2 1; unwinding prints 1 2 3.\n// OUTPUT: 3 2 1 1 2 3\n\n// [Pattern 3] Static Local Inside Recursion (BUET/DU Classic!)\nint fun(int n) {\n    static int x = 0;\n    if (n > 0) { x++; return fun(n - 1) + x; }\n    return 0;\n}\n// 1st call fun(5): x climbs to 5, unwinding adds 5 five times = 25.\n// 2nd call fun(5): x climbs 5->10, unwinding adds 10 five times = 50.\n// OUTPUT: 25 (1st call), 50 (2nd call)\n\n// [Pattern 4] Recursive Decimal to Binary\nvoid decToBin(int n) {\n    if (n == 0) return;\n    decToBin(n / 2); printf(\"%d\", n % 2);\n}\n// decToBin(13): frames 13->6->3->1->0; unwinds 1%2=1, 3%2=1, 6%2=0, 13%2=1.\n// OUTPUT: 1101\n\n// [Pattern 5] Naive Fibonacci Value & Exact Total Call Count\nint fib(int n) { return (n <= 1) ? n : fib(n - 1) + fib(n - 2); }\n// fib(5) = 5; total calls = 2 * fib(6) - 1 = 2 * 8 - 1 = 15 (8 leaf + 7 internal).\n// OUTPUT: value = 5, total calls = 15",
+              "bullets": [
+                "Pattern 6 (CUBE macro trap): `#define CUBE(x) x*x*x` called as `CUBE(1+2)` expands literally to `1+2*1+2*1+2 = 1 + 2 + 2 + 2`. OUTPUT: `7` (NOT `27`!).",
+                "Pattern 7 (MAX double increment): `#define MAX(a,b) ((a)>(b)?(a):(b))` with `int x=3, y=5; int m = MAX(x++, y++);` -> condition evaluates `3 > 5` (FALSE, leaving `x=4, y=6`); false branch runs `y++` (returns `6`, leaving `y=7`). OUTPUT: `m=6 x=4 y=7`.",
+                "Pattern 8 (variable shadowing): Global `x=100`, function local `x=20`, inner block `x=5` -> prints inner `5`, exits block to print local `20`, returns to `main()` and prints global `100`. OUTPUT: `5 20 100`.",
+                "Pattern 9 (function pointer dispatch): `int (*ops[3])(int,int) = {add, sub, mul};` calling `ops[0](10,4), ops[1](10,4), ops[2](10,4)` invokes `add`, `sub`, `mul` dynamically. OUTPUT: `14 6 40`.",
+                "Pattern 10 (argc/argv & Euclid GCD): Running `./app 48 18` gives `argc = 3`, `argv[0] = \"./app\"`, `argv[3] = NULL`, and `gcd(atoi(argv[1]), atoi(argv[2]))` traces `(48,18) -> (18,12) -> (12,6) -> (6,0)` in `4` calls. OUTPUT: `argc=3 gcd=6`."
               ]
             }
           ],
           "exam_traps": [
-            "`#define SQUARE(x) x*x` with `SQUARE(2+3)` expands literally to `2 + 3 * 2 + 3 = 11`, NOT `25`! Always do literal text substitution first, then apply operator precedence.",
-            "If a recursive function contains a `static` local variable, ALL recursive calls share that single variable — it is NOT copied per stack frame!",
-            "`inline` is only a HINT to the compiler, not a command — the compiler may ignore it for large loops or recursive functions.",
-            "Never confuse `int (*fp)(int)` (pointer to function returning `int`) with `int *fp(int)` (function returning `int*`)."
+            "Static Inside Recursion Trap: A `static` local variable is NOT copied per stack frame — during unwinding, every waiting frame reads its FINAL mutated value (`fun(5)` returns `25`, and a second `fun(5)` call returns `50`!).",
+            "Missing Macro Parentheses: `#define SQ(x) x*x` turns `SQ(2+3)` into `11` and `#define CUBE(x) x*x*x` turns `CUBE(1+2)` into `7`; omitting outer parens turns `100 / SQ_HALF(5)` into `100 / (5)*(5) = 100` instead of `4`.",
+            "Macro Double Evaluation: `MAX(x++, y++)` increments the winning operand TWICE (`x=3, y=5` gives `m=6, x=4, y=7`). Never pass `++` or function calls into macros.",
+            "Function Pointer Precedence: `int (*fp)(int, int);` is a pointer to a function, whereas `int *fp(int, int);` is a function returning an `int*` pointer because `()` binds tighter than `*`.",
+            "Returning Local Variable Address: Returning `&localVar` produces a dangling pointer because its stack frame is popped on return; only return addresses of `static`, global, caller-owned, or heap memory.",
+            "Fibonacci Call Count Confusion: For naive `fib(5)` (`n <= 1` base), the return value is `5`, max stack depth is `5` recursive frames (`O(n)` space), yet TOTAL calls = `2*fib(6) - 1 = 15` (`O(2^n)` time).",
+            "C++ Overloading Return-Type Myth: Functions CANNOT be overloaded by return type alone (`int f(int)` and `double f(int)` is a compile error); default args must also be strictly trailing right-to-left.",
+            "Printf Unsequenced UB Myth: `printf(\"%d %d\", i++, ++i)` is Undefined Behavior in ISO C/C++ — function argument evaluation order is UNSPECIFIED, never rely on old Turbo C right-to-left myths.",
+            "Empty Parameter List & main(): In C (pre-C23), `void f()` accepts unspecified args while `void f(void)` means zero args; `void main()` is non-standard (always use `int main(...)`), and `argv[argc]` is guaranteed `NULL`."
           ],
           "quick_recap": [
-            "Call Stack is LIFO; every active call gets a Stack Frame; missing base case causes Stack Overflow.",
-            "Print BEFORE recursion = descending order (`3 2 1`); Print AFTER recursion = ascending/reversed order (`1 2 3`).",
-            "Local `static` variable: initialized once, local scope, entire-program lifetime.",
-            "Macros = preprocessor text substitution (no type check, `x++` evaluated multiple times); `inline` = type-safe compiler expansion."
+            "Pass-by-Value Default: C copies arguments into the callee's frame; use pointers (`*`) in C or references (`&`) in C++ to mutate caller variables.",
+            "Stack Frame Lifecycle: Each call pushes Params, Return Addr, Saved FP, and Locals (LIFO); stack space is `O(max depth)`, not `O(total calls)`.",
+            "Scope vs Lifetime: Scope is compile-time visibility; `static` locals have block scope, program lifetime, Data/BSS storage, and once-only init (default `0`).",
+            "Winding vs Unwinding: Code before the recursive call runs top-down (winding); code after runs bottom-up (unwinding) — `printDownUp(3)` -> `3 2 1 1 2 3`.",
+            "Key Recursion Numbers: `fib(5) = 5` (`15` calls = `2*fib(6)-1`); `gcd(48,18) = 6` (`4` calls); `power(2,10) = 1024` (`5` calls); `decToBin(13)` -> `1101`.",
+            "Tail Recursion Rule: Recursive call must be the absolute last op (no pending `*`, `+`, or print) for Tail Call Optimization to drop stack space to `O(1)`.",
+            "Safe Macro Recipe: Wrap every parameter AND the whole body `((x)*(x))`; wrap multi-statement macros in `do { ... } while (0)` with no trailing semicolon.",
+            "C++ Extras Only: Overloading (name mangling), trailing default args, pass-by-reference, `constexpr`, and lambdas exist in C++, NOT pure C.",
+            "CLI & UB Rules: `argc >= 1`, `argv[0]` is program name, `argv[argc] == NULL`; avoid `printf(i++, ++i)` — unsequenced modifications are Undefined Behavior."
           ]
         },
         {
@@ -1052,7 +2352,7 @@ window.BB_ICT_READING_DATA = {
           "priority": "Tier 1 — Must-Master",
           "title_en": "OOP Pillars: Classes, Inheritance, Polymorphism & Abstraction",
           "title_bn": "অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (OOP)",
-          "summary": "Master the 4 pillars of OOP, compile-time vs run-time polymorphism (`vtable`/`vptr`), constructor/destructor lifecycle, abstract classes vs interfaces, and SOLID design principles.",
+          "summary": "Master the 4 pillars of OOP, compile-time vs run-time polymorphism (vtable/vptr), constructor/destructor lifecycle, abstract classes vs interfaces, and SOLID design principles.",
           "intuition": {
             "title": "Simple Real-World Analogy: A Bank Account System",
             "text": "All 4 OOP pillars come alive inside a single Bank Account! (1) Encapsulation: Your `balance` is locked inside a `private` vault — outside code cannot set `balance = -9999` directly; it must go through validated `deposit()` and `withdraw()` methods. (2) Abstraction: At an ATM, you only press 'Withdraw Cash' — the complex database locks and NPSB/core-banking checks stay hidden. (3) Inheritance: `SavingsAccount` and `CurrentAccount` reuse common fields (`accountNo`, `balance`) from a parent `Account` class. (4) Polymorphism: Calling `calculateInterest()` on any `Account` automatically applies the Savings rate for savings accounts and the FDR rate for fixed deposits!"
