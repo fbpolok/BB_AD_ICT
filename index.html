@@ -30,7 +30,9 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { overflow-x: hidden; }
+    a, button, select, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
     body {
       margin: 0;
@@ -662,6 +664,8 @@
       padding: 1px 5px;
       border-radius: 4px;
       border: 1px solid #e2e8f0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .options-grid {
@@ -757,7 +761,8 @@
       margin: 22px 0 8px;
     }
 
-    .mobile-topic-toggle {
+    .mobile-topic-toggle,
+    .mobile-filters-toggle {
       display: none;
       width: 100%;
       border: 1px solid var(--border);
@@ -773,6 +778,49 @@
       align-items: center;
     }
 
+    .controls-primary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+    .controls-primary-row .field { flex: 1 1 240px; min-width: 0; }
+    .controls-secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .controls-secondary .controls-grid { margin-bottom: 0; }
+    .controls-secondary .toggles { padding-top: 8px; border-top: 1px solid #f1f5f9; }
+
+    .fab-top {
+      position: fixed;
+      right: 14px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .fab-top.visible { opacity: 0.94; pointer-events: auto; transform: translateY(0); }
+
     @media (max-width: 920px) {
       .workspace { grid-template-columns: minmax(0, 1fr); }
       aside.topic-sidebar { position: static; max-height: none; padding: 10px; min-width: 0; }
@@ -786,13 +834,14 @@
       nav.page-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
+        scroll-snap-type: x proximity;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         padding: 7px 8px;
         gap: 6px;
       }
       nav.page-nav::-webkit-scrollbar { display: none; }
-      nav.page-nav a { padding: 7px 11px; font-size: 0.83rem; }
+      nav.page-nav a { padding: 7px 11px; font-size: 0.83rem; flex-shrink: 0; scroll-snap-align: center; min-height: 36px; }
       .subjects-strip {
         display: flex;
         overflow-x: auto;
@@ -802,23 +851,39 @@
         padding-bottom: 4px;
       }
       .subjects-strip::-webkit-scrollbar { display: none; }
-      .subject-card { flex: 0 0 205px; scroll-snap-align: start; padding: 9px 11px; }
+      .subject-card { flex: 0 0 205px; scroll-snap-align: center; padding: 9px 11px; }
     }
 
     @media (max-width: 640px) {
-      .page-wrap { padding: 10px 10px 28px; width: 100%; max-width: 100vw; }
-      header.topbar { padding: 14px 15px; border-radius: 12px; }
+      .page-wrap { padding: 8px 10px max(72px, calc(28px + env(safe-area-inset-bottom))); width: 100%; max-width: 100vw; }
+      header.topbar { padding: 11px 13px; margin-bottom: 10px; border-radius: 11px; gap: 8px; }
       header.topbar > div { min-width: 0; max-width: 100%; }
-      header.topbar h1 { font-size: 1.12rem; overflow-wrap: break-word; }
-      header.topbar .subtitle { font-size: 0.81rem; overflow-wrap: break-word; }
+      header.topbar h1 { font-size: 1.04rem; line-height: 1.25; overflow-wrap: break-word; }
+      header.topbar .subtitle { font-size: 0.77rem; line-height: 1.35; margin-top: 3px; overflow-wrap: break-word; }
       .header-actions { width: 100%; }
-      .header-actions button.btn { flex: 1; text-align: center; min-height: 40px; padding: 8px 10px; font-size: 0.82rem; }
+      .header-actions button.btn { flex: 1; text-align: center; min-height: 38px; padding: 7px 10px; font-size: 0.82rem; }
+      #printBtn { display: none; }
+      .subject-card { flex: 0 0 198px; padding: 8px 10px; }
+      .sub-card-top { flex-wrap: nowrap; gap: 4px; }
+      .sub-num, .sub-marks { white-space: nowrap; flex-shrink: 0; font-size: 0.67rem; padding: 2px 6px; }
+      .sub-en { font-size: 0.72rem; }
+      .syllabus-banner { padding: 11px 12px; margin-bottom: 10px; }
+      .syllabus-banner h2 { font-size: 1rem; }
+      .controls-panel { padding: 10px 11px; margin-bottom: 10px; }
+      .controls-primary-row { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 8px; }
+      .controls-primary-row .field { flex: none; width: 100%; }
+      .mobile-filters-toggle { display: flex; padding: 8px 11px; font-size: 0.83rem; }
+      .controls-panel.mobile-collapsed .controls-secondary { display: none; }
+      .controls-secondary { margin-top: 8px; }
       .controls-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .field select, .field input { font-size: 16px; min-height: 42px; }
       .mode-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
       .mode-tab { min-height: 38px; text-align: center; }
-      .score-bar { padding: 8px 10px; gap: 6px; }
-      .score-stats { gap: 5px; font-size: 0.8rem; }
+      .score-bar { top: 4px; padding: 6px 9px; gap: 4px; }
+      .score-stats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; font-size: 0.75rem; width: 100%; }
+      .score-stats::-webkit-scrollbar { display: none; }
+      .stat-pill { padding: 2px 7px; white-space: nowrap; flex-shrink: 0; }
+      .score-note { display: none; }
       .question-card { padding: 13px 12px; border-radius: 11px; min-width: 0; overflow: hidden; }
       .q-text, .solve-text { overflow-wrap: break-word; }
       .options-grid { grid-template-columns: minmax(0, 1fr); }
@@ -828,7 +893,7 @@
 
     @media print {
       body { background: #ffffff; }
-      .no-print, nav.page-nav, .subjects-strip, aside.topic-sidebar, .controls-panel, .score-bar, .pagination, .header-actions, .bookmark-btn {
+      .no-print, nav.page-nav, .subjects-strip, aside.topic-sidebar, .controls-panel, .score-bar, .pagination, .header-actions, .bookmark-btn, .fab-top {
         display: none !important;
       }
       .workspace { display: block; }
@@ -881,31 +946,38 @@
       <div class="main-col">
         <section class="syllabus-banner" id="syllabusBanner"></section>
 
-        <section class="controls-panel no-print">
-          <div class="controls-grid">
-            <div class="field">
-              <label for="eraSelect">Exam Pattern / Model Paper Filter</label>
-              <select id="eraSelect"></select>
-            </div>
-            <div class="field">
-              <label for="sortSelect">Sort Order</label>
-              <select id="sortSelect">
-                <option value="topic_serial" selected>Syllabus Topic Serial (Default)</option>
-                <option value="high_yield">★ High-Yield Concepts First</option>
-                <option value="hard_first">Difficulty (Hard → Easy)</option>
-                <option value="newest">Exam Paper Order (Model 01 → 10)</option>
-              </select>
-            </div>
+        <section class="controls-panel mobile-collapsed no-print" id="controlsPanel">
+          <div class="controls-primary-row">
             <div class="field">
               <label for="searchInput">Keyword Search</label>
               <input id="searchInput" type="search" placeholder="Search pointer, SQL, /26, RTGS, বাংলা..." />
             </div>
-          </div>
-
-          <div class="mode-row">
             <div class="mode-tabs" role="tablist" aria-label="Viewer Mode">
               <button type="button" class="mode-tab active" id="modeStudyBtn">Study / Q&amp;A Mode</button>
               <button type="button" class="mode-tab" id="modePracticeBtn">Practice Quiz Mode</button>
+            </div>
+          </div>
+
+          <button type="button" class="mobile-filters-toggle" id="mobileFiltersToggle">
+            <span>⚙️ Filters, Sort &amp; Options</span>
+            <span id="mobileFiltersArrow">▾</span>
+          </button>
+
+          <div class="controls-secondary" id="controlsSecondary">
+            <div class="controls-grid">
+              <div class="field">
+                <label for="eraSelect">Exam Pattern / Model Paper Filter</label>
+                <select id="eraSelect"></select>
+              </div>
+              <div class="field">
+                <label for="sortSelect">Sort Order</label>
+                <select id="sortSelect">
+                  <option value="topic_serial" selected>Syllabus Topic Serial (Default)</option>
+                  <option value="high_yield">★ High-Yield Concepts First</option>
+                  <option value="hard_first">Difficulty (Hard → Easy)</option>
+                  <option value="newest">Exam Paper Order (Model 01 → 10)</option>
+                </select>
+              </div>
             </div>
 
             <div class="toggles">
@@ -933,7 +1005,7 @@
             <span class="stat-pill stat-wrong">Wrong: <span id="statWrong">0</span></span>
             <span class="stat-pill stat-score">BB Score: <span id="statScore">0.00</span></span>
           </div>
-          <div style="font-size:0.8rem; color: var(--muted);">
+          <div class="score-note" style="font-size:0.8rem; color: var(--muted);">
             (+1.00 correct, −0.25 wrong)
           </div>
         </div>
@@ -953,6 +1025,8 @@
       Bangladesh Bank Assistant Director (ICT) Preparation Hub • Calibrated to DU CSE, BUET &amp; BIBM/BSC Exam Patterns • MIT Licensed Open Study Resource.
     </footer>
   </div>
+
+  <button type="button" class="fab-top no-print" id="fabTop" aria-label="Back to top" title="Back to top">↑</button>
 
   <script src="subject_topic_data.js"></script>
   <script>
@@ -1188,6 +1262,10 @@
             }
           });
           subjectsStrip.appendChild(btn);
+        }
+        if (window.innerWidth <= 768) {
+          const activeSubCard = subjectsStrip.querySelector(".subject-card.active");
+          if (activeSubCard) activeSubCard.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
         }
       }
 
@@ -1718,6 +1796,29 @@
         topicSidebar.classList.toggle("collapsed");
         mobileTopicArrow.textContent = topicSidebar.classList.contains("collapsed") ? "▾" : "▴";
       });
+
+      const controlsPanel = document.getElementById("controlsPanel");
+      const mobileFiltersToggle = document.getElementById("mobileFiltersToggle");
+      const mobileFiltersArrow = document.getElementById("mobileFiltersArrow");
+      if (mobileFiltersToggle && controlsPanel) {
+        mobileFiltersToggle.addEventListener("click", () => {
+          controlsPanel.classList.toggle("mobile-collapsed");
+          mobileFiltersArrow.textContent = controlsPanel.classList.contains("mobile-collapsed") ? "▾" : "▴";
+        });
+      }
+
+      const fabTop = document.getElementById("fabTop");
+      if (fabTop) {
+        fabTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        window.addEventListener("scroll", () => {
+          fabTop.classList.toggle("visible", window.scrollY > 360);
+        }, { passive: true });
+      }
+
+      const activeNavLink = document.querySelector("nav.page-nav a.active");
+      if (activeNavLink && window.innerWidth <= 768) {
+        activeNavLink.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+      }
 
       printBtn.addEventListener("click", () => window.print());
 
